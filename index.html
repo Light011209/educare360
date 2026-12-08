@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>EduCare AI — Hệ Sinh Thái Ôn Luyện KNTT 10–11–12</title>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <title>EduCare AI — Hệ Sinh Thái Ôn Luyện KNTT & ĐGNL 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -72,6 +71,11 @@
 
     h1, h2, h3, .brand-title {
       font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    svg.ico {
+      display: block;
+      flex-shrink: 0;
     }
 
     /* ================= TOAST THÔNG BÁO MỀM ================= */
@@ -506,6 +510,10 @@
       background: linear-gradient(135deg, #f59e0b, #d97706);
     }
 
+    .pro-corner.hot {
+      background: linear-gradient(135deg, #ec4899, #e11d48);
+    }
+
     .quick-icon {
       width: 38px;
       height: 38px;
@@ -519,7 +527,7 @@
     .ic-purple { background: #f3e8ff; color: #7e22ce; }
     .ic-amber  { background: #fef3c7; color: #b45309; }
     .ic-blue   { background: #dbeafe; color: #1d4ed8; }
-    .ic-emerald{ background: #d1fae5; color: #047857; }
+    .ic-rose   { background: #ffe4e6; color: #be123c; }
 
     .quick-title {
       font-size: 0.74rem;
@@ -634,7 +642,40 @@
       display: block;
     }
 
-    /* ================= MINI QUIZ LUYỆN ĐỀ NHANH ================= */
+    /* ================= ĐGNL PILLS & QUIZ ================= */
+    .dgnl-exam-chips {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .exam-chip {
+      padding: 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-subtle);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .exam-chip.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .exam-chip strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-primary);
+    }
+
+    .exam-chip span {
+      font-size: 0.69rem;
+      color: var(--text-muted);
+    }
+
     .quiz-option {
       width: 100%;
       text-align: left;
@@ -716,7 +757,7 @@
       color: var(--text-primary);
     }
 
-    /* ================= ĐẤU TRƯỜNG & NHIỆM VỤ HẰNG NGÀY ================= */
+    /* ================= NHIỆM VỤ HẰNG NGÀY ================= */
     .quest-item {
       display: flex;
       align-items: center;
@@ -902,7 +943,7 @@
       transform: scale(1.06);
     }
 
-    /* ================= BOTTOM NAVIGATION ================= */
+    /* ================= BOTTOM NAVIGATION (5 TABS) ================= */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -927,7 +968,7 @@
       background: none;
       border: none;
       color: var(--text-muted);
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -1079,11 +1120,11 @@
   <!-- TOAST THÔNG BÁO MỀM -->
   <div id="toastBanner" class="toast-banner"></div>
 
-  <!-- ================= THANH CÔNG CỤ 1 DÒNG ĐÃ SỬA LỖI ĐÈ CHỮ ================= -->
+  <!-- ================= THANH CÔNG CỤ 1 DÒNG (SVG NỘI TUYẾN KHÔNG BAO GIỜ LỖI Ô VUÔNG) ================= -->
   <header class="top-navbar">
     <div class="brand-group" onclick="switchTab('tab-hocbai')">
       <div class="brand-icon">
-        <i data-lucide="graduation-cap" size="16" color="#ffffff"></i>
+        <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
       </div>
       <div class="brand-title">EduCare AI</div>
     </div>
@@ -1094,11 +1135,11 @@
         <span class="name-truncate" id="headerUserName">Khách</span>
       </button>
       <button class="btn-pro-pill" onclick="openModal('proModal')">
-        <i data-lucide="crown" size="12"></i>
+        <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
         <span>PRO</span>
       </button>
       <button class="btn-nav-icon" onclick="openModal('settingsModal')" aria-label="Cài đặt">
-        <i data-lucide="sliders-horizontal" size="16"></i>
+        <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f8fafc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
       </button>
     </div>
   </header>
@@ -1110,7 +1151,7 @@
       <section class="voice-bar">
         <div class="voice-info">
           <div class="voice-pulse" id="voicePulseIcon">
-            <i data-lucide="mic" size="17"></i>
+            <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
           </div>
           <div class="voice-text">
             <h4>Học tập Rảnh tay & Pomodoro</h4>
@@ -1127,7 +1168,7 @@
         <div class="hero-top-row">
           <div>
             <span class="plan-tag" id="userPlanBadge">
-              <i data-lucide="sparkles" size="12"></i> EduCare Plus • Đã mở toàn bộ công cụ
+              ✨ EduCare Plus • Đã mở toàn bộ công cụ
             </span>
             <h2 class="hero-title" id="welcomeBannerTitle">Chinh phục kỳ thi THPT 2027</h2>
           </div>
@@ -1136,7 +1177,7 @@
             <span>đến thi TN THPT</span>
           </div>
         </div>
-        <p class="hero-sub">Hệ thống ôn luyện chuẩn SGK Kết nối tri thức 10–11–12</p>
+        <p class="hero-sub">Hệ thống ôn luyện chuẩn SGK Kết nối tri thức & ĐGNL (V-ACT, H-SCA, HSA)</p>
 
         <div class="stats-grid">
           <div class="stat-box">
@@ -1173,15 +1214,23 @@
         <div class="quick-card" onclick="openMindmapTool()">
           <span class="pro-corner">MỚI</span>
           <div class="quick-icon ic-purple">
-            <i data-lucide="network" size="20"></i>
+            <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>
           </div>
           <div class="quick-title">Sơ đồ SGK</div>
+        </div>
+
+        <div class="quick-card" onclick="switchTab('tab-dgnl')">
+          <span class="pro-corner hot">HOT</span>
+          <div class="quick-icon ic-rose">
+            <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+          <div class="quick-title">Luyện ĐGNL</div>
         </div>
 
         <div class="quick-card" onclick="switchTab('tab-giaide')">
           <span class="pro-corner">AI</span>
           <div class="quick-icon ic-amber">
-            <i data-lucide="zap" size="20"></i>
+            <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           </div>
           <div class="quick-title">Giải đề AI</div>
         </div>
@@ -1189,16 +1238,9 @@
         <div class="quick-card" onclick="switchTab('tab-giasu')">
           <span class="pro-corner gold">PRO</span>
           <div class="quick-icon ic-blue">
-            <i data-lucide="bot" size="20"></i>
+            <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="10" x="3" y="11" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" x2="8" y1="16" y2="16"/><line x1="16" x2="16" y1="16" y2="16"/></svg>
           </div>
           <div class="quick-title">Hỏi Gia sư</div>
-        </div>
-
-        <div class="quick-card" onclick="switchTab('tab-thuvien')">
-          <div class="quick-icon ic-emerald">
-            <i data-lucide="folder-check" size="20"></i>
-          </div>
-          <div class="quick-title">Kho đã lưu</div>
         </div>
       </section>
 
@@ -1207,7 +1249,7 @@
         <div class="panel-header">
           <div class="panel-title">
             <div class="panel-title-icon">
-              <i data-lucide="book-open" size="18"></i>
+              <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
             </div>
             <span>Tóm tắt & Sơ đồ SGK KNTT</span>
           </div>
@@ -1248,18 +1290,19 @@
         </div>
 
         <button class="btn-primary-full" onclick="generateSummaryDemo()">
-          <i data-lucide="sparkles" size="18"></i>
-          <span>Tạo Tóm Tắt & Sơ Đồ Tư Duy Ngay</span>
+          <span>✨ Tạo Tóm Tắt & Sơ Đồ Tư Duy Ngay</span>
         </button>
 
         <div class="result-box" id="summaryResultBox"></div>
       </section>
 
-      <!-- TÍNH NĂNG MỚI 1: THỬ THÁCH TRẮC NGHIỆM 60 GIÂY -->
+      <!-- THỬ THÁCH TRẮC NGHIỆM 60 GIÂY -->
       <section class="card-panel">
         <div class="panel-header">
           <div class="panel-title">
-            <div class="panel-title-icon"><i data-lucide="check-square" size="18"></i></div>
+            <div class="panel-title-icon">
+              <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
             <span>Thử Thách Trắc Nghiệm 60 Giây</span>
           </div>
           <button class="font-btn" onclick="nextMiniQuiz()">Câu khác →</button>
@@ -1268,11 +1311,13 @@
         <div id="miniQuizOptions"></div>
       </section>
 
-      <!-- TÍNH NĂNG MỚI 2: THẺ GHI NHỚ NHANH (FLASHCARD) -->
+      <!-- THẺ GHI NHỚ NHANH (FLASHCARD) -->
       <section class="card-panel">
         <div class="panel-header">
           <div class="panel-title">
-            <div class="panel-title-icon"><i data-lucide="layers" size="18"></i></div>
+            <div class="panel-title-icon">
+              <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
             <span>Thẻ Ghi Nhớ Nhanh (Flashcard)</span>
           </div>
           <button class="font-btn" onclick="nextFlashcard()">Thẻ tiếp theo →</button>
@@ -1283,11 +1328,13 @@
         </div>
       </section>
 
-      <!-- TÍNH NĂNG MỚI 3: CÔNG CỤ TÍNH ĐIỂM XÉT TUYỂN ĐẠI HỌC -->
+      <!-- CÔNG CỤ TÍNH ĐIỂM XÉT TUYỂN ĐẠI HỌC -->
       <section class="card-panel">
         <div class="panel-header">
           <div class="panel-title">
-            <div class="panel-title-icon"><i data-lucide="calculator" size="18"></i></div>
+            <div class="panel-title-icon">
+              <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+            </div>
             <span>Tính Điểm Xét Tuyển Đại Học</span>
           </div>
         </div>
@@ -1321,11 +1368,13 @@
         </div>
       </section>
 
-      <!-- TÍNH NĂNG MỚI 4: NHIỆM VỤ TÍCH ĐIỂM XP & DANH HIỆU -->
+      <!-- NHIỆM VỤ TÍCH ĐIỂM XP -->
       <section class="card-panel">
         <div class="panel-header">
           <div class="panel-title">
-            <div class="panel-title-icon"><i data-lucide="trophy" size="18"></i></div>
+            <div class="panel-title-icon">
+              <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            </div>
             <span>Nhiệm Vụ Hằng Ngày & Huy Hiệu</span>
           </div>
           <span class="xp-pill" id="userXpBadge">⭐ 350 XP</span>
@@ -1349,46 +1398,138 @@
       <!-- KHU VỰC GÓI PRO -->
       <section class="pro-showcase">
         <div class="pro-showcase-head">
-          <h3><i data-lucide="crown" size="18"></i> Nâng cấp EduCare Pro</h3>
+          <h3>👑 Nâng cấp EduCare Pro</h3>
           <span style="font-size:0.7rem; color:#94a3b8;">Gói học tập toàn diện</span>
         </div>
         <div class="pro-feature-list">
           <div class="pro-feat-item">
-            <i data-lucide="check-circle-2" size="15" color="#fbbf24"></i>
-            <span>Giải đề AI & Chấm tự luận không giới hạn</span>
+            <span>✓ Giải đề AI & Chấm tự luận không giới hạn</span>
           </div>
           <div class="pro-feat-item">
-            <i data-lucide="check-circle-2" size="15" color="#fbbf24"></i>
-            <span>Xuất Sơ đồ tư duy & Đề thi ra file PDF/Word</span>
+            <span>✓ Luyện đề V-ACT, H-SCA, HSA chuẩn cấu trúc</span>
           </div>
           <div class="pro-feat-item">
-            <i data-lucide="check-circle-2" size="15" color="#fbbf24"></i>
-            <span>Gia sư AI phân tích lỗ hổng từng chuyên đề</span>
+            <span>✓ Gia sư AI phân tích lỗ hổng từng chuyên đề</span>
           </div>
           <div class="pro-feat-item">
-            <i data-lucide="check-circle-2" size="15" color="#fbbf24"></i>
-            <span>Đồng bộ lịch sử học tập đa thiết bị</span>
+            <span>✓ Đồng bộ lịch sử học tập đa thiết bị</span>
           </div>
         </div>
         <button class="btn-gold-full" onclick="openModal('proModal')">
-          <span>Khám phá quyền lợi & Bảng giá Pro</span>
-          <i data-lucide="arrow-right" size="16"></i>
+          <span>Khám phá quyền lợi & Bảng giá Pro →</span>
         </button>
       </section>
     </div>
 
-    <!-- ================= VIEW 2: GIẢI ĐỀ AI ================= -->
+    <!-- ================= VIEW 2: LUYỆN THI ĐÁNH GIÁ NĂNG LỰC (V-ACT, H-SCA, HSA, TSA) ================= -->
+    <div id="tab-dgnl" class="tab-view">
+      <section class="card-panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="panel-title-icon">
+              <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            </div>
+            <span>Luyện Đánh Giá Năng Lực & Chuyên Biệt</span>
+          </div>
+        </div>
+
+        <label class="form-label">1. Chọn kỳ thi mục tiêu:</label>
+        <div class="dgnl-exam-chips" id="dgnlExamChips">
+          <div class="exam-chip active" onclick="selectDgnlExam('vact', this)">
+            <strong>🎓 V-ACT (ĐHQG TP.HCM)</strong>
+            <span>120 câu • Thang 1200đ</span>
+          </div>
+          <div class="exam-chip" onclick="selectDgnlExam('hsca', this)">
+            <strong>🏫 H-SCA (ĐHSP TP.HCM)</strong>
+            <span>ĐGNL Chuyên biệt từng môn</span>
+          </div>
+          <div class="exam-chip" onclick="selectDgnlExam('hsa', this)">
+            <strong>🏛️ HSA (ĐHQG Hà Nội)</strong>
+            <span>Tư duy định lượng & định tính</span>
+          </div>
+          <div class="exam-chip" onclick="selectDgnlExam('tsa', this)">
+            <strong>⚙️ TSA (ĐH Bách khoa HN)</strong>
+            <span>Đánh giá tư duy Toán - Đọc - KH</span>
+          </div>
+        </div>
+
+        <!-- TỔNG HỢP ĐỀ CHÍNH THỨC & MINH HỌA CÁC NĂM VỪA RỒI (2023 - 2026) -->
+        <div style="margin-top:14px;">
+          <label class="form-label">2. Kho đề tổng hợp các năm vừa rồi (2023 – 2026):</label>
+          <div id="dgnlPastPapersList"></div>
+        </div>
+      </section>
+
+      <!-- AI TẠO ĐỀ MỚI & LÀM BÀI TRỰC TIẾP NGAY TRÊN WEB -->
+      <section class="card-panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="panel-title-icon">
+              <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>
+            </div>
+            <span>AI Sinh Đề Mới & Luyện Thi Trực Tiếp</span>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div>
+            <label class="form-label">Cấu trúc kỳ thi</label>
+            <select class="form-select" id="aiDgnlType">
+              <option value="V-ACT (ĐHQG TP.HCM)">V-ACT (ĐHQG TP.HCM)</option>
+              <option value="H-SCA (ĐHSP TP.HCM)">H-SCA (ĐHSP TP.HCM)</option>
+              <option value="HSA (ĐHQG Hà Nội)">HSA (ĐHQG Hà Nội)</option>
+              <option value="TSA (ĐH Bách khoa HN)">TSA (ĐH Bách khoa HN)</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">Phân môn / Cấu phần</label>
+            <select class="form-select" id="aiDgnlSection">
+              <option value="Tổng hợp Tư duy Logic & Phân tích số liệu">Logic & Phân tích số liệu</option>
+              <option value="Sử dụng ngôn ngữ (Tiếng Việt & Tiếng Anh)">Ngôn ngữ (Việt - Anh)</option>
+              <option value="Chuyên biệt Địa lí & Khoa học Xã hội">Chuyên biệt Địa lí - KHXH</option>
+              <option value="Toán học & Tư duy định lượng">Toán & Tư duy định lượng</option>
+              <option value="Giải quyết vấn đề Khoa học Tự nhiên">Khoa học Tự nhiên</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn-primary-full" onclick="generateDgnlLiveTest()">
+          <span>🤖 AI Tạo Đề Luyện Mới & Làm Bài Ngay</span>
+        </button>
+
+        <!-- KHU VỰC LÀM ĐỀ ĐGNL TRỰC TIẾP CÓ ĐỒNG HỒ & CHẤM ĐIỂM -->
+        <div id="dgnlLiveArena" style="display:none; margin-top:14px; border-top:1px solid var(--border-color); padding-top:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; background:var(--primary-light); padding:8px 12px; border-radius:10px;">
+            <strong id="dgnlTestTitle" style="font-size:0.82rem; color:var(--primary);">Đề luyện tập ĐGNL</strong>
+            <span id="dgnlTimerDisplay" style="font-size:0.8rem; font-weight:800; color:#dc2626;">⏱️ 15:00</span>
+          </div>
+
+          <div id="dgnlQuestionsContainer"></div>
+
+          <button class="btn-primary-full" style="margin-top:12px; background:linear-gradient(135deg, #059669, #10b981);" onclick="submitDgnlLiveTest()">
+            <span>✅ Nộp Bài & Xem Điểm + Giải Thích Chi Tiết</span>
+          </button>
+
+          <div class="result-box" id="dgnlScoreSummaryBox"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= VIEW 3: GIẢI ĐỀ AI ================= -->
     <div id="tab-giaide" class="tab-view">
       <section class="card-panel">
         <div class="panel-header">
           <div class="panel-title">
-            <div class="panel-title-icon"><i data-lucide="zap" size="18"></i></div>
+            <div class="panel-title-icon">
+              <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
             <span>Giải Đề & Phân Tích Đáp Án AI</span>
           </div>
         </div>
         <div class="form-group">
-          <label class="form-label">Chọn môn học cần giải</label>
+          <label class="form-label">Chọn môn học hoặc dạng đề ĐGNL</label>
           <select class="form-select" id="examSubject">
+            <option>ĐGNL V-ACT / H-SCA</option>
             <option>Toán học</option>
             <option>Ngữ văn</option>
             <option>Tiếng Anh</option>
@@ -1408,25 +1549,26 @@
           <textarea class="form-textarea" id="examPromptInput" placeholder="Dán câu hỏi hoặc đề bài tại đây để AI phân tích từng bước..."></textarea>
         </div>
         <button class="btn-primary-full" onclick="solveExamDemo()">
-          <i data-lucide="cpu" size="18"></i>
-          <span>Phân Tích & Giải Chi Tiết Từng Bước</span>
+          <span>⚡ Phân Tích & Giải Chi Tiết Từng Bước</span>
         </button>
         <div class="result-box" id="examResultBox"></div>
       </section>
     </div>
 
-    <!-- ================= VIEW 3: HỎI GIA SƯ AI ================= -->
+    <!-- ================= VIEW 4: HỎI GIA SƯ AI ================= -->
     <div id="tab-giasu" class="tab-view">
       <section class="card-panel">
         <div class="panel-header">
           <div class="panel-title">
-            <div class="panel-title-icon"><i data-lucide="bot" size="18"></i></div>
+            <div class="panel-title-icon">
+              <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="10" x="3" y="11" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" x2="8" y1="16" y2="16"/><line x1="16" x2="16" y1="16" y2="16"/></svg>
+            </div>
             <span>Gia Sư AI 1-1 Thông Minh</span>
           </div>
         </div>
         <div class="chat-box" id="tutorChatBox">
           <div class="chat-msg ai">
-            Chào bạn! Mình là Gia sư EduCare AI. Bạn đang gặp khó khăn ở bài tập hay chuyên đề nào trong bộ SGK Kết nối tri thức? Cứ nhắn cho mình nhé!
+            Chào bạn! Mình là Gia sư EduCare AI. Bạn cần hỗ trợ bài tập SGK Kết nối tri thức hay mẹo giải nhanh các câu tư duy logic V-ACT, H-SCA? Cứ nhắn cho mình nhé!
           </div>
         </div>
         <div style="display:flex; gap:8px;">
@@ -1436,45 +1578,14 @@
       </section>
     </div>
 
-    <!-- ================= VIEW 4: KẾT QUẢ & PHÂN TÍCH NĂNG LỰC ================= -->
-    <div id="tab-ketqua" class="tab-view">
-      <section class="card-panel">
-        <div class="panel-header">
-          <div class="panel-title">
-            <div class="panel-title-icon"><i data-lucide="bar-chart-3" size="18"></i></div>
-            <span>Phân Tích Năng Lực Học Tập</span>
-          </div>
-        </div>
-        <div class="saved-item">
-          <div>
-            <strong>Toán học 12 — Ứng dụng đạo hàm</strong>
-            <p style="font-size:0.75rem; color:var(--text-muted);">Độ chính xác: 85% (17/20 câu)</p>
-          </div>
-          <span style="color:#10b981; font-weight:800; font-size:0.8rem;">Tốt</span>
-        </div>
-        <div class="saved-item">
-          <div>
-            <strong>Địa lí 12 — Địa lí kinh tế Việt Nam</strong>
-            <p style="font-size:0.75rem; color:var(--text-muted);">Độ chính xác: 90% (18/20 câu)</p>
-          </div>
-          <span style="color:#10b981; font-weight:800; font-size:0.8rem;">Xuất sắc</span>
-        </div>
-        <div class="saved-item">
-          <div>
-            <strong>Công nghệ Nông nghiệp 12 — Lâm nghiệp & Thủy sản</strong>
-            <p style="font-size:0.75rem; color:var(--text-muted);">Độ chính xác: 88% (22/25 câu)</p>
-          </div>
-          <span style="color:#2563eb; font-weight:800; font-size:0.8rem;">Tốt</span>
-        </div>
-      </section>
-    </div>
-
     <!-- ================= VIEW 5: THƯ VIỆN / LỊCH SỬ ĐÃ LƯU ================= -->
     <div id="tab-thuvien" class="tab-view">
       <section class="card-panel">
         <div class="panel-header">
           <div class="panel-title">
-            <div class="panel-title-icon"><i data-lucide="library" size="18"></i></div>
+            <div class="panel-title-icon">
+              <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg>
+            </div>
             <span>Kho Tài Liệu & Lịch Sử Đã Lưu</span>
           </div>
         </div>
@@ -1484,26 +1595,26 @@
 
   </main>
 
-  <!-- ================= THANH ĐIỀU HƯỚNG DƯỚI CÙNG ================= -->
+  <!-- ================= THANH ĐIỀU HƯỚNG DƯỚI CÙNG (SVG NỘI TUYẾN) ================= -->
   <nav class="bottom-nav">
     <button class="nav-tab active" data-target="tab-hocbai" onclick="switchTab('tab-hocbai')">
-      <i data-lucide="book-open-check" size="20"></i>
+      <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
       <span>Học bài</span>
     </button>
+    <button class="nav-tab" data-target="tab-dgnl" onclick="switchTab('tab-dgnl')">
+      <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      <span>Luyện ĐGNL</span>
+    </button>
     <button class="nav-tab" data-target="tab-giaide" onclick="switchTab('tab-giaide')">
-      <i data-lucide="file-edit" size="20"></i>
+      <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
       <span>Giải đề</span>
     </button>
-    <button class="nav-tab" data-target="tab-ketqua" onclick="switchTab('tab-ketqua')">
-      <i data-lucide="bar-chart-3" size="20"></i>
-      <span>Kết quả</span>
-    </button>
     <button class="nav-tab" data-target="tab-thuvien" onclick="switchTab('tab-thuvien')">
-      <i data-lucide="library" size="20"></i>
+      <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg>
       <span>Thư viện</span>
     </button>
     <button class="nav-tab" onclick="openModal('installModal')">
-      <i data-lucide="smartphone" size="20"></i>
+      <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
       <span>Cài App</span>
     </button>
   </nav>
@@ -1516,7 +1627,6 @@
         <button class="btn-close" onclick="closeModal('authModal')">✕</button>
       </div>
 
-      <!-- KHI CHƯA ĐĂNG NHẬP (TÀI KHOẢN KHÁCH): KHÓA CHỈNH SỬA AVATAR -->
       <div id="loggedOutSection">
         <div class="saved-item" style="background:rgba(37,99,235,0.08); border-color:rgba(37,99,235,0.25);">
           <div style="font-size:0.8rem; color:var(--text-secondary);">
@@ -1558,7 +1668,6 @@
           <span id="authSubmitText">Tạo Tài Khoản & Mở Khóa Tính Năng</span>
         </button>
 
-        <!-- QUẢN LÝ CÁC TÀI KHOẢN ĐÃ ĐĂNG KÝ TRÊN THIẾT BỊ -->
         <div style="margin-top:16px; border-top:1px solid var(--border-color); padding-top:12px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
             <strong style="font-size:0.82rem;">📋 Danh sách tài khoản đã đăng ký trên máy:</strong>
@@ -1568,13 +1677,11 @@
         </div>
       </div>
 
-      <!-- KHI ĐÃ ĐĂNG NHẬP: MỞ KHÓA AVATAR + LỊCH SỬ RIÊNG + QUẢN LÝ TÀI KHOẢN -->
       <div id="loggedInSection" style="display:none;">
         <div class="avatar-preview-wrap">
           <div class="avatar-circle-lg" id="avatarPreviewBox">🦊</div>
           <label class="font-btn" style="cursor:pointer; display:inline-flex; align-items:center; gap:5px;">
-            <i data-lucide="image-plus" size="15"></i>
-            <span>Chọn ảnh đại diện từ máy</span>
+            <span>🖼️ Chọn ảnh đại diện từ máy</span>
             <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event)">
           </label>
           <div style="width:100%;">
@@ -1660,7 +1767,7 @@
         <button class="btn-close" onclick="closeModal('proModal')">✕</button>
       </div>
       <p style="font-size:0.8rem; color:var(--text-secondary);">
-        Nâng cấp trải nghiệm ôn luyện chuyên sâu với trí tuệ nhân tạo bám sát đề minh họa THPT.
+        Nâng cấp trải nghiệm ôn luyện chuyên sâu với trí tuệ nhân tạo bám sát đề minh họa THPT & ĐGNL.
       </p>
       <div class="pricing-cards">
         <div class="price-tier">
@@ -1668,7 +1775,7 @@
           <div class="price-amount">0đ <span style="font-size:0.7rem;">/tháng</span></div>
           <ul class="tier-ul">
             <li>✓ Tóm tắt SGK 13 môn KNTT</li>
-            <li>✓ Sơ đồ tư duy & Flashcard</li>
+            <li>✓ Kho đề ĐGNL các năm</li>
             <li>✓ Tính điểm xét tuyển ĐH</li>
             <li>✓ Lưu lịch sử khi có tài khoản</li>
           </ul>
@@ -1677,7 +1784,7 @@
           <h4>EduCare PRO ⭐</h4>
           <div class="price-amount">49.000đ <span style="font-size:0.7rem;">/tháng</span></div>
           <ul class="tier-ul">
-            <li>✓ <b>Không giới hạn</b> Giải đề AI</li>
+            <li>✓ <b>Không giới hạn</b> AI tạo đề ĐGNL</li>
             <li>✓ Gia sư AI 1-1 chuyên sâu</li>
             <li>✓ Xuất file PDF / Word</li>
             <li>✓ Phân tích lỗ hổng kiến thức</li>
@@ -1706,8 +1813,6 @@
   </div>
 
   <script>
-    lucide.createIcons();
-
     let toastTimeout;
     function showToast(msg) {
       const toast = document.getElementById('toastBanner');
@@ -1813,7 +1918,240 @@
     }
     updateChapters();
 
-    // Mini Quiz 60 giây
+    // ================= KHO ĐỀ ĐGNL CÁC NĂM (V-ACT, H-SCA, HSA, TSA) & AI TẠO ĐỀ MỚI =================
+    const dgnlPastDatabase = {
+      vact: [
+        { title: "Đề Minh Họa V-ACT 2026 (Cấu trúc GDPT 2018)", year: "2026", info: "120 câu • Ngôn ngữ - Toán - Logic & Khoa học", bankKey: "vact_mix" },
+        { title: "Đề Chính Thức V-ACT Đợt 1 & Đợt 2 Năm 2025", year: "2025", info: "Tổng hợp câu hỏi Logic, Phân tích số liệu & Tiếng Việt", bankKey: "vact_mix" },
+        { title: "Đề Chính Thức ĐGNL ĐHQG TP.HCM Năm 2024", year: "2024", info: "120 câu trắc nghiệm khách quan (150 phút)", bankKey: "vact_mix" }
+      ],
+      hsca: [
+        { title: "Đề Minh Họa H-SCA ĐHSP TP.HCM 2026 (Môn Địa lí & Văn)", year: "2026", info: "Đánh giá năng lực chuyên biệt định hướng Sư phạm", bankKey: "hsca_geo" },
+        { title: "Tổng Hợp Đề Thi Chuyên Biệt ĐHSP TP.HCM 2025", year: "2025", info: "Câu hỏi tổng hợp bản đồ, số liệu & vận dụng thực tiễn", bankKey: "hsca_geo" },
+        { title: "Bộ Đề ĐGNL Chuyên Biệt H-SCA Năm 2024", year: "2024", info: "Cấu trúc trắc nghiệm & điền khuyết chuyên sâu", bankKey: "hsca_geo" }
+      ],
+      hsa: [
+        { title: "Đề Tham Khảo HSA ĐHQG Hà Nội 2026 (Tư duy Định tính & Định lượng)", year: "2026", info: "150 câu • Toán học, Ngữ văn - Ngôn ngữ, Khoa học", bankKey: "hsa_mix" },
+        { title: "Tuyển Tập Câu Hỏi Thực Chiến HSA Các Đợt Thi 2025", year: "2025", info: "Chuyên đề Đọc hiểu & Xử lý dữ liệu thống kê", bankKey: "hsa_mix" }
+      ],
+      tsa: [
+        { title: "Đề Minh Họa Đánh Giá Tư Duy TSA Bách Khoa 2026", year: "2026", info: "Tư duy Toán học, Đọc hiểu & Giải quyết vấn đề", bankKey: "hsa_mix" },
+        { title: "Tổng Hợp Đề Thi TSA Các Kíp Thi Năm 2025", year: "2025", info: "Dạng câu hỏi kéo thả, đúng/sai và tư duy logic", bankKey: "hsa_mix" }
+      ]
+    };
+
+    const dgnlQuestionBanks = {
+      vact_mix: [
+        {
+          q: "[Tư duy Logic - V-ACT] Năm người bạn An, Bình, Chi, Dũng, Em xếp thành một hàng dọc. Bình đứng ngay sau An; Chi đứng trước Dũng nhưng sau Em; An đứng sau Dũng. Hỏi ai là người đứng ở vị trí thứ ba?",
+          opts: ["An", "Bình", "Chi", "Dũng"],
+          ans: 3,
+          exp: "Thứ tự từ đầu hàng đến cuối hàng là: Em → Chi → Dũng → An → Bình. Do đó Dũng đứng thứ ba."
+        },
+        {
+          q: "[Sử dụng ngôn ngữ - V-ACT] Chọn từ viết đúng chính tả tiếng Việt trong các phương án sau:",
+          opts: ["Sán lạn", "Sáng lạng", "Sáng lạn", "Xán lạng"],
+          ans: 0,
+          exp: "'Sán lạn' là từ Hán Việt viết đúng chính tả (nghĩa là rực rỡ, tươi sáng)."
+        },
+        {
+          q: "[Phân tích số liệu - V-ACT] Sản lượng lúa của vùng ĐBSCL năm 2020 là 23,8 triệu tấn, năm 2025 đạt 24,99 triệu tấn. Tốc độ tăng trưởng sản lượng lúa giai đoạn này là bao nhiêu?",
+          opts: ["4,5%", "5,0%", "5,5%", "6,0%"],
+          ans: 1,
+          exp: "Tốc độ tăng trưởng = [(24,99 - 23,8) / 23,8] × 100% = (1,19 / 23,8) × 100% = 5,0%."
+        },
+        {
+          q: "[Toán tư duy - V-ACT] Một lớp học có 40 học sinh, trong đó 25 em thích môn Địa lí, 20 em thích môn Ngữ văn và 10 em thích cả hai môn. Hỏi có bao nhiêu học sinh không thích môn nào trong hai môn trên?",
+          opts: ["5", "10", "15", "0"],
+          ans: 0,
+          exp: "Số học sinh thích ít nhất một trong hai môn là: 25 + 20 - 10 = 35 em. Số em không thích môn nào là: 40 - 35 = 5 em."
+        }
+      ],
+      hsca_geo: [
+        {
+          q: "[Chuyên biệt Địa lí - H-SCA] Biện pháp quan trọng nhất để nâng cao giá trị sản phẩm cây công nghiệp lâu năm ở Tây Nguyên hiện nay là gì?",
+          opts: ["Mở rộng tối đa diện tích đất bazan", "Đẩy mạnh công nghiệp chế biến tinh và xây dựng thương hiệu", "Tăng cường xuất khẩu nguyên liệu thô", "Chuyển toàn bộ sang trồng cây lương thực"],
+          ans: 1,
+          exp: "Để nâng cao giá trị gia tăng và hiệu quả kinh tế bền vững, khâu then chốt là chế biến sâu kết hợp xây dựng thương hiệu xuất khẩu."
+        },
+        {
+          q: "[Chuyên biệt Địa lí - H-SCA] Nguyên nhân chủ yếu khiến vùng Đồng bằng sông Cửu Long bị xâm nhập mặn nghiêm trọng vào mùa khô là:",
+          opts: ["Địa hình thấp phẳng, nhiều cửa sông thông ra biển kết hợp lưu lượng nước thượng nguồn giảm", "Mưa lớn tập trung quanh năm", "Hệ thống đê sông ngăn lũ quá cao", "Nhiệt độ trung bình năm thấp"],
+          ans: 0,
+          exp: "Địa hình thấp, hệ thống kênh rạch chằng chịt thông ra biển cùng mùa khô lưu lượng nước sông Mê Kông giảm mạnh khiến thủy triều đẩy nước mặn vào sâu nội đồng."
+        },
+        {
+          q: "[Đọc hiểu Ngữ văn - H-SCA] Biện pháp tu từ nào được sử dụng chủ yếu trong câu: 'Mặt trời của bắp thì nằm trên đồi / Mặt trời của mẹ, em nằm trên lưng'?",
+          opts: ["Hoán dụ", "Ẩn dụ", "Nói quá", "Điệp ngữ vòng"],
+          ans: 1,
+          exp: "Hình ảnh 'Mặt trời của mẹ' là ẩn dụ chỉ đứa con — nguồn sống, niềm hạnh phúc và hy vọng của người mẹ."
+        },
+        {
+          q: "[Tư duy Khoa học Xã hội - H-SCA] Theo quy định của pháp luật Việt Nam, công dân thực hiện quyền tự do kinh doanh phải gắn liền với nghĩa vụ nào sau đây?",
+          opts: ["Nộp thuế đầy đủ theo quy định của pháp luật", "Chỉ kinh doanh trong phạm vi tỉnh cư trú", "Không được thuê thêm lao động", "Miễn toàn bộ trách nhiệm bảo vệ môi trường"],
+          ans: 0,
+          exp: "Quyền tự do kinh doanh luôn đi đôi với nghĩa vụ nộp thuế, bảo vệ môi trường và quyền lợi người tiêu dùng."
+        }
+      ],
+      hsa_mix: [
+        {
+          q: "[Tư duy Định lượng - HSA] Cho cấp số cộng (uₙ) có u₁ = 3 và công sai d = 4. Giá trị của u₁₀ bằng bao nhiêu?",
+          opts: ["36", "39", "40", "43"],
+          ans: 1,
+          exp: "Công thức số hạng tổng quát: u₁₀ = u₁ + 9d = 3 + 9×4 = 39."
+        },
+        {
+          q: "[Tư duy Định tính - HSA] Dòng nào nêu đúng đặc điểm của phong cách ngôn ngữ chính luận?",
+          opts: ["Tính công khai về quan điểm chính trị, tính chặt chẽ trong lập luận và tính truyền cảm", "Tính cá thể hóa cao và giàu hình ảnh hư cấu", "Chỉ dùng các thuật ngữ khoa học tự nhiên", "Mang tính chất khẩu ngữ tự nhiên hằng ngày"],
+          ans: 0,
+          exp: "Văn bản chính luận có 3 đặc trưng cơ bản: tính công khai về quan điểm, tính chặt chẽ trong diễn đạt/suy luận và tính truyền cảm thuyết phục."
+        },
+        {
+          q: "[Giải quyết vấn đề - TSA] Một đoàn tàu dài 120m chạy qua một cây cầu dài 480m với vận tốc 54 km/h. Thời gian từ lúc đầu tàu lên cầu đến lúc toa cuối cùng rời khỏi cầu là:",
+          opts: ["32 giây", "40 giây", "45 giây", "36 giây"],
+          ans: 1,
+          exp: "Đổi 54 km/h = 15 m/s. Tổng quãng đường tàu đi qua hết cầu là 120 + 480 = 600m. Thời gian t = 600 / 15 = 40 giây."
+        }
+      ]
+    };
+
+    let currentDgnlExamKey = 'vact';
+    let activeDgnlQuestions = [];
+    let dgnlUserAnswers = {};
+    let dgnlTimerInterval = null;
+
+    function selectDgnlExam(examKey, el) {
+      currentDgnlExamKey = examKey;
+      document.querySelectorAll('#dgnlExamChips .exam-chip').forEach(c => c.classList.remove('active'));
+      if (el) el.classList.add('active');
+      renderDgnlPastPapers();
+    }
+
+    function renderDgnlPastPapers() {
+      const list = dgnlPastDatabase[currentDgnlExamKey] || dgnlPastDatabase.vact;
+      const container = document.getElementById('dgnlPastPapersList');
+      container.innerHTML = list.map((item, i) => `
+        <div class="saved-item">
+          <div style="min-width:0;">
+            <strong style="font-size:0.84rem; display:block;">${item.title}</strong>
+            <p style="font-size:0.73rem; color:var(--text-muted);">${item.info}</p>
+          </div>
+          <button class="font-btn" style="background:var(--primary); color:#fff; border:none; flex-shrink:0;" onclick="startPastPaperPractice('${item.bankKey}', '${item.title}')">
+            Ôn ngay
+          </button>
+        </div>
+      `).join('');
+    }
+    renderDgnlPastPapers();
+
+    function startPastPaperPractice(bankKey, title) {
+      const pool = dgnlQuestionBanks[bankKey] || dgnlQuestionBanks.vact_mix;
+      launchDgnlArena(title, pool);
+    }
+
+    function generateDgnlLiveTest() {
+      const examType = document.getElementById('aiDgnlType').value;
+      const section = document.getElementById('aiDgnlSection').value;
+      let pool = dgnlQuestionBanks.vact_mix;
+      if (examType.includes('H-SCA') || section.includes('Địa lí')) pool = dgnlQuestionBanks.hsca_geo;
+      else if (examType.includes('HSA') || examType.includes('TSA')) pool = dgnlQuestionBanks.hsa_mix;
+
+      // Trộn ngẫu nhiên câu hỏi để tạo đề mới mỗi lần bấm
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      launchDgnlArena(`Đề AI Mới • ${examType} (${section})`, shuffled);
+      showToast("🤖 AI đã tạo xong đề ĐGNL mới! Bắt đầu làm bài nhé.");
+    }
+
+    function launchDgnlArena(title, questions) {
+      activeDgnlQuestions = questions;
+      dgnlUserAnswers = {};
+      document.getElementById('dgnlTestTitle').innerText = title;
+      document.getElementById('dgnlScoreSummaryBox').classList.remove('show');
+      document.getElementById('dgnlLiveArena').style.display = 'block';
+
+      const qContainer = document.getElementById('dgnlQuestionsContainer');
+      qContainer.innerHTML = questions.map((item, qIdx) => `
+        <div style="margin-bottom:14px; padding:12px; border-radius:12px; background:var(--bg-subtle); border:1px solid var(--border-color);">
+          <p style="font-size:0.84rem; font-weight:700; margin-bottom:8px;">Câu ${qIdx + 1}: ${item.q}</p>
+          ${item.opts.map((opt, oIdx) => `
+            <button type="button" class="quiz-option" id="dgnl_q${qIdx}_o${oIdx}" onclick="chooseDgnlOption(${qIdx}, ${oIdx})">
+              ${String.fromCharCode(65 + oIdx)}. ${opt}
+            </button>
+          `).join('')}
+          <div id="dgnl_exp_${qIdx}" style="display:none; margin-top:8px; font-size:0.78rem; color:var(--text-secondary); background:var(--bg-card); padding:8px; border-radius:8px; border-left:3px solid #10b981;"></div>
+        </div>
+      `).join('');
+
+      // Đồng hồ đếm ngược 15 phút cho bài luyện ĐGNL
+      clearInterval(dgnlTimerInterval);
+      let secs = 15 * 60;
+      const timerEl = document.getElementById('dgnlTimerDisplay');
+      timerEl.innerText = "⏱️ 15:00";
+      dgnlTimerInterval = setInterval(() => {
+        if (secs <= 0) {
+          clearInterval(dgnlTimerInterval);
+          submitDgnlLiveTest();
+          return;
+        }
+        secs--;
+        timerEl.innerText = `⏱️ ${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
+      }, 1000);
+
+      document.getElementById('dgnlLiveArena').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function chooseDgnlOption(qIdx, oIdx) {
+      dgnlUserAnswers[qIdx] = oIdx;
+      const totalOpts = activeDgnlQuestions[qIdx].opts.length;
+      for (let i = 0; i < totalOpts; i++) {
+        const btn = document.getElementById(`dgnl_q${qIdx}_o${i}`);
+        if (btn) {
+          btn.style.borderColor = (i === oIdx) ? 'var(--primary)' : 'var(--border-color)';
+          btn.style.background = (i === oIdx) ? 'var(--primary-light)' : 'var(--bg-subtle)';
+        }
+      }
+    }
+
+    function submitDgnlLiveTest() {
+      clearInterval(dgnlTimerInterval);
+      let correctCount = 0;
+      activeDgnlQuestions.forEach((item, qIdx) => {
+        const userChoice = dgnlUserAnswers[qIdx];
+        if (userChoice === item.ans) correctCount++;
+
+        item.opts.forEach((_, oIdx) => {
+          const btn = document.getElementById(`dgnl_q${qIdx}_o${oIdx}`);
+          if (!btn) return;
+          btn.disabled = true;
+          btn.style.borderColor = '';
+          btn.style.background = '';
+          if (oIdx === item.ans) btn.classList.add('correct');
+          else if (oIdx === userChoice) btn.classList.add('wrong');
+        });
+
+        const expBox = document.getElementById(`dgnl_exp_${qIdx}`);
+        if (expBox) {
+          expBox.style.display = 'block';
+          expBox.innerHTML = `<b>💡 Giải thích:</b> ${item.exp}`;
+        }
+      });
+
+      const total = activeDgnlQuestions.length;
+      const scaledScore = Math.round((correctCount / total) * 1200);
+      const summary = document.getElementById('dgnlScoreSummaryBox');
+      summary.classList.add('show');
+      summary.innerHTML = `
+        <strong style="font-size:0.95rem; color:var(--primary);">🎯 Kết quả luyện tập ĐGNL: ${correctCount}/${total} câu đúng</strong>
+        <p style="margin-top:4px;">Điểm quy đổi tương đương thang V-ACT: <b>${scaledScore} / 1200 điểm</b></p>
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">Xem phần giải thích chi tiết màu xanh bên dưới từng câu hỏi.</p>
+      `;
+
+      const title = document.getElementById('dgnlTestTitle').innerText;
+      addSavedDoc(`${title} (${correctCount}/${total} câu)`, "Luyện ĐGNL");
+      showToast(`🎉 Hoàn thành bài ĐGNL: ${correctCount}/${total} câu đúng!`);
+    }
+
+    // Mini Quiz 60 giây trang chủ
     const miniQuizzes = [
       {
         q: "[Địa lí 12] Vùng kinh tế nào dẫn đầu cả nước về sản lượng thủy sản khai thác và nuôi trồng?",
@@ -1923,7 +2261,7 @@
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition) {
         icon.classList.add('listening');
-        status.innerText = "Đang nghe lệnh: thử nói 'Giải đề' hoặc 'Thư viện'...";
+        status.innerText = "Đang nghe lệnh: thử nói 'Luyện đánh giá năng lực'...";
         setTimeout(() => {
           icon.classList.remove('listening');
           status.innerText = "Bấm đồng hồ để đếm ngược 25p học tập";
@@ -1937,10 +2275,10 @@
       recognition.onresult = (event) => {
         const transcript = event.results[0][0].transcript.toLowerCase();
         showToast(`🎙️ Bạn vừa nói: "${transcript}"`);
-        if (transcript.includes('giải đề')) switchTab('tab-giaide');
+        if (transcript.includes('năng lực') || transcript.includes('đgnl')) switchTab('tab-dgnl');
+        else if (transcript.includes('giải đề')) switchTab('tab-giaide');
         else if (transcript.includes('gia sư')) switchTab('tab-giasu');
         else if (transcript.includes('thư viện') || transcript.includes('kho')) switchTab('tab-thuvien');
-        else if (transcript.includes('kết quả')) switchTab('tab-ketqua');
         else switchTab('tab-hocbai');
       };
       recognition.onend = () => {
@@ -2003,7 +2341,7 @@
             <div style="font-size:2rem; margin-bottom:6px;">🔒</div>
             <strong style="display:block; margin-bottom:4px;">Bạn đang ở chế độ Tài khoản Khách</strong>
             <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;">
-              Tài khoản khách không lưu được lịch sử ôn tập. Hãy đăng ký hoặc đăng nhập để lưu trữ bài tóm tắt và đề đã giải riêng cho bạn.
+              Tài khoản khách không lưu được lịch sử ôn tập. Hãy đăng ký hoặc đăng nhập để lưu trữ bài tóm tắt và đề ĐGNL đã luyện riêng cho bạn.
             </p>
             <button class="btn-primary-full" onclick="openModal('authModal')">Đăng nhập / Đăng ký ngay</button>
           </div>
@@ -2014,7 +2352,7 @@
       const docs = getUserDocs(user.email);
       document.getElementById('statSavedCount').innerText = docs.length;
       if (!docs.length) {
-        container.innerHTML = '<p style="font-size:0.84rem; color:var(--text-muted);">Tài khoản của bạn chưa lưu tài liệu nào. Hãy thử tạo tóm tắt SGK hoặc giải một đề bài nhé!</p>';
+        container.innerHTML = '<p style="font-size:0.84rem; color:var(--text-muted);">Tài khoản của bạn chưa lưu tài liệu nào. Hãy thử tạo tóm tắt SGK hoặc làm một đề ĐGNL nhé!</p>';
         return;
       }
       container.innerHTML = docs.map((item, idx) => `
@@ -2322,8 +2660,7 @@
     applyUserUI();
 
     function activateProStatus() {
-      document.getElementById('userPlanBadge').innerHTML = '<i data-lucide="crown" size="12"></i> Thành viên EduCare PRO';
-      lucide.createIcons();
+      document.getElementById('userPlanBadge').innerHTML = '👑 Thành viên EduCare PRO';
       closeModal('proModal');
       showToast("👑 Đã kích hoạt huy hiệu EduCare PRO!");
     }
