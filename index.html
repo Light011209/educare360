@@ -926,24 +926,616 @@
       flex-shrink: 0;
       margin-top: 2px;
     }
+
+    /* === NÂNG CẤP GIAO DIỆN KHKT 2026 & TRỢ NĂNG HỌC SINH KHUYẾT TẬT (UDL / WCAG AAA) === */
+    body.dyslexia-mode {
+      letter-spacing: 0.06em;
+      word-spacing: 0.16em;
+      line-height: 1.95 !important;
+      font-family: Verdana, "Segoe UI", Arial, sans-serif !important;
+    }
+    body.dyslexia-mode p, body.dyslexia-mode div, body.dyslexia-mode button, body.dyslexia-mode li {
+      line-height: 1.95 !important;
+    }
+    body.large-touch-mode button,
+    body.large-touch-mode select,
+    body.large-touch-mode input[type="text"],
+    body.large-touch-mode .quiz-option,
+    body.large-touch-mode .nav-item {
+      min-height: 54px !important;
+      font-size: 1.06em !important;
+      border-width: 2px !important;
+    }
+    body.large-touch-mode .sub-tab-btn {
+      padding: 13px 18px !important;
+    }
+    .reading-ruler-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 46px;
+      background: rgba(250, 204, 21, 0.24);
+      border-top: 2px solid #eab308;
+      border-bottom: 2px solid #eab308;
+      pointer-events: none;
+      z-index: 999;
+      display: none;
+      transform: translateY(-50%);
+    }
+    body.ruler-active .reading-ruler-bar {
+      display: block;
+    }
+    .a11y-quick-drawer {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: none;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
+    }
+    .a11y-quick-drawer.open {
+      display: block;
+    }
+    .a11y-preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    @media (min-width: 560px) {
+      .a11y-preset-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .a11y-preset-btn {
+      background: #1e293b;
+      color: #ffffff;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 9px 8px;
+      font-size: 0.81em;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      line-height: 1.35;
+    }
+    .a11y-preset-btn.active-preset {
+      background: #2563eb;
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.45);
+    }
+    .voice-cmd-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 0.84em;
+    }
+    body.high-contrast .voice-cmd-bar {
+      background: #1a1a1a;
+      border-color: #ffea00;
+    }
+    .btn-voice-mic {
+      background: #dc2626;
+      color: #ffffff;
+      border: none;
+      border-radius: 99px;
+      padding: 7px 13px;
+      font-weight: 800;
+      font-size: 0.84em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .btn-voice-mic.listening {
+      background: #16a34a;
+      animation: pulseMic 1.1s infinite;
+    }
+    @keyframes pulseMic {
+      0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.6); }
+      70% { box-shadow: 0 0 0 8px rgba(22, 163, 74, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+    }
+    .sign-lang-box {
+      display: none;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      border: 1px solid #38bdf8;
+    }
+    .sign-lang-box.show {
+      display: block;
+    }
+    .sign-char-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+    .sign-token {
+      background: #1e293b;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 5px 8px;
+      text-align: center;
+      min-width: 44px;
+    }
+    .sign-token .hand {
+      font-size: 1.35em;
+      display: block;
+    }
+    .sign-token .lbl {
+      font-size: 0.72em;
+      color: #38bdf8;
+      font-weight: 800;
+    }
+    .kntt-search-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .kntt-search-results {
+      max-height: 220px;
+      overflow-y: auto;
+      margin-top: 6px;
+    }
+    .kntt-hit-item {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 6px;
+      cursor: pointer;
+      background: var(--bg-color);
+      font-size: 0.85em;
+    }
+    .kntt-hit-item:hover {
+      border-color: var(--primary);
+    }
+    .pomodoro-pill {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      border-radius: 99px;
+      padding: 4px 10px;
+      font-size: 0.78em;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .isef-metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .isef-metric-card {
+      background: var(--primary-light);
+      border-radius: 10px;
+      padding: 10px;
+      border-left: 4px solid var(--primary);
+    }
+    .isef-metric-card strong {
+      display: block;
+      font-size: 1.15em;
+      color: var(--primary);
+    }
+    .isef-metric-card span {
+      font-size: 0.78em;
+      color: var(--muted-text);
+      font-weight: 600;
+    }
+
+
+    /* === NÂNG CẤP TURBO SOLVER & TÍNH NĂNG TRỰC QUAN v10 === */
+    .quick-hub-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .hub-tile {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 9px 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .hub-tile:active { transform: scale(0.96); }
+    .hub-tile:hover { border-color: var(--primary); }
+    .hub-tile .hub-ico { font-size: 1.35em; display: block; margin-bottom: 2px; }
+    .hub-tile .hub-lbl { font-size: 0.74em; font-weight: 800; color: var(--text-color); display: block; }
+
+    .solver-turbo-panel {
+      display: none;
+      background: linear-gradient(145deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      border: 2px solid #10b981;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 26px rgba(5, 150, 105, 0.22);
+    }
+    .solver-turbo-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .solver-speed-tag {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      border: 1px solid #10b981;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 0.78em;
+      font-weight: 800;
+    }
+    .solver-progress-track {
+      width: 100%;
+      height: 11px;
+      background: #334155;
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .solver-progress-fill {
+      height: 100%;
+      width: 6%;
+      background: linear-gradient(90deg, #10b981, #38bdf8);
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+    .solver-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+      text-align: center;
+    }
+    .solver-metric-box {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 9px;
+      padding: 6px 4px;
+    }
+    .solver-metric-box strong {
+      display: block;
+      font-size: 0.98em;
+      color: #38bdf8;
+    }
+    .solver-metric-box span {
+      font-size: 0.72em;
+      color: #cbd5e1;
+    }
+    .solver-filter-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .filter-chip {
+      padding: 5px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-color);
+      color: var(--text-color);
+      font-size: 0.8em;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-chip.active {
+      background: #059669;
+      color: #fff;
+      border-color: #059669;
+    }
+    .calc-pad-box {
+      display: none;
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+    .calc-pad-box.open { display: block; }
+    .symbol-keys {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .sym-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-weight: 700;
+      font-size: 0.86em;
+      cursor: pointer;
+      color: var(--primary);
+    }
+    .daily-goal-bar {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 0.82em;
+    }
+    .goal-track {
+      height: 7px;
+      background: var(--primary-light);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+    .goal-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      transition: width 0.3s ease;
+    }
+
+
+    /* === HỆ THỐNG GIAO DIỆN SÁNG / TỐI & MÀU CHỦ ĐẠO (v10.1) === */
+    body.dark-mode {
+      --bg-color: #0b1120;
+      --card-bg: #111827;
+      --text-color: #f1f5f9;
+      --muted-text: #94a3b8;
+      --border-color: #1e293b;
+      --nav-bg: rgba(17, 24, 39, 0.96);
+    }
+
+    body.dark-mode .mindmap-viewport {
+      background: #0f172a;
+    }
+
+    body.dark-mode .voice-cmd-bar {
+      background: #172554;
+      border-color: #1e40af;
+    }
+
+    body.dark-mode .solved-tip {
+      background: #422006;
+      color: #fde68a;
+    }
+
+    body.dark-mode .quick-key-pill {
+      background: #064e3b;
+      color: #a7f3d0;
+      border-color: #059669;
+    }
+
+    body.dark-mode .quiz-option.correct {
+      background: #064e3b;
+      border-color: #10b981;
+      color: #d1fae5;
+    }
+
+    body.dark-mode .quiz-option.wrong {
+      background: #7f1d1d;
+      border-color: #ef4444;
+      color: #fee2e2;
+    }
+
+    body.dark-mode .speed-badge {
+      background: #064e3b;
+      color: #6ee7b7;
+    }
+
+    body.dark-mode .pomodoro-pill {
+      background: #451a03;
+      color: #fcd34d;
+      border-color: #d97706;
+    }
+
+    .theme-mode-switch {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .mode-choice-btn {
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-color);
+      color: var(--text-color);
+      font-weight: 700;
+      font-size: 0.86em;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .mode-choice-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .accent-palette-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .accent-palette-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .accent-swatch-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 9px 6px;
+      border-radius: 12px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-color);
+      color: var(--text-color);
+      font-size: 0.78em;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .accent-swatch-btn:active {
+      transform: scale(0.96);
+    }
+
+    .accent-swatch-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .swatch-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.22);
+    }
+
+    .theme-popover {
+      display: none;
+      position: fixed;
+      top: calc(54px + var(--safe-top));
+      right: 12px;
+      width: min(330px, calc(100vw - 24px));
+      background: var(--card-bg);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 14px;
+      z-index: 250;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.28);
+    }
+
+    .theme-popover.open {
+      display: block;
+    }
+
   </style>
 </head>
 <body>
 
-  <!-- Thanh App trên cùng -->
+  <!-- Thước đọc chống nhảy dòng cho học sinh khó đọc (Dyslexia Reading Ruler) -->
+  <div id="readingRulerBar" class="reading-ruler-bar"></div>
+
+  <!-- Thanh App trên cùng (Gọn gàng 1 dòng, trực quan chuẩn Mobile App) -->
   <div class="top-app-bar">
-    <div class="brand-title">
+    <div class="brand-title" style="white-space: nowrap; flex-shrink: 0;">
       <span>🎓 EduCare AI 360°</span>
-      <span class="brand-badge">KNTT 2026</span>
     </div>
-    <div class="a11y-btns">
-      <button type="button" onclick="changeFontSize(-2)">A-</button>
-      <button type="button" onclick="changeFontSize(2)">A+</button>
-      <button type="button" onclick="toggleContrast()">🌓</button>
+    <div class="a11y-btns" style="flex-shrink: 0;">
+      <button type="button" onclick="toggleThemePopover()" title="Giao diện Sáng/Tối & Màu chủ đạo" style="white-space: nowrap;">🎨 Giao diện</button>
+      <button type="button" onclick="toggleA11yDrawer()" title="Trợ năng Học sinh khuyết tật" style="white-space: nowrap;">♿ Trợ năng</button>
+      <button type="button" onclick="changeFontSize(-2)" title="Giảm cỡ chữ">A-</button>
+      <button type="button" onclick="changeFontSize(2)" title="Tăng cỡ chữ">A+</button>
+    </div>
+  </div>
+
+  <!-- Bảng tùy chỉnh nhanh Giao diện Sáng / Tối & Màu chủ đạo -->
+  <div id="themePopover" class="theme-popover">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <strong style="font-size:0.94em;">🎨 Tùy chỉnh Giao diện & Màu sắc</strong>
+      <button type="button" onclick="toggleThemePopover()" style="background:none;border:none;color:var(--muted-text);font-weight:bold;font-size:1.1em;cursor:pointer;">✕</button>
+    </div>
+    <div style="font-size:0.8em; font-weight:700; color:var(--muted-text); margin-bottom:6px;">1. Chế độ nền:</div>
+    <div class="theme-mode-switch">
+      <button type="button" class="mode-choice-btn" data-theme-mode="light" onclick="setThemeMode('light')">☀️ Sáng</button>
+      <button type="button" class="mode-choice-btn" data-theme-mode="dark" onclick="setThemeMode('dark')">🌙 Tối</button>
+      <button type="button" class="mode-choice-btn" data-theme-mode="contrast" onclick="setThemeMode('contrast')">🌓 Tương phản</button>
+    </div>
+    <div style="font-size:0.8em; font-weight:700; color:var(--muted-text); margin-bottom:6px;">2. Màu chủ đạo:</div>
+    <div class="accent-palette-grid" style="grid-template-columns: repeat(3, 1fr);">
+      <button type="button" class="accent-swatch-btn" data-accent="blue" onclick="setAccentTheme('blue')">
+        <span class="swatch-circle" style="background:#1d4ed8;"></span>
+        <span>Xanh dương</span>
+      </button>
+      <button type="button" class="accent-swatch-btn" data-accent="emerald" onclick="setAccentTheme('emerald')">
+        <span class="swatch-circle" style="background:#059669;"></span>
+        <span>Xanh ngọc</span>
+      </button>
+      <button type="button" class="accent-swatch-btn" data-accent="violet" onclick="setAccentTheme('violet')">
+        <span class="swatch-circle" style="background:#7c3aed;"></span>
+        <span>Tím mộng mơ</span>
+      </button>
+      <button type="button" class="accent-swatch-btn" data-accent="rose" onclick="setAccentTheme('rose')">
+        <span class="swatch-circle" style="background:#e11d48;"></span>
+        <span>Hồng đào</span>
+      </button>
+      <button type="button" class="accent-swatch-btn" data-accent="amber" onclick="setAccentTheme('amber')">
+        <span class="swatch-circle" style="background:#d97706;"></span>
+        <span>Cam hổ phách</span>
+      </button>
+      <button type="button" class="accent-swatch-btn" data-accent="cyan" onclick="setAccentTheme('cyan')">
+        <span class="swatch-circle" style="background:#0284c7;"></span>
+        <span>Xanh biển</span>
+      </button>
     </div>
   </div>
 
   <div class="container">
+
+    <!-- Ngăn Trợ năng Toàn diện dành cho Học sinh Khuyết tật (Chuẩn UDL & WCAG AAA) -->
+    <div id="a11yQuickDrawer" class="a11y-quick-drawer">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:0.95em;">♿ Chế độ Hỗ trợ Học sinh Khuyết tật (UDL 2026)</strong>
+        <button type="button" onclick="toggleA11yDrawer()" style="background:none;border:none;color:#cbd5e1;font-weight:bold;cursor:pointer;">✕</button>
+      </div>
+      <div style="font-size:0.79em; color:#cbd5e1; margin-top:2px;">Chọn hồ sơ hỗ trợ tự động tối ưu giao diện, âm thanh, thước đọc & điều hướng rảnh tay:</div>
+      <div class="a11y-preset-grid">
+        <button type="button" id="preset_blind" class="a11y-preset-btn" onclick="applyA11yPreset('blind')">
+          👁️ Khiếm thị / Thị lực kém<br><span style="font-weight:400;font-size:0.88em;opacity:0.85;">Tương phản vàng-đen, chữ lớn, tự đọc</span>
+        </button>
+        <button type="button" id="preset_deaf" class="a11y-preset-btn" onclick="applyA11yPreset('deaf')">
+          👂 Khiếm thính / Nghe kém<br><span style="font-weight:400;font-size:0.88em;opacity:0.85;">Phụ đề trực quan + Ký hiệu chữ cái</span>
+        </button>
+        <button type="button" id="preset_dyslexia" class="a11y-preset-btn" onclick="applyA11yPreset('dyslexia')">
+          📖 Khó đọc (Dyslexia)<br><span style="font-weight:400;font-size:0.88em;opacity:0.85;">Giãn dòng 1.95x + Thước vàng theo tay</span>
+        </button>
+        <button type="button" id="preset_motor" class="a11y-preset-btn" onclick="applyA11yPreset('motor')">
+          🦾 Hạn chế vận động tay<br><span style="font-weight:400;font-size:0.88em;opacity:0.85;">Nút bấm siêu lớn + Điều khiển giọng nói</span>
+        </button>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; gap:8px; flex-wrap:wrap;">
+        <label style="margin:0; font-size:0.8em; font-weight:600; display:flex; align-items:center; gap:6px; cursor:pointer;">
+          <input type="checkbox" id="autoSpeakResultChk" onchange="toggleAutoSpeakSetting()" /> Tự động đọc thành tiếng khi có kết quả
+        </label>
+        <button type="button" onclick="resetAllA11yPresets()" style="background:#334155;color:#fff;border:none;border-radius:7px;padding:5px 10px;font-size:0.78em;font-weight:700;cursor:pointer;">↺ Mặc định</button>
+      </div>
+    </div>
+
+    <!-- Thanh Trợ lý Giọng nói Rảnh tay & Đồng hồ Pomodoro tập trung -->
+    <div class="voice-cmd-bar">
+      <div style="flex:1; min-width:0;">
+        <strong style="color:var(--primary); display:block;">🎙️ Điều khiển Giọng nói Rảnh tay</strong>
+        <span id="voiceCmdStatus" style="font-size:0.88em; color:var(--muted-text);">Nói: "Học bài", "Giải đề", "Đọc bài", "Tương phản", "Thư viện"...</span>
+      </div>
+      <button type="button" class="pomodoro-pill" id="pomodoroBtn" onclick="togglePomodoroTimer()" title="Đồng hồ tập trung 25 phút">🍅 25:00</button>
+      <button type="button" id="voiceMicBtn" class="btn-voice-mic" onclick="toggleVoiceCommand()">🎤 Nói lệnh</button>
+    </div>
 
     <!-- Banner Cài ra Màn hình chính -->
     <div id="installBanner" class="install-banner">
@@ -973,6 +1565,35 @@
       </div>
     </div>
 
+    <!-- Thanh mục tiêu luyện tập mỗi ngày -->
+    <div class="daily-goal-bar">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-weight:800; color:var(--primary);">🎯 Mục tiêu hôm nay: <span id="dailyGoalLabel">0 / 20 câu</span></span>
+        <span id="dailyGoalBadge" style="font-weight:700; color:var(--accent);">Đang tiến hành</span>
+      </div>
+      <div class="goal-track"><div id="dailyGoalFill" class="goal-fill"></div></div>
+    </div>
+
+    <!-- Bảng lối tắt 4 tính năng trực quan 1 chạm -->
+    <div class="quick-hub-strip">
+      <div class="hub-tile" onclick="switchScreen('screenCreate')">
+        <span class="hub-ico">🧠</span>
+        <span class="hub-lbl">Sơ đồ SGK</span>
+      </div>
+      <div class="hub-tile" onclick="switchScreen('screenSolver')">
+        <span class="hub-ico">⚡</span>
+        <span class="hub-lbl">Giải đề AI</span>
+      </div>
+      <div class="hub-tile" onclick="openQuickTutor()">
+        <span class="hub-ico">💬</span>
+        <span class="hub-lbl">Hỏi Gia sư</span>
+      </div>
+      <div class="hub-tile" onclick="switchScreen('screenHistory')">
+        <span class="hub-ico">📂</span>
+        <span class="hub-lbl">Kho đã lưu</span>
+      </div>
+    </div>
+
     <!-- =================================================================== -->
     <!-- MÀN HÌNH 1: HỌC BÀI MỚI (SƠ ĐỒ + FLASHCARD + PODCAST + ĐỀ 18 CÂU)   -->
     <!-- =================================================================== -->
@@ -998,6 +1619,14 @@
         <select id="chapterSelect" onchange="updateKnttPreviewBox('create')"></select>
 
         <div id="knttPreviewCreate" class="kntt-badge-box"></div>
+
+        <details style="margin-bottom: 12px;">
+          <summary style="cursor: pointer; font-weight: 700; font-size: 0.88em; color: var(--primary);">🔎 Tra cứu nhanh toàn bộ 3 bộ SGK Kết nối tri thức 10 – 11 – 12</summary>
+          <div class="kntt-search-box" style="margin-top:8px;">
+            <input type="text" id="knttGlobalSearchInput" placeholder="Gõ công thức, định luật, chương bài (VD: Bayes, Đạo hàm, Dao động, Ester, Vùng kinh tế)..." oninput="searchAllKnttCurriculum()" style="margin-bottom:6px;" />
+            <div id="knttGlobalSearchResults" class="kntt-search-results"></div>
+          </div>
+        </details>
 
         <label for="imageInput">4. Tải tệp bài học / câu hỏi (.DOCX, .PPTX, .PDF, .XLSX, .TXT) hoặc ảnh SGK:</label>
         <div class="upload-box">
@@ -1067,10 +1696,10 @@
           </div>
         </div>
 
-        <label for="solverModeSelect">3. Chế độ giải đáp án:</label>
+        <label for="solverModeSelect">3. Tốc độ & Mức độ giải đáp án:</label>
         <select id="solverModeSelect">
-          <option value="detailed" selected>📘 Giải chi tiết từng câu (Đáp án + Công thức + Các bước giải + Mẹo)</option>
-          <option value="quick_key">⚡ Chốt nhanh Bảng Đáp Án + Giải thích ngắn gọn (Cho đề nhiều câu)</option>
+          <option value="quick_key" selected>⚡ Siêu tốc Turbo (Chốt nhanh Bảng Đáp Án + Giải thích cốt lõi 1–2 dòng — Nhanh gấp 2.5x)</option>
+          <option value="detailed">📘 Giải chi tiết từng câu (Đáp án + Công thức + Các bước giải đầy đủ + Mẹo)</option>
         </select>
 
         <label for="solverImageInput">4. Tải tệp đề bài / trắc nghiệm (.DOCX, .PPTX, .PDF, .XLSX, .TXT) hoặc ảnh chụp:</label>
@@ -1103,16 +1732,59 @@
           <div id="solverPreviewGrid" class="preview-grid"></div>
         </div>
 
-        <label for="solverTextInput">5. Hoặc nhập / dán đề bài & ghi chú (Tùy chọn):</label>
-        <textarea id="solverTextInput" rows="3" placeholder="Ví dụ: Dán câu hỏi bằng chữ tại đây, hoặc ghi chú: 'Giải chi tiết từ câu 1 đến câu 10'..."></textarea>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <label for="solverTextInput" style="margin:0;">5. Nhập / dán đề bài hoặc ghi chú:</label>
+          <button type="button" class="btn-mini" onclick="toggleMathSymbolPad()">∑ Ký hiệu Toán/Hóa</button>
+        </div>
+        <div id="mathSymbolPad" class="calc-pad-box">
+          <div style="font-size:0.78em; font-weight:700; color:var(--muted-text);">Chạm để chèn nhanh ký hiệu vào ô đề bài:</div>
+          <div class="symbol-keys">
+            <button type="button" class="sym-btn" onclick="insertSolverSymbol('√')">√</button>
+            <button type="button" class="sym-btn" onclick="insertSolverSymbol('²')">x²</button>
+            <button type="button" class="sym-btn" onclick="insertSolverSymbol('³')">x³</button>
+            <button type="button" class="sym-btn" onclick="insertSolverSymbol('∫')">∫</button>
+            <button type="button" class="sym-btn" onclick="insertSolverSymbol('π')">π</button>
+            <button type="button" class="sym-btn" onclick="insertSolverSymbol('Δ')">Δ</button>
+            <button type="button" class="sym-btn" onclick="insertSolverSymbol('α')">α</button>
+            <button type="button" class="sym-btn" onclick="insertSolverSymbol('β')">β</button>
+            <button type="button" class="sym-btn" onclick="insertSolverSymbol('ω')">ω</button>
+            <button type="button" class="sym-btn" onclick="insertSolverSymbol('≤')">≤</button>
+            <button type="button" class="sym-btn" onclick="insertSolverSymbol('≥')">≥</button>
+            <button type="button" class="sym-btn" onclick="insertSolverSymbol('→')">→</button>
+            <button type="button" class="sym-btn" onclick="insertSolverSymbol('⇌')">⇌</button>
+          </div>
+        </div>
+        <textarea id="solverTextInput" rows="3" placeholder="Ví dụ: Dán câu hỏi bằng chữ tại đây, hoặc ghi chú: 'Giải từ câu 1 đến câu 20'..."></textarea>
 
-        <button type="button" class="btn-primary btn-solver" id="solveBtn" onclick="processSolveExercises()">🚀 Giải đáp án & Hướng dẫn cách làm</button>
+        <button type="button" class="btn-primary btn-solver" id="solveBtn" onclick="processSolveExercises()">⚡ Giải Siêu Tốc & Hướng dẫn cách làm</button>
       </div>
 
-      <div id="solverLoadingBox" class="loading-panel">
-        <div id="solverLoadingText">🔍 Đang đọc đề bài & phân tích lời giải... (0s)</div>
-        <div id="solverLoadingSub" class="loading-sub">AI đang kiểm tra từng bước tính toán và đối chiếu công thức Kết nối tri thức...</div>
-        <button type="button" class="btn-cancel" onclick="cancelAnalysis()">✖ Hủy yêu cầu</button>
+      <!-- Bảng điều khiển tiến độ giải thời gian thực (Turbo Solver Dashboard) -->
+      <div id="solverLoadingBox" class="solver-turbo-panel">
+        <div class="solver-turbo-top">
+          <strong style="font-size:0.96em;">⚡ ĐANG GIẢI ĐỀ TURBO SONG SONG</strong>
+          <span id="solverSpeedTag" class="solver-speed-tag">0.0s • 0%</span>
+        </div>
+        <div id="solverLoadingText" style="font-size:0.9em; color:#e2e8f0;">Đang phân tích cấu trúc đề bài...</div>
+        <div class="solver-progress-track">
+          <div id="solverProgressFill" class="solver-progress-fill"></div>
+        </div>
+        <div id="solverLoadingSub" style="font-size:0.8em; color:#94a3b8;">Tự động chia lô thông minh • Hiển thị kết quả ngay khi xong từng phần</div>
+        <div class="solver-metrics-row">
+          <div class="solver-metric-box">
+            <strong id="metricSolvedCount">0 câu</strong>
+            <span>Đã hoàn tất</span>
+          </div>
+          <div class="solver-metric-box">
+            <strong id="metricAvgSpeed">-- s/câu</strong>
+            <span>Tốc độ giải</span>
+          </div>
+          <div class="solver-metric-box">
+            <strong id="metricEtaRemain">Đang tính...</strong>
+            <span>Ước tính còn lại</span>
+          </div>
+        </div>
+        <button type="button" class="btn-cancel" style="width:100%; margin-top:12px;" onclick="cancelAnalysis()">✖ Dừng giải (Vẫn giữ các câu đã xong)</button>
       </div>
 
       <!-- Khu vực hiển thị kết quả giải bài tập -->
@@ -1128,10 +1800,21 @@
             </div>
           </div>
 
-          <h3>📋 Bảng Chốt Đáp Án Nhanh</h3>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <h3 style="margin:0;">📋 Bảng Chốt Đáp Án Nhanh</h3>
+            <button type="button" class="btn-mini" onclick="copyQuickAnswerKey()">📋 Copy đáp án</button>
+          </div>
           <div id="quickKeyGrid" class="quick-key-grid"></div>
 
-          <h3>📖 Lời Giải & Giải Thích Chi Tiết Từng Câu</h3>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+            <h3 style="margin:0;">📖 Lời Giải Chi Tiết</h3>
+            <div class="solver-filter-bar" style="margin:0;">
+              <button type="button" class="filter-chip active" onclick="filterSolvedCards('all', this)">Tất cả</button>
+              <button type="button" class="filter-chip" onclick="filterSolvedCards('Trắc nghiệm', this)">Trắc nghiệm</button>
+              <button type="button" class="filter-chip" onclick="filterSolvedCards('Đúng/Sai', this)">Đúng/Sai</button>
+              <button type="button" class="filter-chip" onclick="filterSolvedCards('Trả lời ngắn', this)">Trả lời ngắn</button>
+            </div>
+          </div>
           <div id="solvedQuestionsContainer"></div>
         </div>
       </div>
@@ -1212,19 +1895,25 @@
           <div id="quizContainer"></div>
         </div>
 
-        <!-- Sub 4: Podcast & OCR -->
+        <!-- Sub 4: Podcast & OCR & Ngôn ngữ ký hiệu -->
         <div id="subPodcast" class="card sub-content">
-          <h3>🎧 Audio Podcast giảng bài</h3>
+          <h3>🎧 Audio Podcast & Trợ thính Trực quan</h3>
           <div class="audio-controls">
             <button type="button" onclick="speakPodcast()">▶️ Nghe</button>
             <button type="button" onclick="pausePodcast()">⏸️ Tạm dừng</button>
             <button type="button" onclick="stopPodcast()">⏹️ Dừng</button>
+            <button type="button" onclick="toggleSignLanguagePanel()">🤟 Ký hiệu từ khóa</button>
             <select id="speechRateSelect" aria-label="Tốc độ đọc">
+              <option value="0.8">0.8x (Chậm)</option>
               <option value="0.9">0.9x</option>
               <option value="1.0" selected>1.0x</option>
               <option value="1.25">1.25x</option>
               <option value="1.5">1.5x</option>
             </select>
+          </div>
+          <div id="signLangBox" class="sign-lang-box">
+            <strong style="font-size:0.88em; color:#38bdf8;">🤟 Mô phỏng Đánh vần Ngôn ngữ Ký hiệu (Hỗ trợ học sinh khiếm thính):</strong>
+            <div id="signCharCards" class="sign-char-cards"></div>
           </div>
           <p id="podcastScript" style="white-space: pre-line;"></p>
           <hr style="border: none; border-top: 1px dashed var(--border-color); margin: 14px 0;" />
@@ -1266,6 +1955,46 @@
     <!-- =================================================================== -->
     <div id="screenSettings" class="app-screen">
       <div class="card">
+        <h3>🎨 Giao diện Sáng / Tối & Màu chủ đạo</h3>
+        <p style="font-size: 0.85em; color: var(--muted-text); margin-top: 0;">Cá nhân hóa giao diện học tập ban ngày hoặc ban đêm và chọn gam màu yêu thích của bạn (tự động lưu trên máy).</p>
+
+        <label>1. Chế độ hiển thị nền:</label>
+        <div class="theme-mode-switch">
+          <button type="button" class="mode-choice-btn" data-theme-mode="light" onclick="setThemeMode('light')">☀️ Giao diện Sáng</button>
+          <button type="button" class="mode-choice-btn" data-theme-mode="dark" onclick="setThemeMode('dark')">🌙 Giao diện Tối</button>
+          <button type="button" class="mode-choice-btn" data-theme-mode="contrast" onclick="setThemeMode('contrast')">🌓 Tương phản cao</button>
+        </div>
+
+        <label>2. Bảng màu chủ đạo:</label>
+        <div class="accent-palette-grid">
+          <button type="button" class="accent-swatch-btn" data-accent="blue" onclick="setAccentTheme('blue')">
+            <span class="swatch-circle" style="background:#1d4ed8;"></span>
+            <span>Xanh dương</span>
+          </button>
+          <button type="button" class="accent-swatch-btn" data-accent="emerald" onclick="setAccentTheme('emerald')">
+            <span class="swatch-circle" style="background:#059669;"></span>
+            <span>Xanh ngọc</span>
+          </button>
+          <button type="button" class="accent-swatch-btn" data-accent="violet" onclick="setAccentTheme('violet')">
+            <span class="swatch-circle" style="background:#7c3aed;"></span>
+            <span>Tím Violet</span>
+          </button>
+          <button type="button" class="accent-swatch-btn" data-accent="rose" onclick="setAccentTheme('rose')">
+            <span class="swatch-circle" style="background:#e11d48;"></span>
+            <span>Hồng Rose</span>
+          </button>
+          <button type="button" class="accent-swatch-btn" data-accent="amber" onclick="setAccentTheme('amber')">
+            <span class="swatch-circle" style="background:#d97706;"></span>
+            <span>Cam Amber</span>
+          </button>
+          <button type="button" class="accent-swatch-btn" data-accent="cyan" onclick="setAccentTheme('cyan')">
+            <span class="swatch-circle" style="background:#0284c7;"></span>
+            <span>Xanh Cyan</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
         <h3>📚 Kho Tri Thức Kết Nối Tri Thức 10–11–12 (2026)</h3>
         <p style="font-size: 0.88em; color: var(--muted-text); margin-top: 0;">Hệ thống đã tích hợp sẵn khung chương trình, định luật, công thức trọng tâm của toàn bộ <strong>12 môn học bộ Kết nối tri thức với cuộc sống (Lớp 10, Lớp 11, Lớp 12)</strong> chuẩn GDPT 2026. Ngoài ra bạn có thể nạp thêm tệp <code>.txt</code> nội dung chi tiết từng bài vào bộ nhớ máy bên dưới:</p>
         <input type="file" id="customTxtUpload" accept=".txt" onchange="importCustomKnttTxt(event)" />
@@ -1285,11 +2014,37 @@
       </div>
 
       <div class="card">
+        <h3>🏆 Hồ sơ Dự thi Khoa học Kỹ thuật (VISEF / KHKT 2026–2027)</h3>
+        <p style="font-size: 0.86em; color: var(--muted-text); margin-top: 0;">
+          <strong>Đề tài:</strong> <em>EduCare AI 360° — Hệ sinh thái Học tập Thích ứng Đa phương thức & Hỗ trợ Giáo dục Hòa nhập cho Học sinh Khuyết tật theo Chương trình GDPT 2026 (Bộ Kết nối tri thức với cuộc sống)</em>.
+        </p>
+        <div class="isef-metric-grid">
+          <div class="isef-metric-card">
+            <strong id="isefSubjectCount">33 bộ SGK</strong>
+            <span>Đủ 11 môn × 3 khối 10, 11, 12 KNTT</span>
+          </div>
+          <div class="isef-metric-card">
+            <strong>4 nhóm UDL</strong>
+            <span>Khiếm thị • Khiếm thính • Khó đọc • Vận động</span>
+          </div>
+          <div class="isef-metric-card">
+            <strong id="isefSavedCount">0 bài/đề</strong>
+            <span>Lưu trữ Offline & Xuất chuẩn .DOCX</span>
+          </div>
+          <div class="isef-metric-card">
+            <strong>Auto-Retry AI</strong>
+            <span>Chia lô thông minh & Chuyển model 503</span>
+          </div>
+        </div>
+        <button type="button" class="btn-primary" onclick="exportKhtkSummaryDocx()" style="margin-top:6px;">📄 Xuất Bản tóm tắt & Nhật ký thực nghiệm KHKT (.DOCX)</button>
+      </div>
+
+      <div class="card">
         <h3>ℹ️ Thông tin ứng dụng</h3>
         <p style="font-size: 0.88em; margin: 0;">
-          <strong>EduCare AI 360° — Phiên bản KNTT 2026 & Đa Định Dạng DOCX/PPTX/PDF (v8)</strong><br />
-          Tác giả: Phạm Tuấn Anh • Lớp 12C10 • THPT Trần Hưng Đạo<br />
-          Dữ liệu chuẩn: Bộ sách Kết nối tri thức với cuộc sống (Lớp 10, 11, 12 — GDPT 2026).
+          <strong>EduCare AI 360° — Phiên bản KHKT & Giáo dục Hòa nhập (v9.0)</strong><br />
+          Tác giả: Phạm Tuấn Anh • Lớp 12C10 • Trường THPT Trần Hưng Đạo (Mỹ Tho)<br />
+          Dữ liệu chuẩn: Trọn bộ 3 khối 10, 11, 12 — Sách giáo khoa Kết nối tri thức với cuộc sống (GDPT 2026).
         </p>
       </div>
     </div>
@@ -1398,13 +2153,19 @@
       },
       "Sinh học": {
         "10": [
-          { title: "Toàn bộ Sinh học 10 (Kết nối tri thức)", summary: "Các phân tử sinh học (Carbohydrate, Lipid, Protein, DNA, RNA); Cấu trúc tế bào nhân sơ & nhân thực; Vận chuyển thụ động, chủ động, xuất nhập bào qua màng sinh chất; Enzyme & ATP; Hô hấp tế bào (đường phân, chu trình Krebs, chuỗi truyền electron) & Quang hợp (pha sáng, chu trình Calvin); Chu kì tế bào, nguyên phân, giảm phân; Vi sinh vật và Virus." }
+          { title: "Toàn bộ Sinh học 10 (Kết nối tri thức)", summary: "Các phân tử sinh học (Carbohydrate, Lipid, Protein, DNA, RNA); Cấu trúc tế bào nhân sơ & nhân thực; Vận chuyển thụ động, chủ động, xuất nhập bào qua màng sinh chất; Enzyme & ATP; Hô hấp tế bào & Quang hợp; Chu kì tế bào, nguyên phân, giảm phân; Vi sinh vật và Virus." },
+          { title: "Phần I: Sinh học tế bào (Phân tử sinh học, Cấu trúc & Chuyển hóa)", summary: "Nguyên tắc bổ sung A-T, G-C trong DNA; Vận chuyển thụ động (khuếch tán, thẩm thấu) và chủ động tiêu tốn ATP; Đường phân → Chu trình Krebs → Chuỗi truyền electron hô hấp (tạo ~30-32 ATP); Pha sáng quang hợp (quang phân li nước tạo O₂, ATP, NADPH) và chu trình Calvin cố định CO₂; Nguyên phân (2n → 2n) và Giảm phân (2n → n, trao đổi chéo kì đầu I)." },
+          { title: "Phần II: Sinh học vi sinh vật và Virus", summary: "Các kiểu dinh dưỡng VSV (quang/hóa tự dưỡng, quang/hóa dị dưỡng); 4 pha sinh trưởng quần thể vi khuẩn (tiềm phát, lũy thừa, cân bằng, suy vong); Cấu tạo virus (lõi nucleic acid + vỏ capsid), chu trình nhân lên 5 giai đoạn và ứng dụng chế phẩm sinh học." }
         ],
         "11": [
-          { title: "Toàn bộ Sinh học 11 (Kết nối tri thức)", summary: "Trao đổi nước, khoáng, quang hợp C₃/C₄/CAM, hô hấp ở thực vật; Tiêu hóa, hô hấp, tuần hoàn (hệ tuần hoàn hở, kín, đơn, kép, chu kì tim), bài tiết & cân bằng nội môi ở động vật; Cảm ứng ở thực vật (hướng động, ứng động) & động vật (cung phản xạ, synapse); Sinh trưởng, phát triển & hormone thực vật/động vật; Sinh sản vô tính và hữu tính." }
+          { title: "Toàn bộ Sinh học 11 (Kết nối tri thức)", summary: "Trao đổi nước, khoáng, quang hợp C₃/C₄/CAM, hô hấp ở thực vật; Tiêu hóa, hô hấp, tuần hoàn, bài tiết & cân bằng nội môi ở động vật; Cảm ứng ở thực vật & động vật; Sinh trưởng, phát triển & hormone; Sinh sản ở thực vật và động vật." },
+          { title: "Chương I–II: Trao đổi chất & Chuyển hóa năng lượng ở Thực vật & Động vật", summary: "Con đường gian bào và tế bào chất hút nước ở rễ; Quang hợp thực vật C₃, C₄, CAM; Hệ tuần hoàn hở vs kín, đơn vs kép, tính tự động của tim (nút xoang nhĩ → nút nhĩ thất → bó His → mạng Purkinje); Cân bằng nội môi pH máu, áp suất thẩm thấu qua thận và gan." },
+          { title: "Chương III–V: Cảm ứng, Sinh trưởng – Phát triển & Sinh sản", summary: "Hướng động (hướng sáng, hướng trọng lực, hướng hóa) và ứng động; Truyền tin qua synapse hóa học (Ca²⁺, chất trung gian thần kinh); Phytohormone kích thích (Auxin, Gibberellin, Cytokinin) và ức chế (ABA, Ethylene); Hormone sinh sản FSH, LH, Estrogen, Progesterone, Testosterone." }
         ],
         "12": [
-          { title: "Toàn bộ Sinh học 12 (Kết nối tri thức - Chuẩn thi 2026)", summary: "Di truyền phân tử (Tái bản DNA bán bảo toàn, phiên mã mRNA, dịch mã ribosome, điều hòa Operon lac, đột biến gene); Di truyền NST (Quy luật Mendel, tương tác gene, liên kết & hoán vị gene, di truyền liên kết giới tính, di truyền ngoài nhân, đột biến NST); Di truyền quần thể (Cân bằng Hardy-Weinberg p²+2pq+q²=1) & Di truyền người; Tiến hóa (Darwin, thuyết tiến hóa tổng hợp hiện đại, 5 nhân tố tiến hóa, hình thành loài); Sinh thái học (Nhân tố sinh thái, quần thể, quần xã, hệ sinh thái, tháp sinh thái, chu trình sinh địa hóa)." }
+          { title: "Toàn bộ Sinh học 12 (Kết nối tri thức - Chuẩn thi 2026)", summary: "Di truyền phân tử (Tái bản DNA, phiên mã, dịch mã, Operon lac, đột biến gene); Di truyền NST (Quy luật Mendel, tương tác gene, liên kết & hoán vị gene, liên kết giới tính, di truyền ngoài nhân, đột biến NST); Di truyền quần thể (Hardy-Weinberg p²+2pq+q²=1) & Di truyền người; Tiến hóa; Sinh thái học." },
+          { title: "Chương I–II: Di truyền phân tử & Di truyền nhiễm sắc thể", summary: "Enzyme DNA polymerase tổng hợp mạch mới chiều 5'→3'; Điều hòa biểu hiện gene ở vi khuẩn E. coli qua Operon lac (vùng P, O, nhóm gene cấu trúc lacZ, lacY, lacA); Quy luật phân li & phân li độc lập Mendel; Tần số hoán vị gene f ≤ 50%; Đột biến cấu trúc NST (mất, lặp, đảo, chuyển đoạn) và số lượng NST (lệch bội 2n±1, đa bội 3n, 4n)." },
+          { title: "Chương III–V: Di truyền quần thể, Tiến hóa & Sinh thái học", summary: "Định luật Hardy-Weinberg p²AA + 2pqAa + q²aa = 1; Các nhân tố tiến hóa (đột biến, dòng gene, chọn lọc tự nhiên, phiêu bạt di truyền, giao phối không ngẫu nhiên); Quần thể sinh vật (mật độ, kích thước, tăng trưởng tiềm năng & thực tế), quần xã (ổ sinh thái, diễn thế sinh thái), lưới thức ăn, hiệu suất sinh thái (~10%) và chu trình Carbon, Nitrogen." }
         ]
       },
       "Ngữ văn": {
@@ -1442,24 +2203,37 @@
       },
       "Địa lí": {
         "10": [
-          { title: "Toàn bộ Địa lí 10 (Kết nối tri thức)", summary: "Bản đồ; Trái Đất, Thạch quyển, Khí quyển, Thủy quyển, Sinh quyển; Quy luật địa đới và phi địa đới; Địa lí dân cư; Cơ cấu nền kinh tế, GDP/GNI; Địa lí nông nghiệp, công nghiệp, dịch vụ; Phát triển bền vững." }
+          { title: "Toàn bộ Địa lí 10 (Kết nối tri thức)", summary: "Bản đồ; Trái Đất, Thạch quyển, Khí quyển, Thủy quyển, Sinh quyển; Quy luật địa đới và phi địa đới; Địa lí dân cư; Cơ cấu nền kinh tế, GDP/GNI; Địa lí nông nghiệp, công nghiệp, dịch vụ; Phát triển bền vững." },
+          { title: "Phần I: Địa lí Tự nhiên đại cương (Vũ trụ, Thạch quyển, Khí quyển, Thủy quyển)", summary: "Hệ quả chuyển động tự quay quanh trục (ngày đêm, giờ địa phương/múi giờ, lực Coriolis) và quay quanh Mặt Trời (mùa, ngày đêm dài ngắn theo vĩ độ); Nội lực & ngoại lực; Các đai khí áp, gió Mậu dịch, Tây ôn đới, gió mùa; Sóng, thủy triều, dòng biển; Quy luật thống nhất và hoàn chỉnh, quy luật địa đới & phi địa đới." },
+          { title: "Phần II: Địa lí Kinh tế – Xã hội đại cương", summary: "Tỉ suất sinh thô, tử thô, gia tăng tự nhiên, cơ cấu dân số vàng/già; Tiêu chí GDP, GNI bình quân đầu người; Vai trò và đặc điểm sản xuất nông nghiệp, công nghiệp, dịch vụ và tăng trưởng xanh." }
         ],
         "11": [
-          { title: "Toàn bộ Địa lí 11 (Kết nối tri thức)", summary: "Các nhóm nước phát triển/đang phát triển, toàn cầu hóa, khu vực hóa, an ninh toàn cầu; Địa lí khu vực và quốc gia: Mỹ La-tinh, EU, Đông Nam Á, Tây Nam Á, Hoa Kỳ, Liên bang Nga, Nhật Bản, Trung Quốc, Ô-xtrây-li-a, Cộng hòa Nam Phi." }
+          { title: "Toàn bộ Địa lí 11 (Kết nối tri thức)", summary: "Các nhóm nước phát triển/đang phát triển, toàn cầu hóa, khu vực hóa, an ninh toàn cầu; Địa lí khu vực và quốc gia: Mỹ La-tinh, EU, Đông Nam Á, Tây Nam Á, Hoa Kỳ, Liên bang Nga, Nhật Bản, Trung Quốc, Ô-xtrây-li-a, Cộng hòa Nam Phi." },
+          { title: "Phần I: Một số vấn đề về Kinh tế – Xã hội thế giới", summary: "Phân hóa nhóm nước phát triển và đang phát triển (GNI/người, HDI, cơ cấu kinh tế); Toàn cầu hóa kinh tế, liên kết khu vực và các vấn đề an ninh toàn cầu (lương thực, năng lượng, nguồn nước, an ninh mạng)." },
+          { title: "Phần II: Địa lí Khu vực và Quốc gia (EU, ASEAN, Hoa Kỳ, Trung Quốc, Nhật Bản, Nga...)", summary: "Liên minh châu Âu (EU) – thị trường chung & đồng Euro; Hiệp hội các quốc gia Đông Nam Á (ASEAN); Đặc điểm tự nhiên, dân cư và thế mạnh kinh tế của Hoa Kỳ, Liên bang Nga, Nhật Bản, Trung Quốc, Ô-xtrây-li-a, Cộng hòa Nam Phi." }
         ],
         "12": [
-          { title: "Toàn bộ Địa lí 12 (Kết nối tri thức - Chuẩn thi 2026)", summary: "Địa lí tự nhiên Việt Nam (Vị trí địa lí, thiên nhiên nhiệt đới ẩm gió mùa, phân hóa Bắc-Nam/Đông-Tây/độ cao, bảo vệ tài nguyên & môi trường); Địa lí dân cư (Dân số, lao động, đô thị hóa); Chuyển dịch cơ cấu kinh tế, nông-lâm-thủy sản, công nghiệp, dịch vụ; 7 vùng kinh tế (TDMN Bắc Bộ, ĐB sông Hồng, Bắc Trung Bộ, DH Nam Trung Bộ, Tây Nguyên, Đông Nam Bộ, ĐB sông Cửu Long) & Biển Đông, đảo, quần đảo." }
+          { title: "Toàn bộ Địa lí 12 (Kết nối tri thức - Chuẩn thi 2026)", summary: "Địa lí tự nhiên Việt Nam (Vị trí địa lí, thiên nhiên nhiệt đới ẩm gió mùa, phân hóa Bắc-Nam/Đông-Tây/độ cao, bảo vệ tài nguyên & môi trường); Địa lí dân cư; Chuyển dịch cơ cấu kinh tế, nông-lâm-thủy sản, công nghiệp, dịch vụ; 7 vùng kinh tế & Biển Đông, đảo, quần đảo." },
+          { title: "Chương I–II: Địa lí Tự nhiên & Địa lí Dân cư Việt Nam", summary: "Vị trí địa lí nội chí tuyến bán cầu Bắc, tiếp giáp Biển Đông; Tính chất nhiệt đới ẩm gió mùa (gió mùa Đông Bắc, gió mùa Tây Nam, lượng mưa 1500–2000mm); Phân hóa thiên nhiên Bắc–Nam (ranh giới dãy Bạch Mã), Đông–Tây, theo đai cao (nhiệt đới gió mùa, cận nhiệt đới gió mùa trên núi, ôn đới gió mùa trên núi); Quy mô dân số, cơ cấu dân số, phân bố dân cư và đô thị hóa." },
+          { title: "Chương III: Địa lí Các ngành Kinh tế (Nông – Lâm – Thủy sản, Công nghiệp, Dịch vụ)", summary: "Chuyển dịch cơ cấu ngành, thành phần, lãnh thổ; Cây công nghiệp lâu năm (cà phê, cao su, hồ tiêu, điều, chè), cây ăn quả, chăn nuôi, lâm nghiệp và thủy sản (nuôi trồng & khai thác); Công nghiệp khai thác than/dầu khí, điện lực (thủy điện, nhiệt điện, năng lượng tái tạo), công nghiệp chế biến; Giao thông vận tải, thương mại (xuất – nhập khẩu, cán cân thương mại) và du lịch." },
+          { title: "Chương IV: Địa lí 7 Vùng Kinh tế & Biển Đảo Việt Nam", summary: "1. Trung du và miền núi Bắc Bộ (thủy điện, khoáng sản, cây công nghiệp cận nhiệt); 2. Đồng bằng sông Hồng (thâm canh lúa, công nghiệp, dịch vụ); 3. Bắc Trung Bộ (lâm nghiệp, kinh tế biển, hành lang Đông-Tây); 4. Duyên hải Nam Trung Bộ (kinh tế biển, cảng nước sâu, du lịch); 5. Tây Nguyên (cây công nghiệp lâu năm, bô-xít, thủy điện); 6. Đông Nam Bộ (đầu tàu công nghiệp, dịch vụ, thu hút FDI); 7. Đồng bằng sông Cửu Long (vựa lúa, trái cây, thủy sản lớn nhất cả nước, thích ứng biến đổi khí hậu); Chủ quyền 2 quần đảo Hoàng Sa, Trường Sa và phát triển tổng hợp kinh tế biển." }
         ]
       },
       "Giáo dục Kinh tế & Pháp luật": {
         "10": [
-          { title: "Toàn bộ GDKT & PL 10 (Kết nối tri thức)", summary: "Hoạt động & chủ thể nền kinh tế, thị trường & cơ chế thị trường, ngân sách nhà nước & thuế, sản xuất kinh doanh & các mô hình doanh nghiệp, tín dụng, kế hoạch tài chính cá nhân; Hệ thống chính trị, pháp luật, thực hiện pháp luật (tuân thủ, thi hành, sử dụng, áp dụng), Hiến pháp 2013 & bộ máy nhà nước CHXHCN Việt Nam." }
+          { title: "Toàn bộ GDKT & PL 10 (Kết nối tri thức)", summary: "Hoạt động & chủ thể nền kinh tế, thị trường & cơ chế thị trường, ngân sách nhà nước & thuế, sản xuất kinh doanh & các mô hình doanh nghiệp, tín dụng, kế hoạch tài chính cá nhân; Hệ thống chính trị, pháp luật, thực hiện pháp luật (tuân thủ, thi hành, sử dụng, áp dụng), Hiến pháp 2013 & bộ máy nhà nước CHXHCN Việt Nam." },
+          { title: "Phần I: Giáo dục Kinh tế 10 (Thị trường, Ngân sách, Thuế, Doanh nghiệp & Tín dụng)", summary: "4 hoạt động kinh tế (sản xuất, phân phối – trao đổi, tiêu dùng) và 4 chủ thể; Chức năng của thị trường & giá cả thị trường; Thuế trực thu (TNCN, TNDN) & thuế gián thu (GTGT, TTĐB); Mô hình hộ kinh doanh, doanh nghiệp tư nhân, công ty hợp danh, TNHH, cổ phần; Tín dụng ngân hàng, tín dụng thương mại và tín dụng nhà nước." },
+          { title: "Phần II: Giáo dục Pháp luật 10 (Hệ thống chính trị, Pháp luật & Hiến pháp 2013)", summary: "Đặc trưng và vai trò của pháp luật; 4 hình thức thực hiện pháp luật (sử dụng pháp luật, thi hành pháp luật, tuân thủ pháp luật, áp dụng pháp luật); Nội dung cơ bản của Hiến pháp 2013 về chế độ chính trị, quyền con người, quyền công dân và tổ chức bộ máy nhà nước." }
         ],
         "11": [
-          { title: "Toàn bộ GDKT & PL 11 (Kết nối tri thức)", summary: "Cạnh tranh, cung – cầu, lạm phát, thất nghiệp, thị trường lao động & việc làm, ý tưởng & cơ hội kinh doanh, đạo đức kinh doanh, văn hóa tiêu dùng; Quyền bình đẳng trước pháp luật, bình đẳng giới, dân tộc, tôn giáo; Quyền tham gia quản lí nhà nước, bầu cử/ứng cử, khiếu nại/tố cáo, bảo vệ Tổ quốc, các quyền tự do cơ bản." }
+          { title: "Toàn bộ GDKT & PL 11 (Kết nối tri thức)", summary: "Cạnh tranh, cung – cầu, lạm phát, thất nghiệp, thị trường lao động & việc làm, ý tưởng & cơ hội kinh doanh, đạo đức kinh doanh, văn hóa tiêu dùng; Quyền bình đẳng trước pháp luật, bình đẳng giới, dân tộc, tôn giáo; Quyền tham gia quản lí nhà nước, bầu cử/ứng cử, khiếu nại/tố cáo, bảo vệ Tổ quốc, các quyền tự do cơ bản." },
+          { title: "Phần I: Giáo dục Kinh tế 11 (Cạnh tranh, Cung – Cầu, Lạm phát, Thất nghiệp & Kinh doanh)", summary: "Cạnh tranh lành mạnh vs không lành mạnh; Quan hệ cung – cầu và giá cả; Lạm phát vừa phải, phi mã, siêu lạm phát; Thất nghiệp tự nhiên, chu kì, cơ cấu; Xác định ý tưởng kinh doanh, phân tích SWOT, đạo đức kinh doanh và văn hóa tiêu dùng người Việt." },
+          { title: "Phần II: Giáo dục Pháp luật 11 (Quyền bình đẳng & Các quyền dân chủ, tự do cơ bản)", summary: "Bình đẳng trước pháp luật (bình đẳng về quyền, nghĩa vụ và trách nhiệm pháp lí); Bình đẳng giới, bình đẳng giữa các dân tộc, tôn giáo; Quyền bầu cử (từ đủ 18 tuổi) và ứng cử (từ đủ 21 tuổi); Quyền khiếu nại, tố cáo; Quyền bất khả xâm phạm về thân thể, chỗ ở, thư tín, tự do ngôn luận." }
         ],
         "12": [
-          { title: "Toàn bộ GDKT & PL 12 (Kết nối tri thức - Chuẩn thi 2026)", summary: "Tăng trưởng và phát triển kinh tế (GDP, GNI, phát triển bền vững); Hội nhập kinh tế quốc tế (song phương, khu vực, toàn cầu); Bảo hiểm (BHXH, BHYT, BHTN, BH thương mại) & an sinh xã hội; Lập kế hoạch kinh doanh; Trách nhiệm xã hội của doanh nghiệp; Quản lí thu chi gia đình; Quyền & nghĩa vụ công dân về kinh tế, văn hóa, xã hội (hôn nhân gia đình, học tập, sức khỏe, môi trường); Pháp luật quốc tế." }
+          { title: "Toàn bộ GDKT & PL 12 (Kết nối tri thức - Chuẩn thi 2026)", summary: "Tăng trưởng và phát triển kinh tế (GDP, GNI, phát triển bền vững); Hội nhập kinh tế quốc tế (song phương, khu vực, toàn cầu); Bảo hiểm & an sinh xã hội; Lập kế hoạch kinh doanh; Trách nhiệm xã hội của doanh nghiệp; Quản lí thu chi gia đình; Quyền & nghĩa vụ công dân về kinh tế, văn hóa, xã hội; Pháp luật quốc tế." },
+          { title: "Phần I: Giáo dục Kinh tế 12 (Tăng trưởng, Hội nhập, Bảo hiểm, Kế hoạch kinh doanh & CSR)", summary: "Chỉ tiêu tăng trưởng kinh tế (GDP, GDP/người, GNI, GNI/người) và phát triển kinh tế (chuyển dịch cơ cấu ngành tiến bộ, tiến bộ xã hội HDI); Các cấp độ hội nhập kinh tế quốc tế (thỏa thuận ưu đãi thương mại, khu vực mậu dịch tự do FTA, liên minh thuế quan, thị trường chung, liên minh kinh tế); Bảo hiểm xã hội (bắt buộc & tự nguyện), BHYT, BHTN, bảo hiểm thương mại; Các bước lập kế hoạch kinh doanh; 4 hình thức trách nhiệm xã hội của doanh nghiệp (kinh tế, pháp lí, đạo đức, nhân văn)." },
+          { title: "Phần II: Giáo dục Pháp luật 12 (Quyền công dân kinh tế – xã hội & Pháp luật quốc tế)", summary: "Quyền và nghĩa vụ của công dân về kinh doanh, nộp thuế, sở hữu tài sản và tôn trọng tài sản của người khác; Quyền và nghĩa vụ trong hôn nhân và gia đình, học tập, bảo vệ chăm sóc sức khỏe, bảo vệ môi trường và di sản văn hóa; Nguyên tắc cơ bản của pháp luật quốc tế, công pháp quốc tế về lãnh thổ, biên giới quốc gia và Luật Biển Việt Nam 2012 (nội thủy, lãnh hải 12 hải lí, tiếp giáp lãnh hải, vùng đặc quyền kinh tế 200 hải lí, thềm lục địa)." }
         ]
       },
       "Tin học": {
@@ -2518,8 +3292,8 @@
       const knttInfo = getSelectedKnttContext('solver');
       const solveStyle = document.getElementById('solverModeSelect').value;
       const fullSubjectLabel = `${knttInfo.subj} Lớp ${knttInfo.grade} (Kết nối tri thức - GDPT 2026)`;
-      // Giảm xuống 10 câu (chốt nhanh) và 6 câu (chi tiết) để không bao giờ chạm trần JSON 12.392 ký tự
-      const questionsPerBatch = solveStyle === 'quick_key' ? 10 : 6;
+      // Tối ưu kích thước gói & chạy song song 2 luồng (2-Lane Turbo) giúp rút ngắn một nửa thời lượng giải
+      const questionsPerBatch = solveStyle === 'quick_key' ? 12 : 6;
 
       const batches = [];
       if (docsText) {
@@ -2583,40 +3357,89 @@
         ragContext: knttInfo.fullContext
       };
 
-      try {
-        for (let bIdx = 0; bIdx < batches.length; bIdx++) {
-          if (currentAbortController.signal.aborted) break;
+      const batchResultsMap = new Array(batches.length);
+      let completedBatches = 0;
+      const progressFill = document.getElementById('solverProgressFill');
+      const speedTagEl = document.getElementById('solverSpeedTag');
+      const metricSolvedEl = document.getElementById('metricSolvedCount');
+      const metricSpeedEl = document.getElementById('metricAvgSpeed');
+      const metricEtaEl = document.getElementById('metricEtaRemain');
 
-          const batch = batches[bIdx];
-          currentBatchStatus = `Đang giải lượt ${bIdx + 1}/${batches.length} (${batch.label})...`;
-          loadingText.textContent = `✍️ ${currentBatchStatus} (${seconds}s)`;
-          loadingSub.textContent = `Đã giải xong ${solvedRecord.solutions.length} câu • Tự động chia nhỏ & chống cắt ngang JSON...`;
+      if (progressFill) progressFill.style.width = '8%';
+      if (metricSolvedEl) metricSolvedEl.textContent = '0 câu';
+      if (metricSpeedEl) metricSpeedEl.textContent = '-- s/câu';
+      if (metricEtaEl) metricEtaEl.textContent = `~${Math.max(4, batches.length * 4)}s`;
 
-          const batchSolutions = await callSolveBatchWithAutoRetry(
-            batch,
-            baseConfig,
-            currentAbortController.signal,
-            (retryMsg) => {
-              currentBatchStatus = retryMsg;
-              loadingText.textContent = `🔄 ${retryMsg} (${seconds}s)`;
-            }
-          );
+      const updateTurboProgressUI = () => {
+        const pct = Math.min(98, Math.max(8, Math.round((completedBatches / batches.length) * 100)));
+        const elapsedSec = Math.max(0.5, (Date.now() - startTime) / 1000);
+        if (progressFill) progressFill.style.width = pct + '%';
+        if (speedTagEl) speedTagEl.textContent = `${elapsedSec.toFixed(1)}s • ${pct}%`;
 
-          batchSolutions.forEach(item => {
-            const qKey = `${(item.question_number || '').trim()}|${(item.question_text || '').trim().slice(0, 45)}`;
-            if (!seenQuestions.has(qKey)) {
-              seenQuestions.add(qKey);
-              solvedRecord.solutions.push(item);
-            }
-          });
-
-          const elapsedNow = ((Date.now() - startTime) / 1000).toFixed(1);
-          solvedRecord.title = `[Giải đề] ${knttInfo.subj} ${knttInfo.grade}${sourceTag} — ${solvedRecord.solutions.length} câu`;
-          renderSolvedExercises(solvedRecord, elapsedNow);
-          if (bIdx === 0) {
-            document.getElementById('solverResultSection').scrollIntoView({ behavior: 'smooth' });
+        // Ghép đúng thứ tự từ lô 1 đến lô N
+        const ordered = [];
+        const localSeen = new Set();
+        for (let i = 0; i < batchResultsMap.length; i++) {
+          if (Array.isArray(batchResultsMap[i])) {
+            batchResultsMap[i].forEach(item => {
+              const qKey = `${(item.question_number || '').trim()}|${(item.question_text || '').trim().slice(0, 45)}`;
+              if (!localSeen.has(qKey)) {
+                localSeen.add(qKey);
+                ordered.push(item);
+              }
+            });
           }
         }
+        solvedRecord.solutions = ordered;
+        if (metricSolvedEl) metricSolvedEl.textContent = `${ordered.length} câu`;
+
+        if (ordered.length > 0) {
+          const secPerQ = elapsedSec / ordered.length;
+          if (metricSpeedEl) metricSpeedEl.textContent = `${secPerQ.toFixed(2)}s/câu`;
+          const remainBatches = batches.length - completedBatches;
+          const etaSec = Math.max(0, Math.round((elapsedSec / Math.max(1, completedBatches)) * remainBatches));
+          if (metricEtaEl) metricEtaEl.textContent = remainBatches === 0 ? 'Hoàn tất!' : `~${etaSec}s`;
+
+          solvedRecord.title = `[Giải đề] ${knttInfo.subj} ${knttInfo.grade}${sourceTag} — ${ordered.length} câu`;
+          renderSolvedExercises(solvedRecord, elapsedSec.toFixed(1));
+        }
+      };
+
+      try {
+        // Chạy song song 2 luồng xử lý (2-Lane Parallel Worker) để tăng gấp đôi tốc độ giải đề dài
+        let nextBatchIdx = 0;
+        const concurrency = Math.min(2, batches.length);
+
+        const workerLane = async () => {
+          while (nextBatchIdx < batches.length) {
+            if (currentAbortController.signal.aborted) break;
+            const bIdx = nextBatchIdx++;
+            const batch = batches[bIdx];
+
+            currentBatchStatus = `Đang giải song song ${Math.min(batches.length, bIdx + 1)}/${batches.length} phần (${batch.label})...`;
+            loadingText.textContent = currentBatchStatus;
+
+            const batchSolutions = await callSolveBatchWithAutoRetry(
+              batch,
+              baseConfig,
+              currentAbortController.signal,
+              (retryMsg) => {
+                loadingSub.textContent = `🔄 ${retryMsg}`;
+              }
+            );
+
+            batchResultsMap[bIdx] = batchSolutions;
+            completedBatches++;
+            const wasFirstBatch = (bIdx === 0);
+            updateTurboProgressUI();
+            if (wasFirstBatch && solvedRecord.solutions.length > 0) {
+              document.getElementById('solverResultSection').scrollIntoView({ behavior: 'smooth' });
+            }
+          }
+        };
+
+        await Promise.all(Array.from({ length: concurrency }, () => workerLane()));
+        if (progressFill) progressFill.style.width = '100%';
 
         if (solvedRecord.solutions.length > 0) {
           const totalElapsed = ((Date.now() - startTime) / 1000).toFixed(1);
@@ -2624,6 +3447,7 @@
           renderSolvedExercises(solvedRecord, totalElapsed);
           saveItemToHistory(solvedRecord);
           updateDashboardStats(solvedRecord.solutions.length);
+          if (autoSpeakEnabled) speakSolverResults();
         }
       } catch (err) {
         if (err.name === 'AbortError') {
@@ -2671,6 +3495,7 @@
 
         const card = document.createElement('div');
         card.className = 'solved-card';
+        card.setAttribute('data-qtype', item.question_type || 'Trắc nghiệm');
         card.innerHTML = `
           <div class="solved-header">
             <span class="solved-q-num">📌 ${qLabel} ${item.question_type ? '(' + item.question_type + ')' : ''}</span>
@@ -3227,7 +4052,7 @@
     }
 
     function toggleContrast() {
-      document.body.classList.toggle('high-contrast');
+      setThemeMode(currentThemeMode === 'contrast' ? 'light' : 'contrast');
     }
 
     function openInstallModal() {
@@ -3418,9 +4243,524 @@
       }
       const statStreakEl = document.getElementById('statStreak');
       if (statStreakEl) statStreakEl.textContent = `${streak} ngày`;
+      updateDailyGoalProgress(addedQuestions || 0);
+    }
+
+
+    // =========================================================================
+    // HỆ THỐNG TRỢ NĂNG HỌC SINH KHUYẾT TẬT (UDL 2026) & ĐIỀU KHIỂN GIỌNG NÓI
+    // =========================================================================
+    let activeA11yPreset = localStorage.getItem('educare_a11y_preset') || 'none';
+    let autoSpeakEnabled = localStorage.getItem('educare_auto_speak') === '1';
+    let speechRecognitionInstance = null;
+    let isListeningVoice = false;
+    let pomodoroSeconds = 25 * 60;
+    let pomodoroInterval = null;
+
+    function toggleA11yDrawer() {
+      const drawer = document.getElementById('a11yQuickDrawer');
+      if (drawer) drawer.classList.toggle('open');
+    }
+
+    function applyA11yPreset(preset) {
+      activeA11yPreset = preset;
+      localStorage.setItem('educare_a11y_preset', preset);
+
+      setThemeMode('light');
+      document.body.classList.remove('dyslexia-mode', 'large-touch-mode', 'ruler-active');
+      document.querySelectorAll('.a11y-preset-btn').forEach(b => b.classList.remove('active-preset'));
+
+      const btn = document.getElementById('preset_' + preset);
+      if (btn) btn.classList.add('active-preset');
+
+      if (preset === 'blind') {
+        setThemeMode('contrast');
+        document.body.classList.add('large-touch-mode');
+        currentFontSize = 20;
+        document.documentElement.style.setProperty('--base-font-size', '20px');
+        autoSpeakEnabled = true;
+        localStorage.setItem('educare_auto_speak', '1');
+        const chk = document.getElementById('autoSpeakResultChk');
+        if (chk) chk.checked = true;
+        announceForA11y('Đã bật chế độ hỗ trợ học sinh khiếm thị: tương phản cao vàng đen, chữ lớn và tự động đọc thành tiếng.');
+      } else if (preset === 'deaf') {
+        document.body.classList.add('large-touch-mode');
+        const signBox = document.getElementById('signLangBox');
+        if (signBox) signBox.classList.add('show');
+        renderSignLanguageKeywords();
+        announceForA11y('Đã bật chế độ hỗ trợ học sinh khiếm thính: tăng hiển thị trực quan và mô phỏng đánh vần ký hiệu từ khóa.');
+      } else if (preset === 'dyslexia') {
+        document.body.classList.add('dyslexia-mode', 'ruler-active');
+        currentFontSize = 18;
+        document.documentElement.style.setProperty('--base-font-size', '18px');
+        announceForA11y('Đã bật chế độ hỗ trợ học sinh khó đọc: giãn khoảng cách chữ, giãn dòng và thước đọc màu vàng.');
+      } else if (preset === 'motor') {
+        document.body.classList.add('large-touch-mode');
+        currentFontSize = 18;
+        document.documentElement.style.setProperty('--base-font-size', '18px');
+        announceForA11y('Đã bật chế độ hỗ trợ hạn chế vận động: phóng to vùng chạm nút bấm và sẵn sàng nhận lệnh giọng nói.');
+      }
+    }
+
+    function resetAllA11yPresets() {
+      activeA11yPreset = 'none';
+      localStorage.setItem('educare_a11y_preset', 'none');
+      document.body.classList.remove('high-contrast', 'dyslexia-mode', 'large-touch-mode', 'ruler-active');
+      document.querySelectorAll('.a11y-preset-btn').forEach(b => b.classList.remove('active-preset'));
+      currentFontSize = 16;
+      document.documentElement.style.setProperty('--base-font-size', '16px');
+      autoSpeakEnabled = false;
+      localStorage.setItem('educare_auto_speak', '0');
+      const chk = document.getElementById('autoSpeakResultChk');
+      if (chk) chk.checked = false;
+      announceForA11y('Đã đưa giao diện về chế độ tiêu chuẩn.');
+    }
+
+    function toggleAutoSpeakSetting() {
+      const chk = document.getElementById('autoSpeakResultChk');
+      autoSpeakEnabled = !!(chk && chk.checked);
+      localStorage.setItem('educare_auto_speak', autoSpeakEnabled ? '1' : '0');
+    }
+
+    function announceForA11y(msg) {
+      const statusEl = document.getElementById('voiceCmdStatus');
+      if (statusEl) statusEl.textContent = msg;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(msg);
+        u.lang = 'vi-VN';
+        u.rate = 1.05;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    // Thước đọc chống nhảy dòng di chuyển theo ngón tay / chuột
+    document.addEventListener('pointermove', function(e) {
+      if (!document.body.classList.contains('ruler-active')) return;
+      const ruler = document.getElementById('readingRulerBar');
+      if (ruler) ruler.style.top = e.clientY + 'px';
+    });
+
+    // Mô phỏng đánh vần ngón tay (Finger-spelling visual aid) cho học sinh khiếm thính
+    const VIET_HAND_SIGNS = {
+      'A':'✊','Ă':'✊','Â':'✊','B':'🖐️','C':'🤏','D':'☝️','Đ':'☝️','E':'🖐️','Ê':'🖐️',
+      'G':'👉','H':'✌️','I':'🤙','K':'✌️','L':'🤟','M':'✊','N':'✊','O':'👌','Ô':'👌','Ơ':'👌',
+      'P':'👇','Q':'👇','R':'🤞','S':'✊','T':'👊','U':'✌️','Ư':'✌️','V':'✌️','X':'☝️','Y':'🤙'
+    };
+
+    function toggleSignLanguagePanel() {
+      const box = document.getElementById('signLangBox');
+      if (!box) return;
+      box.classList.toggle('show');
+      if (box.classList.contains('show')) renderSignLanguageKeywords();
+    }
+
+    function renderSignLanguageKeywords() {
+      const container = document.getElementById('signCharCards');
+      if (!container) return;
+      const kws = (currentLessonObj && currentLessonObj.keywords && currentLessonObj.keywords.length > 0)
+        ? currentLessonObj.keywords
+        : ['KẾT NỐI TRI THỨC', 'HỌC TẬP HÒA NHẬP'];
+      const sampleWord = kws[0].toUpperCase().slice(0, 18);
+      container.innerHTML = '';
+      for (const ch of sampleWord) {
+        if (ch === ' ') {
+          const sp = document.createElement('div');
+          sp.style.width = '12px';
+          container.appendChild(sp);
+          continue;
+        }
+        const token = document.createElement('div');
+        token.className = 'sign-token';
+        token.innerHTML = `<span class="hand">${VIET_HAND_SIGNS[ch] || '✋'}</span><span class="lbl">${ch}</span>`;
+        container.appendChild(token);
+      }
+    }
+
+    // Điều khiển giọng nói rảnh tay (Web Speech Recognition API)
+    function toggleVoiceCommand() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const micBtn = document.getElementById('voiceMicBtn');
+      const statusEl = document.getElementById('voiceCmdStatus');
+
+      if (!SpeechRec) {
+        alert('Trình duyệt trên máy bạn chưa bật nhận diện giọng nói. Bạn hãy mở bằng Safari hoặc Chrome mới nhất nhé!');
+        return;
+      }
+
+      if (isListeningVoice && speechRecognitionInstance) {
+        speechRecognitionInstance.stop();
+        return;
+      }
+
+      speechRecognitionInstance = new SpeechRec();
+      speechRecognitionInstance.lang = 'vi-VN';
+      speechRecognitionInstance.interimResults = false;
+      speechRecognitionInstance.maxAlternatives = 1;
+
+      speechRecognitionInstance.onstart = function() {
+        isListeningVoice = true;
+        if (micBtn) {
+          micBtn.classList.add('listening');
+          micBtn.textContent = '⏹️ Đang nghe...';
+        }
+        if (statusEl) statusEl.textContent = '🎙️ Hãy nói lệnh (VD: "Giải đề", "Học bài", "Đọc bài", "Thư viện")...';
+      };
+
+      speechRecognitionInstance.onresult = function(event) {
+        const transcript = (event.results[0][0].transcript || '').toLowerCase().trim();
+        if (statusEl) statusEl.textContent = `🗣️ Bạn vừa nói: "${transcript}"`;
+        executeVoiceCommand(transcript);
+      };
+
+      speechRecognitionInstance.onerror = function(e) {
+        if (statusEl) statusEl.textContent = '⚠️ Chưa nghe rõ lệnh (' + e.error + '), bấm Nói lệnh để thử lại.';
+      };
+
+      speechRecognitionInstance.onend = function() {
+        isListeningVoice = false;
+        if (micBtn) {
+          micBtn.classList.remove('listening');
+          micBtn.textContent = '🎤 Nói lệnh';
+        }
+      };
+
+      speechRecognitionInstance.start();
+    }
+
+    function executeVoiceCommand(cmd) {
+      if (cmd.includes('học bài') || cmd.includes('chụp sách')) {
+        switchScreen('screenCreate');
+        announceForA11y('Đã mở màn hình Học bài mới.');
+      } else if (cmd.includes('giải đề') || cmd.includes('giải bài')) {
+        switchScreen('screenSolver');
+        announceForA11y('Đã mở màn hình Giải đề trắc nghiệm.');
+      } else if (cmd.includes('kết quả') || cmd.includes('sơ đồ')) {
+        switchScreen('screenResult');
+        announceForA11y('Đã mở màn hình Kết quả học tập.');
+      } else if (cmd.includes('thư viện') || cmd.includes('lịch sử')) {
+        switchScreen('screenHistory');
+        announceForA11y('Đã mở Thư viện lưu trữ ngoại tuyến.');
+      } else if (cmd.includes('cài đặt') || cmd.includes('trợ năng')) {
+        switchScreen('screenSettings');
+        announceForA11y('Đã mở màn hình Cài đặt và Hồ sơ khoa học kỹ thuật.');
+      } else if (cmd.includes('đọc bài') || cmd.includes('nghe bài')) {
+        speakPodcast();
+      } else if (cmd.includes('đọc đáp án') || cmd.includes('đọc lời giải')) {
+        speakSolverResults();
+      } else if (cmd.includes('dừng đọc') || cmd.includes('im lặng')) {
+        stopPodcast();
+      } else if (cmd.includes('giao diện tối') || cmd.includes('nền tối')) {
+        setThemeMode('dark');
+        announceForA11y('Đã chuyển sang giao diện tối.');
+      } else if (cmd.includes('giao diện sáng') || cmd.includes('nền sáng')) {
+        setThemeMode('light');
+        announceForA11y('Đã chuyển sang giao diện sáng.');
+      } else if (cmd.includes('tương phản') || cmd.includes('khiếm thị')) {
+        applyA11yPreset('blind');
+      } else if (cmd.includes('khó đọc')) {
+        applyA11yPreset('dyslexia');
+      } else if (cmd.includes('chữ to') || cmd.includes('phóng to')) {
+        changeFontSize(2);
+      } else if (cmd.includes('chữ nhỏ') || cmd.includes('thu nhỏ')) {
+        changeFontSize(-2);
+      } else {
+        // Tự động chuyển câu nói thành câu hỏi cho Gia sư AI
+        switchScreen('screenResult');
+        const tutorBtn = document.querySelectorAll('.sub-tab-btn')[4];
+        if (tutorBtn) switchSubTab('subTutor', tutorBtn);
+        const inp = document.getElementById('tutorQuestionInput');
+        if (inp) {
+          inp.value = cmd;
+          askTutor();
+        }
+      }
+    }
+
+    // Tra cứu tức thì trên toàn bộ 3 khối 10, 11, 12 KNTT
+    function searchAllKnttCurriculum() {
+      const q = (document.getElementById('knttGlobalSearchInput').value || '').toLowerCase().trim();
+      const box = document.getElementById('knttGlobalSearchResults');
+      if (!box) return;
+      if (!q) {
+        box.innerHTML = '';
+        return;
+      }
+
+      const hits = [];
+      Object.keys(KNTT_CURRICULUM_DB).forEach(subj => {
+        ['10', '11', '12'].forEach(grade => {
+          (KNTT_CURRICULUM_DB[subj][grade] || []).forEach((ch, idx) => {
+            const hay = `${subj} lớp ${grade} ${ch.title} ${ch.summary}`.toLowerCase();
+            if (hay.includes(q)) {
+              hits.push({ subj, grade, idx, ch });
+            }
+          });
+        });
+      });
+
+      if (hits.length === 0) {
+        box.innerHTML = `<div style="font-size:0.83em; color:var(--muted-text); padding:6px;">Không tìm thấy từ khóa "${q}" trong kho tóm tắt KNTT.</div>`;
+        return;
+      }
+
+      box.innerHTML = '';
+      hits.slice(0, 12).forEach(h => {
+        const div = document.createElement('div');
+        div.className = 'kntt-hit-item';
+        div.innerHTML = `<strong>📘 ${h.subj} ${h.grade} • ${h.ch.title}</strong><div style="color:var(--muted-text); margin-top:2px;">${h.ch.summary.slice(0, 145)}...</div>`;
+        div.onclick = function() {
+          document.getElementById('gradeSelect').value = h.grade;
+          document.getElementById('subjectSelect').value = h.subj;
+          onCurriculumFilterChange('create');
+          document.getElementById('chapterSelect').value = String(h.idx);
+          updateKnttPreviewBox('create');
+          box.innerHTML = '';
+          document.getElementById('knttGlobalSearchInput').value = '';
+        };
+        box.appendChild(div);
+      });
+    }
+
+    // Đồng hồ Pomodoro tập trung 25 phút hỗ trợ học sinh tăng động / giảm chú ý (ADHD)
+    function togglePomodoroTimer() {
+      const btn = document.getElementById('pomodoroBtn');
+      if (pomodoroInterval) {
+        clearInterval(pomodoroInterval);
+        pomodoroInterval = null;
+        pomodoroSeconds = 25 * 60;
+        if (btn) btn.textContent = '🍅 25:00';
+        return;
+      }
+      pomodoroInterval = setInterval(() => {
+        pomodoroSeconds--;
+        const m = String(Math.floor(pomodoroSeconds / 60)).padStart(2, '0');
+        const s = String(pomodoroSeconds % 60).padStart(2, '0');
+        if (btn) btn.textContent = `⏸️ ${m}:${s}`;
+        if (pomodoroSeconds <= 0) {
+          clearInterval(pomodoroInterval);
+          pomodoroInterval = null;
+          pomodoroSeconds = 25 * 60;
+          if (btn) btn.textContent = '🍅 25:00';
+          announceForA11y('Hoàn thành phiên tập trung 25 phút! Bạn hãy nghỉ giải lao 5 phút nhé.');
+          alert('🎉 Chúc mừng! Bạn đã hoàn thành phiên học tập trung 25 phút!');
+        }
+      }, 1000);
+    }
+
+    // Xuất Bản tóm tắt & Nhật ký thực nghiệm Dự thi KHKT (.DOCX)
+    async function exportKhtkSummaryDocx() {
+      const history = JSON.parse(localStorage.getItem('educare_history') || '[]');
+      const totalQ = localStorage.getItem('educare_total_questions') || '0';
+      const streak = localStorage.getItem('educare_streak') || '1';
+      const paras = [
+        { text: 'BÁO CÁO TÓM TẮT HỆ THỐNG & NHẬT KÝ THỰC NGHIỆM DỰ THI KHOA HỌC KỸ THUẬT', bold: true, color: '1D4ED8' },
+        { text: 'Tên đề tài: EduCare AI 360° — Hệ sinh thái Học tập Thích ứng Đa phương thức & Hỗ trợ Giáo dục Hòa nhập cho Học sinh Khuyết tật theo Chương trình GDPT 2026 (Bộ Kết nối tri thức với cuộc sống)', bold: true },
+        { text: 'Tác giả thực hiện: Phạm Tuấn Anh — Lớp 12C10 — Trường THPT Trần Hưng Đạo (Mỹ Tho)' },
+        { text: '------------------------------------------------------------' },
+        { text: '1. TÍNH MỚI & GIẢI PHÁP CÔNG NGHỆ CỐT LÕI:', bold: true, color: '15803D' },
+        { text: '- Tích hợp đồng bộ tri thức 11 môn học across cả 3 khối Lớp 10, 11, 12 bộ sách Kết nối tri thức với cuộc sống (GDPT 2026) và kho tra cứu ngữ nghĩa tức thì.' },
+        { text: '- Kiến trúc xử lý đa định dạng (DOCX, PPTX, PDF, XLSX, TXT, Hình ảnh chụp SGK) kết hợp thuật toán chia lô động (Adaptive Batching) và tự động chuyển đổi chuỗi mô hình AI dự phòng (Fallback Chain) đảm bảo độ ổn định cao trên thiết bị di động cấu hình phổ thông.' },
+        { text: '- Thiết kế phổ quát cho học tập (UDL) & chuẩn trợ năng WCAG AAA hỗ trợ 4 nhóm học sinh khuyết tật: Khiếm thị (tương phản vàng-đen, tự động đọc Text-to-Speech), Khiếm thính (trực quan hóa ký hiệu chữ cái & phụ đề), Khó đọc Dyslexia (giãn dòng 1.95x & thước đọc Reading Ruler theo điểm chạm), Hạn chế vận động (nút chạm lớn & điều khiển giọng nói rảnh tay).' },
+        { text: '------------------------------------------------------------' },
+        { text: '2. SỐ LIỆU THỰC NGHIỆM GHI NHẬN TRÊN THIẾT BỊ:', bold: true, color: '15803D' },
+        { text: `- Tổng số học liệu & bộ đề đã xử lý lưu trữ Offline: ${history.length} phiên học tập` },
+        { text: `- Tổng số câu hỏi trắc nghiệm & bài tập đã giải/luyện tập: ${totalQ} câu` },
+        { text: `- Chuỗi duy trì học tập liên tục: ${streak} ngày` },
+        { text: `- Hồ sơ trợ năng đang kích hoạt: ${activeA11yPreset}` },
+        { text: '------------------------------------------------------------' },
+        { text: '3. DANH MỤC PHIÊN HỌC TẬP & GIẢI ĐỀ THỰC NGHIỆM GẦN NHẤT:', bold: true, color: '15803D' }
+      ];
+
+      if (history.length === 0) {
+        paras.push({ text: '- Chưa có dữ liệu phiên học tập nào trong bộ nhớ máy.' });
+      } else {
+        history.forEach((h, i) => {
+          const cnt = h.type === 'solved_exam' ? `${(h.solutions || []).length} câu giải chi tiết` : `${(h.quiz || []).length} câu trắc nghiệm`;
+          paras.push({ text: `${i + 1}. [${h.date}] ${h.title} — Môn: ${h.subject} (${cnt})` });
+        });
+      }
+
+      await generateAndDownloadDocx('Ho_So_Thuc_Nghiem_KHKT_EduCareAI360.docx', 'HỒ SƠ DỰ THI KHOA HỌC KỸ THUẬT — EDUCARE AI 360°', paras);
+    }
+
+    // Khôi phục trạng thái trợ năng đã lưu khi mở app
+    (function restoreA11yStateOnBoot() {
+      const chk = document.getElementById('autoSpeakResultChk');
+      if (chk) chk.checked = autoSpeakEnabled;
+      if (activeA11yPreset && activeA11yPreset !== 'none') {
+        applyA11yPreset(activeA11yPreset);
+      }
+      const hist = JSON.parse(localStorage.getItem('educare_history') || '[]');
+      const isefSavedEl = document.getElementById('isefSavedCount');
+      if (isefSavedEl) isefSavedEl.textContent = `${hist.length} bài/đề`;
+    })();
+
+
+    // =========================================================================
+    // TIỆN ÍCH TRỰC QUAN MỚI v10 (BÀN PHÍM KÝ HIỆU, LỌC CÂU GIẢI, MỤC TIÊU NGÀY)
+    // =========================================================================
+    function openQuickTutor() {
+      switchScreen('screenResult');
+      document.getElementById('emptyResultNotice').style.display = 'none';
+      document.getElementById('resultWorkspace').style.display = 'block';
+      const tutorBtn = document.querySelectorAll('.sub-tab-btn')[4];
+      if (tutorBtn) switchSubTab('subTutor', tutorBtn);
+      const inp = document.getElementById('tutorQuestionInput');
+      if (inp) inp.focus();
+    }
+
+    function toggleMathSymbolPad() {
+      const pad = document.getElementById('mathSymbolPad');
+      if (pad) pad.classList.toggle('open');
+    }
+
+    function insertSolverSymbol(sym) {
+      const ta = document.getElementById('solverTextInput');
+      if (!ta) return;
+      const start = ta.selectionStart || ta.value.length;
+      const end = ta.selectionEnd || ta.value.length;
+      ta.value = ta.value.slice(0, start) + sym + ta.value.slice(end);
+      ta.focus();
+      ta.selectionStart = ta.selectionEnd = start + sym.length;
+    }
+
+    async function copyQuickAnswerKey() {
+      if (!lastSolvedObj || !lastSolvedObj.solutions) return;
+      const line = lastSolvedObj.solutions
+        .map((s, i) => `${s.question_number || 'Câu ' + (i + 1)}: ${s.correct_answer}`)
+        .join(' | ');
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(line);
+        alert('✅ Đã sao chép Bảng chốt đáp án nhanh:\n' + line);
+      }
+    }
+
+    function filterSolvedCards(qType, btn) {
+      document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('#solvedQuestionsContainer .solved-card').forEach(card => {
+        const t = (card.getAttribute('data-qtype') || '').toLowerCase();
+        if (qType === 'all' || t.includes(qType.toLowerCase())) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function updateDailyGoalProgress(addedCount) {
+      const todayKey = 'educare_daily_q_' + new Date().toISOString().slice(0, 10);
+      let doneToday = parseInt(localStorage.getItem(todayKey) || '0', 10);
+      if (addedCount && addedCount > 0) {
+        doneToday += addedCount;
+        localStorage.setItem(todayKey, String(doneToday));
+      }
+      const target = 20;
+      const pct = Math.min(100, Math.round((doneToday / target) * 100));
+      const lbl = document.getElementById('dailyGoalLabel');
+      const fill = document.getElementById('dailyGoalFill');
+      const badge = document.getElementById('dailyGoalBadge');
+      if (lbl) lbl.textContent = `${doneToday} / ${target} câu`;
+      if (fill) fill.style.width = pct + '%';
+      if (badge) {
+        badge.textContent = doneToday >= target ? '🏆 Đạt mục tiêu!' : `${pct}% hoàn thành`;
+      }
+    }
+
+
+    // =========================================================================
+    // HỆ THỐNG TÙY CHỈNH GIAO DIỆN SÁNG / TỐI & MÀU CHỦ ĐẠO (v10.1)
+    // =========================================================================
+    const ACCENT_THEMES = {
+      blue:    { primary: '#1d4ed8', dark: '#1e40af', lightLight: '#dbeafe', lightDark: '#172554', barLight: '#0f172a', barDark: '#090d16' },
+      emerald: { primary: '#059669', dark: '#047857', lightLight: '#d1fae5', lightDark: '#064e3b', barLight: '#064e3b', barDark: '#042f2e' },
+      violet:  { primary: '#7c3aed', dark: '#6d28d9', lightLight: '#ede9fe', lightDark: '#2e1065', barLight: '#2e1065', barDark: '#1e1b4b' },
+      rose:    { primary: '#e11d48', dark: '#be123c', lightLight: '#ffe4e6', lightDark: '#4c0519', barLight: '#4c0519', barDark: '#2a0410' },
+      amber:   { primary: '#d97706', dark: '#b45309', lightLight: '#fef3c7', lightDark: '#451a03', barLight: '#451a03', barDark: '#270e02' },
+      cyan:    { primary: '#0284c7', dark: '#0369a1', lightLight: '#e0f2fe', lightDark: '#082f49', barLight: '#0c4a6e', barDark: '#062033' }
+    };
+
+    let currentThemeMode = localStorage.getItem('educare_theme_mode') || 'light';
+    let currentAccentKey = localStorage.getItem('educare_accent_theme') || 'blue';
+
+    function toggleThemePopover() {
+      const pop = document.getElementById('themePopover');
+      if (pop) pop.classList.toggle('open');
+    }
+
+    document.addEventListener('click', function(e) {
+      const pop = document.getElementById('themePopover');
+      if (!pop || !pop.classList.contains('open')) return;
+      if (!pop.contains(e.target) && !e.target.closest('button[onclick="toggleThemePopover()"]')) {
+        pop.classList.remove('open');
+      }
+    });
+
+    function applyVisualTheme() {
+      const mode = currentThemeMode;
+      const accent = ACCENT_THEMES[currentAccentKey] || ACCENT_THEMES.blue;
+      const rootStyle = document.documentElement.style;
+
+      document.body.classList.remove('dark-mode', 'high-contrast');
+
+      if (mode === 'contrast') {
+        document.body.classList.add('high-contrast');
+        rootStyle.removeProperty('--primary');
+        rootStyle.removeProperty('--primary-dark');
+        rootStyle.removeProperty('--primary-light');
+      } else {
+        const isDark = (mode === 'dark');
+        if (isDark) document.body.classList.add('dark-mode');
+
+        const primaryVal = isDark ? adjustHexBrightness(accent.primary, 24) : accent.primary;
+        rootStyle.setProperty('--primary', primaryVal);
+        rootStyle.setProperty('--primary-dark', accent.dark);
+        rootStyle.setProperty('--primary-light', isDark ? accent.lightDark : accent.lightLight);
+
+        const topBar = document.querySelector('.top-app-bar');
+        const barColor = isDark ? accent.barDark : accent.barLight;
+        if (topBar) topBar.style.background = barColor;
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', barColor);
+      }
+
+      document.querySelectorAll('.mode-choice-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-theme-mode') === mode);
+      });
+      document.querySelectorAll('.accent-swatch-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-accent') === currentAccentKey);
+      });
+    }
+
+    function adjustHexBrightness(hex, amt) {
+      let col = hex.replace('#', '');
+      let num = parseInt(col, 16);
+      let r = Math.min(255, Math.max(0, (num >> 16) + amt));
+      let g = Math.min(255, Math.max(0, ((num >> 8) & 0x00FF) + amt));
+      let b = Math.min(255, Math.max(0, (num & 0x0000FF) + amt));
+      return '#' + (0x1000000 + (r << 16) + (g << 8) + b).toString(16).slice(1);
+    }
+
+    function setThemeMode(mode) {
+      currentThemeMode = mode;
+      localStorage.setItem('educare_theme_mode', mode);
+      applyVisualTheme();
+    }
+
+    function setAccentTheme(accentKey) {
+      if (!ACCENT_THEMES[accentKey]) return;
+      currentAccentKey = accentKey;
+      localStorage.setItem('educare_accent_theme', accentKey);
+      if (currentThemeMode === 'contrast') {
+        currentThemeMode = 'light';
+        localStorage.setItem('educare_theme_mode', 'light');
+      }
+      applyVisualTheme();
     }
 
     // Khởi tạo dữ liệu ban đầu
+    applyVisualTheme();
     initCurriculumSelectors();
     updateDashboardStats(0);
   </script>
