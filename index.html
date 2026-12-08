@@ -2,224 +2,445 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>EduCare AI - Hệ thống ôn luyện chuẩn SGK Kết nối tri thức</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>EduCare AI — Hệ Sinh Thái Ôn Luyện KNTT & ĐGNL 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
   <style>
     :root {
+      --font-scale: 1;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
       --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --nav-dark: #111827;
+      --primary-light: #eff6ff;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px -4px rgba(15, 23, 42, 0.08);
+      --radius-lg: 18px;
+    }
+
+    body.high-contrast {
+      --bg-page: #ffffff;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text-primary: #000000;
+      --text-secondary: #1e293b;
+      --border-color: #0f172a;
+      --primary: #0033cc;
+    }
+
+    body.dark-mode {
+      --bg-page: #0b1120;
+      --bg-card: #151f32;
+      --bg-subtle: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #263449;
+      --primary: #3b82f6;
+      --primary-light: rgba(59, 130, 246, 0.15);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
     body {
-      background-color: var(--bg);
-      color: var(--text);
-      padding-bottom: 84px;
-      overflow-x: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      padding-bottom: 88px;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* Top Header */
-    .topbar {
-      background-color: var(--nav-dark);
-      color: #fff;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 50;
+    h1, h2, h3, .brand-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 18px;
+    svg.ico {
+      display: block;
+      flex-shrink: 0;
+      pointer-events: none;
     }
 
-    .brand-icon {
-      background: linear-gradient(135deg, #3b82f6, #6366f1);
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-    }
-
-    .topbar-actions {
+    /* ================= TOAST THÔNG BÁO MỀM ================= */
+    .toast-banner {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      z-index: 3000;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      border: 1px solid rgba(255,255,255,0.12);
       display: flex;
       align-items: center;
       gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      max-width: 92vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .badge-guest {
-      background: #1f2937;
-      border: 1px solid #374151;
-      color: #e5e7eb;
-      padding: 6px 12px;
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ================= TOP NAVBAR 1 DÒNG CHUẨN MOBILE ================= */
+    .top-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: 56px;
+      padding: 0 10px;
+      background: rgba(15, 23, 42, 0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: #ffffff;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1 1 auto;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-account-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 999px;
-      font-size: 13px;
+      padding: 3px 10px 3px 4px;
+      font-size: 0.72rem;
       font-weight: 600;
       cursor: pointer;
+      max-width: 112px;
+      height: 30px;
     }
 
-    .badge-pro {
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      color: #fff;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
+    .btn-account-pill span.name-truncate {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      display: block;
     }
 
-    .container {
-      max-width: 540px;
-      margin: 0 auto;
-      padding: 14px 16px;
+    .nav-avatar-mini {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(59, 130, 246, 0.35);
       display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    /* Guest Banner */
-    .guest-banner {
-      background: linear-gradient(135deg, #2563eb, #4338ca);
-      color: #fff;
-      padding: 12px 16px;
-      border-radius: 14px;
-      font-size: 13.5px;
-      display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .btn-pro-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 0 10px;
+      height: 30px;
+      font-size: 0.7rem;
+      font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+      flex-shrink: 0;
     }
 
-    .guest-banner span strong {
-      color: #fde047;
+    .btn-nav-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
-    /* Hero Card */
-    .hero-card {
-      background: linear-gradient(135deg, #1d4ed8 0%, #312e81 100%);
+    /* ================= CONTAINER & TABS ================= */
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .tab-view {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .tab-view.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= POMODORO & GIỌNG NÓI RẢNH TAY ================= */
+    .voice-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 10px 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .voice-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .voice-pulse {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #fee2e2;
+      color: #dc2626;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .voice-pulse.listening {
+      animation: pulseRing 1.2s infinite;
+      background: #dc2626;
       color: #fff;
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 10px 25px -5px rgba(29, 78, 216, 0.35);
     }
 
-    .hero-top {
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5); }
+      70% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+
+    .voice-text h4 {
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .voice-text p {
+      font-size: 0.71rem;
+      color: var(--text-muted);
+    }
+
+    .voice-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .timer-badge {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: #fef3c7;
+      color: #b45309;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .btn-mic {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ================= HERO DASHBOARD ================= */
+    .hero-dashboard {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #4f46e5 100%);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      color: #ffffff;
+      box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.35);
+    }
+
+    .hero-top-row {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
-    .hero-pill {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.15);
-      padding: 4px 10px;
+    .plan-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 8px;
+      margin-bottom: 5px;
+    }
+
+    .countdown-pill {
+      background: rgba(15, 23, 42, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 11px;
+      padding: 6px 10px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .countdown-pill strong {
+      display: block;
+      font-size: 0.95rem;
+      color: #fde047;
+      line-height: 1.1;
+    }
+
+    .countdown-pill span {
+      font-size: 0.64rem;
+      color: #dbeafe;
     }
 
     .hero-title {
-      font-size: 22px;
+      font-size: 1.05rem;
       font-weight: 800;
-      line-height: 1.25;
-    }
-
-    .countdown-box {
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(6px);
-      padding: 10px 12px;
-      border-radius: 14px;
-      text-align: center;
-      min-width: 112px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-
-    .countdown-days {
-      font-size: 20px;
-      font-weight: 800;
-      color: #fde047;
-    }
-
-    .countdown-label {
-      font-size: 11px;
-      opacity: 0.9;
-      margin-top: 2px;
     }
 
     .hero-sub {
-      font-size: 13.5px;
-      opacity: 0.9;
-      line-height: 1.45;
-      margin-bottom: 14px;
+      font-size: 0.77rem;
+      color: #dbeafe;
+      margin-top: 2px;
+      margin-bottom: 12px;
     }
 
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .stat-box {
       background: rgba(255, 255, 255, 0.12);
-      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
       padding: 10px 8px;
       text-align: center;
     }
 
     .stat-num {
-      font-size: 20px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.12rem;
       font-weight: 800;
+      display: block;
     }
 
     .stat-label {
-      font-size: 11.5px;
-      opacity: 0.85;
-      margin-top: 2px;
+      font-size: 0.68rem;
+      color: #e0e7ff;
     }
 
     .goal-box {
-      background: rgba(15, 23, 42, 0.28);
-      padding: 10px 12px;
+      background: rgba(15, 23, 42, 0.25);
       border-radius: 12px;
+      padding: 10px 12px;
     }
 
     .goal-header {
       display: flex;
       justify-content: space-between;
-      font-size: 12.5px;
+      font-size: 0.76rem;
       font-weight: 600;
       margin-bottom: 6px;
     }
 
-    .progress-bar {
+    .progress-track {
       height: 7px;
       background: rgba(255, 255, 255, 0.2);
       border-radius: 999px;
@@ -229,161 +450,193 @@
     .progress-fill {
       height: 100%;
       width: 25%;
-      background: #facc15;
+      background: linear-gradient(90deg, #38bdf8, #fbbf24);
       border-radius: 999px;
+      transition: width 0.4s ease;
     }
 
-    /* Quick Actions */
+    .quota-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.72rem;
+      color: #dbeafe;
+    }
+
+    .quota-link {
+      color: #fde047;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ================= 4 QUICK ACTIONS ================= */
     .quick-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+      gap: 8px;
     }
 
-    .quick-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 6px 12px;
+    .quick-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 12px 6px;
       text-align: center;
-      position: relative;
+      box-shadow: var(--shadow-sm);
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      position: relative;
+      transition: transform 0.12s ease;
+      user-select: none;
     }
 
-    .quick-item:active {
-      transform: scale(0.96);
+    .quick-card:active {
+      transform: scale(0.95);
     }
 
-    .quick-item.active {
-      border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
-    }
-
-    .tag-badge {
+    .pro-corner {
       position: absolute;
-      top: 6px;
-      right: 6px;
-      font-size: 9.5px;
+      top: 5px;
+      right: 5px;
+      font-size: 0.56rem;
       font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 6px;
+      background: linear-gradient(135deg, #10b981, #059669);
       color: #fff;
+      padding: 1px 5px;
+      border-radius: 4px;
     }
 
-    .tag-new { background: #10b981; }
-    .tag-hot { background: #ef4444; }
-    .tag-ai { background: #22c55e; }
-    .tag-pro { background: #f59e0b; }
+    .pro-corner.gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+    }
+
+    .pro-corner.hot {
+      background: linear-gradient(135deg, #ec4899, #e11d48);
+    }
 
     .quick-icon {
-      width: 42px;
-      height: 42px;
-      margin: 4px auto 8px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      margin: 0 auto 6px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
     }
 
-    .quick-label {
-      font-size: 12.5px;
+    .ic-purple { background: #f3e8ff; color: #7e22ce; }
+    .ic-amber  { background: #fef3c7; color: #b45309; }
+    .ic-blue   { background: #dbeafe; color: #1d4ed8; }
+    .ic-rose   { background: #ffe4e6; color: #be123c; }
+
+    .quick-title {
+      font-size: 0.74rem;
       font-weight: 700;
-      color: var(--text);
-      line-height: 1.25;
+      color: var(--text-primary);
     }
 
-    /* Main Card */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    /* ================= CARD PANELS & FORMS ================= */
+    .card-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-md);
     }
 
-    .card-title {
-      font-size: 17px;
-      font-weight: 800;
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+
+    .panel-title {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 16px;
+      font-size: 0.98rem;
+      font-weight: 800;
     }
 
-    .form-row {
+    .panel-title-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .form-row-2 {
       display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 12px;
-      margin-bottom: 14px;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .form-row .form-group {
-      margin-bottom: 0;
-    }
-
-    label {
-      font-size: 13.5px;
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
       font-weight: 700;
-      color: #334155;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
     }
 
-    select {
+    .form-select, .form-input, .form-textarea {
       width: 100%;
-      padding: 12px 14px;
-      font-size: 15px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.87rem;
       font-weight: 600;
-      color: var(--text);
-      background-color: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
+      font-family: inherit;
       outline: none;
-      cursor: pointer;
-      appearance: auto;
     }
 
-    select:focus {
-      border-color: var(--primary);
-      background-color: #fff;
+    .form-textarea {
+      min-height: 92px;
+      resize: vertical;
+      font-weight: 500;
     }
 
-    .btn-primary {
+    .btn-primary-full {
       width: 100%;
-      background: linear-gradient(135deg, #2563eb, #4f46e5);
-      color: #fff;
+      padding: 12px;
       border: none;
-      border-radius: 14px;
-      padding: 14px 16px;
-      font-size: 15.5px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #ffffff;
+      font-size: 0.88rem;
       font-weight: 700;
-      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
-      transition: opacity 0.15s ease;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
     }
 
-    .btn-primary:active {
-      opacity: 0.88;
-    }
-
-    /* Output Result Box */
     .result-box {
-      margin-top: 16px;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 14px;
+      margin-top: 14px;
       padding: 14px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      font-size: 0.85rem;
+      line-height: 1.6;
       display: none;
     }
 
@@ -391,378 +644,1350 @@
       display: block;
     }
 
-    .result-header {
+    /* ================= ĐGNL PILLS & QUIZ ================= */
+    .dgnl-exam-chips {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .exam-chip {
+      padding: 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-subtle);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .exam-chip.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .exam-chip strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-primary);
+    }
+
+    .exam-chip span {
+      font-size: 0.69rem;
+      color: var(--text-muted);
+    }
+
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-option.correct {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.14);
+      color: #059669;
+    }
+
+    .quiz-option.wrong {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.12);
+      color: #dc2626;
+    }
+
+    /* ================= TÍNH ĐIỂM XÉT TUYỂN ĐẠI HỌC ================= */
+    .score-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .score-result-pill {
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* ================= FLASHCARD GHI NHỚ NHANH ================= */
+    .flashcard-box {
+      background: linear-gradient(135deg, #f8fafc, #eff6ff);
+      border: 1.5px dashed #93c5fd;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      min-height: 115px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+    }
+
+    body.dark-mode .flashcard-box {
+      background: linear-gradient(135deg, #1e293b, #172554);
+      border-color: #3b82f6;
+    }
+
+    .flashcard-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .flashcard-content {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* ================= NHIỆM VỤ HẰNG NGÀY ================= */
+    .quest-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      margin-bottom: 8px;
+    }
+
+    .xp-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: #fef3c7;
+      color: #b45309;
+      padding: 4px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    /* ================= PRO SHOWCASE ================= */
+    .pro-showcase {
+      background: linear-gradient(145deg, #0f172a, #1e293b);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      color: #f8fafc;
+    }
+
+    .pro-showcase-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid #e2e8f0;
     }
 
-    .result-title {
+    .pro-showcase-head h3 {
+      font-size: 0.95rem;
       font-weight: 800;
-      font-size: 14.5px;
-      color: var(--primary-dark);
-    }
-
-    .mindmap-node {
-      background: #fff;
-      border-left: 4px solid var(--primary);
-      padding: 10px 12px;
-      border-radius: 8px;
-      margin-bottom: 8px;
-      font-size: 13.5px;
-      line-height: 1.5;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-    }
-
-    /* Quiz Card */
-    .quiz-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
+      color: #fbbf24;
     }
 
-    .quiz-question {
-      margin-top: 12px;
-      font-size: 14.5px;
-      font-weight: 600;
-      line-height: 1.5;
-      color: var(--text);
+    .pro-feature-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
-    .quiz-options {
-      margin-top: 10px;
+    .pro-feat-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 9px;
+      font-size: 0.74rem;
+      color: #e2e8f0;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .btn-gold-full {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* ================= CHAT GIA SƯ ================= */
+    .chat-box {
+      max-height: 260px;
+      overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 8px;
+      margin-bottom: 10px;
+      padding: 8px;
+      background: var(--bg-subtle);
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
     }
 
-    .quiz-opt {
-      padding: 10px 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-size: 13.5px;
-      background: #f8fafc;
-      cursor: pointer;
-      text-align: left;
-      font-weight: 500;
+    .chat-msg {
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 0.83rem;
+      max-width: 85%;
     }
 
-    .quiz-opt.correct {
-      background: #dcfce7;
-      border-color: #22c55e;
-      color: #166534;
-      font-weight: 700;
+    .chat-msg.ai {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      align-self: flex-start;
     }
 
-    .quiz-opt.wrong {
-      background: #fee2e2;
-      border-color: #ef4444;
-      color: #991b1b;
+    .chat-msg.user {
+      background: var(--primary);
+      color: #fff;
+      align-self: flex-end;
     }
 
-    .btn-link {
-      background: none;
-      border: none;
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 13.5px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    /* Pomodoro Bar */
-    .pomo-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px 16px;
+    /* ================= SAVED ITEMS ================= */
+    .saved-item {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      margin-bottom: 8px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
     }
 
-    .pomo-info h4 {
-      font-size: 14.5px;
-      font-weight: 800;
-    }
-
-    .pomo-info p {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .pomo-controls {
+    /* ================= AVATAR PICKER ================= */
+    .avatar-preview-wrap {
       display: flex;
+      flex-direction: column;
       align-items: center;
       gap: 8px;
+      margin-bottom: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
     }
 
-    .pomo-timer {
-      background: #fef3c7;
-      color: #b45309;
-      font-weight: 800;
-      font-size: 15px;
-      padding: 8px 12px;
+    .avatar-circle-lg {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 3px solid var(--primary);
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      overflow: hidden;
+    }
+
+    .avatar-circle-lg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .animal-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .animal-btn {
+      height: 40px;
       border-radius: 10px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-card);
+      font-size: 20px;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .btn-voice {
-      background: #dc2626;
-      color: #fff;
-      border: none;
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
+    .animal-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      transform: scale(1.06);
     }
 
-    /* Bottom Navigation */
+    /* ================= BOTTOM NAVIGATION (5 TABS) ================= */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border);
+      z-index: 999;
+      height: 68px;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-color);
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      padding: 8px 4px 12px;
-      z-index: 60;
+      padding: 6px 4px env(safe-area-inset-bottom);
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
     }
 
-    .nav-btn {
-      background: none;
-      border: none;
+    .nav-tab {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
-      color: var(--muted);
-      font-size: 11.5px;
+      justify-content: center;
+      gap: 3px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.67rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .nav-btn.active {
+    .nav-tab.active {
       color: var(--primary);
       font-weight: 800;
     }
 
-    .nav-btn span.icon {
-      font-size: 19px;
+    /* ================= MODALS ================= */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .overlay.open {
+      display: flex;
+      pointer-events: auto;
+    }
+
+    .sheet-modal {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border-radius: 22px 22px 0 0;
+      padding: 20px 18px 28px;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: slideUp 0.22s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .btn-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .font-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.76rem;
+    }
+
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .price-tier {
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 12px;
+      background: var(--bg-subtle);
+    }
+
+    .price-tier.pro {
+      border: 2px solid #f59e0b;
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .price-amount {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 4px 0 8px;
+    }
+
+    .price-tier.pro .price-amount {
+      color: #d97706;
+    }
+
+    .tier-ul {
+      list-style: none;
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .auth-tab-btn {
+      padding: 8px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .auth-tab-btn.active {
+      background: var(--bg-card);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Bar -->
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-icon">🎓</div>
-      <span>EduCare AI</span>
+  <!-- TOAST THÔNG BÁO MỀM -->
+  <div id="toastBanner" class="toast-banner"></div>
+
+  <!-- ================= THANH CÔNG CỤ 1 DÒNG ================= -->
+  <header class="top-navbar">
+    <div class="brand-group" onclick="switchTab('tab-hocbai')">
+      <div class="brand-icon">
+        <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <div class="brand-title">EduCare AI</div>
     </div>
-    <div class="topbar-actions">
-      <button class="badge-guest" onclick="alert('Đang sử dụng chế độ Khách. Dữ liệu được lưu cục bộ trên trình duyệt.')">👤 Khách</button>
-      <button class="badge-pro" onclick="alert('EduCare Plus đã mở khóa toàn bộ công cụ ôn thi THPT 2027!')">👑 PRO</button>
+
+    <div class="nav-controls">
+      <button type="button" class="btn-account-pill" id="headerAccountBtn" onclick="openModal('authModal')">
+        <span class="nav-avatar-mini" id="headerAvatarMini">👤</span>
+        <span class="name-truncate" id="headerUserName">Khách</span>
+      </button>
+      <button type="button" class="btn-pro-pill" onclick="openModal('proModal')">
+        <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
+        <span>PRO</span>
+      </button>
+      <button type="button" class="btn-nav-icon" onclick="openModal('settingsModal')" aria-label="Cài đặt">
+        <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f8fafc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
+      </button>
     </div>
   </header>
 
   <main class="container">
-    <!-- Guest Notice -->
-    <div class="guest-banner" onclick="alert('Tính năng đồng bộ tài khoản đang sẵn sàng!')">
-      <span>Chế độ khách: Đăng nhập để lưu lịch sử <strong>Tài khoản →</strong></span>
+
+    <!-- ================= VIEW 1: HỌC BÀI (TRANG CHỦ) ================= -->
+    <div id="tab-hocbai" class="tab-view active">
+      <section class="voice-bar">
+        <div class="voice-info">
+          <div class="voice-pulse" id="voicePulseIcon">
+            <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+          </div>
+          <div class="voice-text">
+            <h4>Học tập Rảnh tay & Pomodoro</h4>
+            <p id="voiceStatusText">Bấm đồng hồ để đếm ngược 25p học tập</p>
+          </div>
+        </div>
+        <div class="voice-actions">
+          <span class="timer-badge" id="pomodoroTimer" onclick="togglePomodoro()">25:00</span>
+          <button type="button" class="btn-mic" onclick="toggleVoiceCommand()">Nói lệnh</button>
+        </div>
+      </section>
+
+      <section class="hero-dashboard">
+        <div class="hero-top-row">
+          <div>
+            <span class="plan-tag" id="userPlanBadge">
+              ✨ EduCare Plus • Đã mở toàn bộ công cụ
+            </span>
+            <h2 class="hero-title" id="welcomeBannerTitle">Chinh phục kỳ thi THPT 2027</h2>
+          </div>
+          <div class="countdown-pill">
+            <strong id="examDaysLeft">185 ngày</strong>
+            <span>đến thi TN THPT</span>
+          </div>
+        </div>
+        <p class="hero-sub">Hệ thống ôn luyện chuẩn SGK Kết nối tri thức & ĐGNL (V-ACT, H-SCA, HSA)</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-num" id="statSavedCount">0</span>
+            <span class="stat-label">Bài & Đề đã lưu</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="statQuestionCount">175</span>
+            <span class="stat-label">Câu đã luyện</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="statStreakCount">5 ngày</span>
+            <span class="stat-label">Chuỗi học tập</span>
+          </div>
+        </div>
+
+        <div class="goal-box">
+          <div class="goal-header">
+            <span>🎯 Mục tiêu hôm nay: <b id="todayProgressText">5 / 20</b> câu</span>
+            <span id="todayPercentText">25%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="todayProgressBar"></div>
+          </div>
+          <div class="quota-footer">
+            <span id="accountStorageStatus">Chế độ khách: <b>Đăng nhập để lưu lịch sử</b></span>
+            <span class="quota-link" onclick="openModal('authModal')">Tài khoản →</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 CÔNG CỤ NHANH -->
+      <section class="quick-grid">
+        <div class="quick-card" onclick="openMindmapTool()">
+          <span class="pro-corner">MỚI</span>
+          <div class="quick-icon ic-purple">
+            <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>
+          </div>
+          <div class="quick-title">Sơ đồ SGK</div>
+        </div>
+
+        <div class="quick-card" onclick="switchTab('tab-dgnl')">
+          <span class="pro-corner hot">HOT</span>
+          <div class="quick-icon ic-rose">
+            <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+          <div class="quick-title">Luyện ĐGNL</div>
+        </div>
+
+        <div class="quick-card" onclick="switchTab('tab-giaide')">
+          <span class="pro-corner">AI</span>
+          <div class="quick-icon ic-amber">
+            <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div class="quick-title">Giải đề AI</div>
+        </div>
+
+        <div class="quick-card" onclick="switchTab('tab-giasu')">
+          <span class="pro-corner gold">PRO</span>
+          <div class="quick-icon ic-blue">
+            <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="10" x="3" y="11" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" x2="8" y1="16" y2="16"/><line x1="16" x2="16" y1="16" y2="16"/></svg>
+          </div>
+          <div class="quick-title">Hỏi Gia sư</div>
+        </div>
+      </section>
+
+      <!-- KHỐI TÓM TẮT SGK ĐẦY ĐỦ 13 MÔN - TỪNG BÀI RIÊNG LẺ -->
+      <section class="card-panel" id="sgkPanel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="panel-title-icon">
+              <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <span>Tóm tắt & Sơ đồ SGK KNTT</span>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div>
+            <label class="form-label" for="gradeSelect">1. Khối lớp</label>
+            <select class="form-select" id="gradeSelect" onchange="updateChapters()">
+              <option value="12" selected>Lớp 12</option>
+              <option value="11">Lớp 11</option>
+              <option value="10">Lớp 10</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="subjectSelect">2. Môn học (KNTT)</label>
+            <select class="form-select" id="subjectSelect" onchange="updateChapters()">
+              <option value="toan" selected>Toán học</option>
+              <option value="van">Ngữ văn</option>
+              <option value="anh">Tiếng Anh</option>
+              <option value="ly">Vật lí</option>
+              <option value="hoa">Hóa học</option>
+              <option value="sinh">Sinh học</option>
+              <option value="su">Lịch sử</option>
+              <option value="dia">Địa lí</option>
+              <option value="ktpl">GD Kinh tế & Pháp luật</option>
+              <option value="tin">Tin học</option>
+              <option value="cn_congnghiep">Công nghệ (Công nghiệp)</option>
+              <option value="cn_nongnghiep">Công nghệ (Nông nghiệp)</option>
+              <option value="gdqp">GD Quốc phòng & An ninh</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="chapterSelect">3. Bài học riêng lẻ (<span id="lessonTotalBadge">0</span> bài trong SGK)</label>
+          <select class="form-select" id="chapterSelect"></select>
+        </div>
+
+        <button type="button" class="btn-primary-full" onclick="generateSummaryDemo()">
+          <span>✨ Tạo Tóm Tắt & Sơ Đồ Tư Duy Ngay</span>
+        </button>
+
+        <div class="result-box" id="summaryResultBox"></div>
+      </section>
+
+      <!-- THỬ THÁCH TRẮC NGHIỆM 60 GIÂY -->
+      <section class="card-panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="panel-title-icon">
+              <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <span>Thử Thách Trắc Nghiệm 60 Giây</span>
+          </div>
+          <button type="button" class="font-btn" onclick="nextMiniQuiz()">Câu khác →</button>
+        </div>
+        <p id="miniQuizQuestion" style="font-size:0.86rem; font-weight:700; margin-bottom:6px;"></p>
+        <div id="miniQuizOptions"></div>
+      </section>
+
+      <!-- THẺ GHI NHỚ NHANH (FLASHCARD) -->
+      <section class="card-panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="panel-title-icon">
+              <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <span>Thẻ Ghi Nhớ Nhanh (Flashcard)</span>
+          </div>
+          <button type="button" class="font-btn" onclick="nextFlashcard()">Thẻ tiếp theo →</button>
+        </div>
+        <div class="flashcard-box" onclick="flipFlashcard()">
+          <span class="flashcard-tag" id="fcSideTag">CÂU HỎI ÔN TẬP (BẤM ĐỂ LẬT)</span>
+          <div class="flashcard-content" id="fcText">Công thức tính tốc độ tăng trưởng kinh tế (GDP) hàng năm là gì?</div>
+        </div>
+      </section>
+
+      <!-- CÔNG CỤ TÍNH ĐIỂM XÉT TUYỂN ĐẠI HỌC -->
+      <section class="card-panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="panel-title-icon">
+              <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+            </div>
+            <span>Tính Điểm Xét Tuyển Đại Học</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Khối xét tuyển</label>
+          <select class="form-select" id="comboSelect">
+            <option value="C00 (Văn - Sử - Địa)">Khối C00 (Ngữ văn – Lịch sử – Địa lí)</option>
+            <option value="C14 (Toán - Văn - GDKTPL)">Khối C14 (Toán – Ngữ văn – GDKTPL)</option>
+            <option value="D01 (Toán - Văn - Anh)">Khối D01 (Toán – Ngữ văn – Tiếng Anh)</option>
+            <option value="A00 (Toán - Lý - Hóa)">Khối A00 (Toán – Vật lí – Hóa học)</option>
+            <option value="B00 (Toán - Hóa - Sinh)">Khối B00 (Toán – Hóa học – Sinh học)</option>
+          </select>
+        </div>
+        <div class="score-grid-3">
+          <div>
+            <label class="form-label">Môn 1</label>
+            <input type="number" step="0.25" min="0" max="10" class="form-input" id="scoreM1" value="8.0" oninput="calcUniScore()">
+          </div>
+          <div>
+            <label class="form-label">Môn 2</label>
+            <input type="number" step="0.25" min="0" max="10" class="form-input" id="scoreM2" value="8.5" oninput="calcUniScore()">
+          </div>
+          <div>
+            <label class="form-label">Môn 3</label>
+            <input type="number" step="0.25" min="0" max="10" class="form-input" id="scoreM3" value="8.75" oninput="calcUniScore()">
+          </div>
+        </div>
+        <div class="score-result-pill">
+          <span>Tổng điểm tổ hợp 3 môn:</span>
+          <strong id="uniTotalScore" style="font-size:1.05rem;">25.25 điểm</strong>
+        </div>
+      </section>
+
+      <!-- NHIỆM VỤ TÍCH ĐIỂM XP -->
+      <section class="card-panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="panel-title-icon">
+              <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            </div>
+            <span>Nhiệm Vụ Hằng Ngày & Huy Hiệu</span>
+          </div>
+          <span class="xp-pill" id="userXpBadge">⭐ 350 XP</span>
+        </div>
+        <div class="quest-item">
+          <div style="font-size:0.8rem;">
+            <strong>Hoàn thành 1 câu Trắc nghiệm 60 giây</strong>
+            <p style="font-size:0.71rem; color:var(--text-muted);">Cộng ngay +50 XP vào hồ sơ học tập</p>
+          </div>
+          <button type="button" class="font-btn" onclick="claimDailyXP(50, this)">Nhận +50 XP</button>
+        </div>
+        <div class="quest-item" style="margin-bottom:0;">
+          <div style="font-size:0.8rem;">
+            <strong>Lật 3 thẻ Flashcard ôn tập kiến thức</strong>
+            <p style="font-size:0.71rem; color:var(--text-muted);">Cộng ngay +40 XP rèn trí nhớ</p>
+          </div>
+          <button type="button" class="font-btn" onclick="claimDailyXP(40, this)">Nhận +40 XP</button>
+        </div>
+      </section>
+
+      <!-- KHU VỰC GÓI PRO -->
+      <section class="pro-showcase">
+        <div class="pro-showcase-head">
+          <h3>👑 Nâng cấp EduCare Pro</h3>
+          <span style="font-size:0.7rem; color:#94a3b8;">Gói học tập toàn diện</span>
+        </div>
+        <div class="pro-feature-list">
+          <div class="pro-feat-item">
+            <span>✓ Giải đề AI & Chấm tự luận không giới hạn</span>
+          </div>
+          <div class="pro-feat-item">
+            <span>✓ Luyện đề V-ACT, H-SCA, HSA chuẩn cấu trúc</span>
+          </div>
+          <div class="pro-feat-item">
+            <span>✓ Gia sư AI phân tích lỗ hổng từng chuyên đề</span>
+          </div>
+          <div class="pro-feat-item">
+            <span>✓ Đồng bộ lịch sử học tập đa thiết bị</span>
+          </div>
+        </div>
+        <button type="button" class="btn-gold-full" onclick="openModal('proModal')">
+          <span>Khám phá quyền lợi & Bảng giá Pro →</span>
+        </button>
+      </section>
     </div>
 
-    <!-- Pomodoro -->
-    <section class="pomo-card">
-      <div class="pomo-info">
-        <h4>🎙️ Học tập & Pomodoro</h4>
-        <p>Bấm đồng hồ để đếm ngược 25p học tập</p>
-      </div>
-      <div class="pomo-controls">
-        <div class="pomo-timer" id="pomoDisplay" onclick="togglePomodoro()">25:00</div>
-        <button class="btn-voice" onclick="alert('Đang lắng nghe lệnh giọng nói...')">Nói lệnh</button>
-      </div>
-    </section>
+    <!-- ================= VIEW 2: LUYỆN THI ĐÁNH GIÁ NĂNG LỰC (V-ACT, H-SCA, HSA, TSA) ================= -->
+    <div id="tab-dgnl" class="tab-view">
+      <section class="card-panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="panel-title-icon">
+              <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            </div>
+            <span>Luyện Đánh Giá Năng Lực & Chuyên Biệt</span>
+          </div>
+        </div>
 
-    <!-- Hero Banner -->
-    <section class="hero-card">
-      <div class="hero-top">
-        <div>
-          <div class="hero-pill">✨ EduCare Plus • Đã mở toàn bộ công cụ</div>
-          <h1 class="hero-title">Chinh phục kỳ thi THPT 2027</h1>
+        <label class="form-label">1. Chọn kỳ thi mục tiêu:</label>
+        <div class="dgnl-exam-chips" id="dgnlExamChips">
+          <div class="exam-chip active" onclick="selectDgnlExam('vact', this)">
+            <strong>🎓 V-ACT (ĐHQG TP.HCM)</strong>
+            <span>120 câu • Thang 1200đ</span>
+          </div>
+          <div class="exam-chip" onclick="selectDgnlExam('hsca', this)">
+            <strong>🏫 H-SCA (ĐHSP TP.HCM)</strong>
+            <span>ĐGNL Chuyên biệt từng môn</span>
+          </div>
+          <div class="exam-chip" onclick="selectDgnlExam('hsa', this)">
+            <strong>🏛️ HSA (ĐHQG Hà Nội)</strong>
+            <span>Tư duy định lượng & định tính</span>
+          </div>
+          <div class="exam-chip" onclick="selectDgnlExam('tsa', this)">
+            <strong>⚙️ TSA (ĐH Bách khoa HN)</strong>
+            <span>Đánh giá tư duy Toán - Đọc - KH</span>
+          </div>
         </div>
-        <div class="countdown-box">
-          <div class="countdown-days" id="daysLeft">185 ngày</div>
-          <div class="countdown-label">đến thi TN THPT</div>
-        </div>
-      </div>
-      <p class="hero-sub">Hệ thống ôn luyện chuẩn SGK Kết nối tri thức & ĐGNL (V-ACT, H-SCA, HSA)</p>
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-num" id="savedCount">0</div>
-          <div class="stat-label">Bài & Đề đã lưu</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num" id="practicedCount">175</div>
-          <div class="stat-label">Câu đã luyện</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num">5 ngày</div>
-          <div class="stat-label">Chuỗi học tập</div>
-        </div>
-      </div>
-      <div class="goal-box">
-        <div class="goal-header">
-          <span>🎯 Mục tiêu hôm nay: <span id="goalText">5 / 20 câu</span></span>
-          <span id="goalPercent">25%</span>
-        </div>
-        <div class="progress-bar">
-          <div class="progress-fill" id="goalBar"></div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Quick Grid -->
-    <section class="quick-grid">
-      <div class="quick-item active" onclick="scrollToCard('sgkCard')">
-        <span class="tag-badge tag-new">MỚI</span>
-        <div class="quick-icon" style="background:#eef2ff;color:#4f46e5;">🗂️</div>
-        <div class="quick-label">Sơ đồ SGK</div>
-      </div>
-      <div class="quick-item" onclick="scrollToCard('quizCard')">
-        <span class="tag-badge tag-hot">HOT</span>
-        <div class="quick-icon" style="background:#fef2f2;color:#dc2626;">🎯</div>
-        <div class="quick-label">Luyện ĐGNL</div>
-      </div>
-      <div class="quick-item" onclick="alert('Chức năng Giải đề AI: Dán đề bài hoặc tải ảnh lên để nhận hướng dẫn chi tiết.')">
-        <span class="tag-badge tag-ai">AI</span>
-        <div class="quick-icon" style="background:#fefce8;color:#ca8a04;">⚡</div>
-        <div class="quick-label">Giải đề AI</div>
-      </div>
-      <div class="quick-item" onclick="alert('Gia sư AI 24/7 sẵn sàng giải đáp mọi câu hỏi SGK Kết nối tri thức!')">
-        <span class="tag-badge tag-pro">PRO</span>
-        <div class="quick-icon" style="background:#eff6ff;color:#2563eb;">🤖</div>
-        <div class="quick-label">Hỏi Gia sư</div>
-      </div>
-    </section>
+        <div style="margin-top:14px;">
+          <label class="form-label">2. Kho đề tổng hợp các năm vừa rồi (2023 – 2026):</label>
+          <div id="dgnlPastPapersList"></div>
+        </div>
+      </section>
 
-    <!-- Textbook Selector & Mindmap Generator -->
-    <section class="card" id="sgkCard">
-      <div class="card-title">📖 Tóm tắt & Sơ đồ SGK KNTT</div>
+      <!-- AI TẠO ĐỀ MỚI & LÀM BÀI TRỰC TIẾP NGAY TRÊN WEB -->
+      <section class="card-panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="panel-title-icon">
+              <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>
+            </div>
+            <span>AI Sinh Đề Mới & Luyện Thi Trực Tiếp</span>
+          </div>
+        </div>
 
-      <div class="form-row">
+        <div class="form-row-2">
+          <div>
+            <label class="form-label">Cấu trúc kỳ thi</label>
+            <select class="form-select" id="aiDgnlType">
+              <option value="V-ACT (ĐHQG TP.HCM)">V-ACT (ĐHQG TP.HCM)</option>
+              <option value="H-SCA (ĐHSP TP.HCM)">H-SCA (ĐHSP TP.HCM)</option>
+              <option value="HSA (ĐHQG Hà Nội)">HSA (ĐHQG Hà Nội)</option>
+              <option value="TSA (ĐH Bách khoa HN)">TSA (ĐH Bách khoa HN)</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">Phân môn / Cấu phần</label>
+            <select class="form-select" id="aiDgnlSection">
+              <option value="Tổng hợp Tư duy Logic & Phân tích số liệu">Logic & Phân tích số liệu</option>
+              <option value="Sử dụng ngôn ngữ (Tiếng Việt & Tiếng Anh)">Ngôn ngữ (Việt - Anh)</option>
+              <option value="Chuyên biệt Địa lí & Khoa học Xã hội">Chuyên biệt Địa lí - KHXH</option>
+              <option value="Toán học & Tư duy định lượng">Toán & Tư duy định lượng</option>
+              <option value="Giải quyết vấn đề Khoa học Tự nhiên">Khoa học Tự nhiên</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary-full" onclick="generateDgnlLiveTest()">
+          <span>🤖 AI Tạo Đề Luyện Mới & Làm Bài Ngay</span>
+        </button>
+
+        <div id="dgnlLiveArena" style="display:none; margin-top:14px; border-top:1px solid var(--border-color); padding-top:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; background:var(--primary-light); padding:8px 12px; border-radius:10px;">
+            <strong id="dgnlTestTitle" style="font-size:0.82rem; color:var(--primary);">Đề luyện tập ĐGNL</strong>
+            <span id="dgnlTimerDisplay" style="font-size:0.8rem; font-weight:800; color:#dc2626;">⏱️ 15:00</span>
+          </div>
+
+          <div id="dgnlQuestionsContainer"></div>
+
+          <button type="button" class="btn-primary-full" style="margin-top:12px; background:linear-gradient(135deg, #059669, #10b981);" onclick="submitDgnlLiveTest()">
+            <span>✅ Nộp Bài & Xem Điểm + Giải Thích Chi Tiết</span>
+          </button>
+
+          <div class="result-box" id="dgnlScoreSummaryBox"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= VIEW 3: GIẢI ĐỀ AI ================= -->
+    <div id="tab-giaide" class="tab-view">
+      <section class="card-panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="panel-title-icon">
+              <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <span>Giải Đề & Phân Tích Đáp Án AI</span>
+          </div>
+        </div>
         <div class="form-group">
-          <label for="gradeSelect">1. Khối lớp</label>
-          <select id="gradeSelect" onchange="updateLessons()">
-            <option value="12" selected>Lớp 12</option>
-            <option value="11">Lớp 11</option>
-            <option value="10">Lớp 10</option>
+          <label class="form-label">Chọn môn học hoặc dạng đề ĐGNL</label>
+          <select class="form-select" id="examSubject">
+            <option>ĐGNL V-ACT / H-SCA</option>
+            <option>Toán học</option>
+            <option>Ngữ văn</option>
+            <option>Tiếng Anh</option>
+            <option>Vật lí</option>
+            <option>Hóa học</option>
+            <option>Sinh học</option>
+            <option>Lịch sử</option>
+            <option>Địa lí</option>
+            <option>GD Kinh tế & Pháp luật</option>
+            <option>Tin học</option>
+            <option>Công nghệ (Công nghiệp)</option>
+            <option>Công nghệ (Nông nghiệp)</option>
           </select>
         </div>
-
         <div class="form-group">
-          <label for="subjectSelect">2. Môn học (KNTT)</label>
-          <select id="subjectSelect" onchange="updateLessons()">
-            <option value="GDKTPL" selected>GD Kinh tế & Pháp luật</option>
-            <option value="DiaLi">Địa lí</option>
-            <option value="NguVan">Ngữ văn</option>
-            <option value="Toan">Toán</option>
-            <option value="LichSu">Lịch sử</option>
-            <option value="TiengAnh">Tiếng Anh</option>
-            <option value="VatLi">Vật lí</option>
-            <option value="HoaHoc">Hóa học</option>
-            <option value="SinhHoc">Sinh học</option>
-            <option value="TinHoc">Tin học</option>
-          </select>
+          <label class="form-label">Nhập câu hỏi trắc nghiệm, đúng/sai hoặc đề tự luận</label>
+          <textarea class="form-textarea" id="examPromptInput" placeholder="Dán câu hỏi hoặc đề bài tại đây để AI phân tích từng bước..."></textarea>
         </div>
-      </div>
+        <button type="button" class="btn-primary-full" onclick="solveExamDemo()">
+          <span>⚡ Phân Tích & Giải Chi Tiết Từng Bước</span>
+        </button>
+        <div class="result-box" id="examResultBox"></div>
+      </section>
+    </div>
 
-      <div class="form-group">
-        <label for="lessonSelect">3. Chương / Bài học (<span id="lessonCount">0</span> bài)</label>
-        <select id="lessonSelect"></select>
-      </div>
-
-      <button class="btn-primary" onclick="generateSummary()">
-        ✨ Tạo Tóm Tắt & Sơ Đồ Tư Duy Ngay
-      </button>
-
-      <div class="result-box" id="resultBox">
-        <div class="result-header">
-          <span class="result-title" id="resultTitle">Nội dung bài học</span>
-          <button class="btn-link" onclick="saveCurrentLesson()">+ Lưu bài</button>
+    <!-- ================= VIEW 4: HỎI GIA SƯ AI ================= -->
+    <div id="tab-giasu" class="tab-view">
+      <section class="card-panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="panel-title-icon">
+              <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="10" x="3" y="11" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" x2="8" y1="16" y2="16"/><line x1="16" x2="16" y1="16" y2="16"/></svg>
+            </div>
+            <span>Gia Sư AI 1-1 Thông Minh</span>
+          </div>
         </div>
-        <div id="resultContent"></div>
-      </div>
-    </section>
+        <div class="chat-box" id="tutorChatBox">
+          <div class="chat-msg ai">
+            Chào bạn! Mình là Gia sư EduCare AI. Bạn cần hỗ trợ bài tập SGK Kết nối tri thức hay mẹo giải nhanh các câu tư duy logic V-ACT, H-SCA? Cứ nhắn cho mình nhé!
+          </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <input type="text" class="form-input" id="tutorInput" placeholder="Hỏi bài hoặc nhờ giải thích khái niệm..." onkeypress="if(event.key==='Enter') sendTutorMsg()">
+          <button type="button" class="btn-primary-full" style="width:auto; padding:0 16px;" onclick="sendTutorMsg()">Gửi</button>
+        </div>
+      </section>
+    </div>
 
-    <!-- 60s Quick Quiz -->
-    <section class="card" id="quizCard">
-      <div class="quiz-header">
-        <div class="card-title" style="margin-bottom:0;">☑️ Thử Thách Trắc Nghiệm 60 Giây</div>
-        <button class="btn-link" onclick="nextQuestion()">Câu khác →</button>
-      </div>
-      <div class="quiz-question" id="quizQuestion"></div>
-      <div class="quiz-options" id="quizOptions"></div>
-    </section>
+    <!-- ================= VIEW 5: THƯ VIỆN / LỊCH SỬ ĐÃ LƯU ================= -->
+    <div id="tab-thuvien" class="tab-view">
+      <section class="card-panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="panel-title-icon">
+              <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg>
+            </div>
+            <span>Kho Tài Liệu & Lịch Sử Đã Lưu</span>
+          </div>
+        </div>
+        <div id="savedLibraryList"></div>
+      </section>
+    </div>
+
   </main>
 
-  <!-- Bottom Navigation -->
+  <!-- ================= THANH ĐIỀU HƯỚNG DƯỚI CÙNG ================= -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="setActiveNav(this); scrollToCard('sgkCard')">
-      <span class="icon">📖</span>
+    <button type="button" class="nav-tab active" data-target="tab-hocbai" onclick="switchTab('tab-hocbai')">
+      <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
       <span>Học bài</span>
     </button>
-    <button class="nav-btn" onclick="setActiveNav(this); scrollToCard('quizCard')">
-      <span class="icon">🎯</span>
+    <button type="button" class="nav-tab" data-target="tab-dgnl" onclick="switchTab('tab-dgnl')">
+      <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
       <span>Luyện ĐGNL</span>
     </button>
-    <button class="nav-btn" onclick="setActiveNav(this); alert('Mở trình Giải đề AI')">
-      <span class="icon">⚡</span>
+    <button type="button" class="nav-tab" data-target="tab-giaide" onclick="switchTab('tab-giaide')">
+      <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
       <span>Giải đề</span>
     </button>
-    <button class="nav-btn" onclick="setActiveNav(this); showSavedLibrary()">
-      <span class="icon">📚</span>
+    <button type="button" class="nav-tab" data-target="tab-thuvien" onclick="switchTab('tab-thuvien')">
+      <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg>
       <span>Thư viện</span>
     </button>
-    <button class="nav-btn" onclick="setActiveNav(this); alert('Trên iPhone Safari: Bấm nút Chia sẻ (Share) -> Thêm vào MH chính (Add to Home Screen) để cài App!')">
-      <span class="icon">📱</span>
+    <button type="button" class="nav-tab" onclick="openModal('installModal')">
+      <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
       <span>Cài App</span>
     </button>
   </nav>
 
+  <!-- ================= MODAL TÀI KHOẢN & QUẢN LÝ DANH SÁCH TÀI KHOẢN ================= -->
+  <div class="overlay" id="authModal" onclick="closeModalOnBackdrop(event, 'authModal')">
+    <div class="sheet-modal">
+      <div class="sheet-header">
+        <h3>👤 Tài khoản Học tập EduCare</h3>
+        <button type="button" class="btn-close" onclick="closeModal('authModal')">✕</button>
+      </div>
+
+      <div id="loggedOutSection">
+        <div class="saved-item" style="background:rgba(37,99,235,0.08); border-color:rgba(37,99,235,0.25);">
+          <div style="font-size:0.8rem; color:var(--text-secondary);">
+            🔒 Bạn đang dùng <b>Chế độ Khách</b>. Đăng nhập hoặc tạo tài khoản mới để mở khóa <b>Đổi Avatar cá nhân</b> và <b>Lưu lịch sử học tập</b>.
+          </div>
+        </div>
+
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab-btn active" id="tabBtnRegister" onclick="switchAuthMode('register')">Đăng ký mới</button>
+          <button type="button" class="auth-tab-btn" id="tabBtnLogin" onclick="switchAuthMode('login')">Đăng nhập</button>
+        </div>
+
+        <div class="form-group" id="nameInputGroup">
+          <label class="form-label" for="regFullName">Họ và tên học sinh</label>
+          <input type="text" class="form-input" id="regFullName" placeholder="Nhập họ tên của bạn...">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="authEmail">Email hoặc Tên đăng nhập</label>
+          <input type="text" class="form-input" id="authEmail" placeholder="hocsinh@gmail.com">
+        </div>
+
+        <div class="form-group" id="gradeRegGroup">
+          <label class="form-label" for="regGrade">Khối lớp & Tổ hợp</label>
+          <select class="form-select" id="regGrade">
+            <option value="Lớp 12 • KHXH">Lớp 12 — Tổ hợp Khoa học Xã hội</option>
+            <option value="Lớp 12 • KHTN">Lớp 12 — Tổ hợp Khoa học Tự nhiên</option>
+            <option value="Lớp 11">Lớp 11</option>
+            <option value="Lớp 10">Lớp 10</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="authPassword">Mật khẩu</label>
+          <input type="password" class="form-input" id="authPassword" placeholder="••••••••" onkeypress="if(event.key==='Enter') handleAuthSubmit()">
+        </div>
+
+        <button type="button" class="btn-primary-full" onclick="handleAuthSubmit()">
+          <span id="authSubmitText">Tạo Tài Khoản & Mở Khóa Tính Năng</span>
+        </button>
+
+        <div style="margin-top:16px; border-top:1px solid var(--border-color); padding-top:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="font-size:0.82rem;">📋 Danh sách tài khoản đã đăng ký trên máy:</strong>
+            <button type="button" class="font-btn" onclick="exportAccountsCSV()">Xuất file danh sách</button>
+          </div>
+          <div id="registeredAccountsList"></div>
+        </div>
+      </div>
+
+      <div id="loggedInSection" style="display:none;">
+        <div class="avatar-preview-wrap">
+          <div class="avatar-circle-lg" id="avatarPreviewBox">🦊</div>
+          <label class="font-btn" style="cursor:pointer; display:inline-flex; align-items:center; gap:5px;">
+            <span>🖼️ Chọn ảnh đại diện từ máy</span>
+            <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event)">
+          </label>
+          <div style="width:100%;">
+            <span class="form-label" style="text-align:center; margin-top:4px;">Hoặc chọn linh vật hoạt hình:</span>
+            <div class="animal-grid" id="animalAvatarGrid">
+              <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🦊', this)">🦊</button>
+              <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐱', this)">🐱</button>
+              <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐶', this)">🐶</button>
+              <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐼', this)">🐼</button>
+              <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐰', this)">🐰</button>
+              <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🦉', this)">🦉</button>
+              <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🦁', this)">🦁</button>
+              <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐨', this)">🐨</button>
+              <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐧', this)">🐧</button>
+              <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐸', this)">🐸</button>
+              <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🦄', this)">🦄</button>
+              <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐯', this)">🐯</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="saved-item" style="flex-direction:column; align-items:flex-start;">
+          <strong id="profileDisplayName" style="font-size:1rem;">Học sinh EduCare</strong>
+          <span id="profileDisplayMeta" style="font-size:0.8rem; color:var(--text-muted);">Lớp 12</span>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
+          <button type="button" class="btn-primary-full" onclick="saveAvatarOnly()">Lưu Avatar</button>
+          <button type="button" class="btn-primary-full" style="background:#dc2626;" onclick="handleLogout()">Đăng xuất</button>
+        </div>
+
+        <div style="margin-top:16px; border-top:1px solid var(--border-color); padding-top:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="font-size:0.82rem;">📋 Quản lý tài khoản đã đăng ký:</strong>
+            <button type="button" class="font-btn" onclick="exportAccountsCSV()">Xuất CSV</button>
+          </div>
+          <div id="registeredAccountsListLoggedIn"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL CÀI ĐẶT GIAO DIỆN & TRỢ NĂNG ================= -->
+  <div class="overlay" id="settingsModal" onclick="closeModalOnBackdrop(event, 'settingsModal')">
+    <div class="sheet-modal">
+      <div class="sheet-header">
+        <h3>⚙️ Giao diện & Trợ năng</h3>
+        <button type="button" class="btn-close" onclick="closeModal('settingsModal')">✕</button>
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Cỡ chữ hiển thị</strong>
+          <p style="font-size:0.75rem; color:var(--text-muted);">Tăng giảm kích thước chữ</p>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="font-btn" onclick="changeFontSize(-0.08)">A-</button>
+          <button type="button" class="font-btn" onclick="resetFontSize()">100%</button>
+          <button type="button" class="font-btn" onclick="changeFontSize(0.08)">A+</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Chế độ ban đêm (Dark Mode)</strong>
+          <p style="font-size:0.75rem; color:var(--text-muted);">Giao diện tối dịu mắt khi học khuya</p>
+        </div>
+        <button type="button" class="font-btn" onclick="toggleDarkMode()">Bật / Tắt</button>
+      </div>
+      <div class="setting-row" style="border-bottom:none;">
+        <div>
+          <strong>Tương phản cao (Trợ năng)</strong>
+          <p style="font-size:0.75rem; color:var(--text-muted);">Tăng độ nét chữ và viền</p>
+        </div>
+        <button type="button" class="font-btn" onclick="toggleContrast()">Bật / Tắt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL BẢNG GIÁ PRO ================= -->
+  <div class="overlay" id="proModal" onclick="closeModalOnBackdrop(event, 'proModal')">
+    <div class="sheet-modal">
+      <div class="sheet-header">
+        <h3>👑 Gói Thành Viên EduCare AI Pro</h3>
+        <button type="button" class="btn-close" onclick="closeModal('proModal')">✕</button>
+      </div>
+      <p style="font-size:0.8rem; color:var(--text-secondary);">
+        Nâng cấp trải nghiệm ôn luyện chuyên sâu với trí tuệ nhân tạo bám sát đề minh họa THPT & ĐGNL.
+      </p>
+      <div class="pricing-cards">
+        <div class="price-tier">
+          <h4>Gói Cơ Bản</h4>
+          <div class="price-amount">0đ <span style="font-size:0.7rem;">/tháng</span></div>
+          <ul class="tier-ul">
+            <li>✓ Tóm tắt SGK 13 môn KNTT</li>
+            <li>✓ Kho đề ĐGNL các năm</li>
+            <li>✓ Tính điểm xét tuyển ĐH</li>
+            <li>✓ Lưu lịch sử khi có tài khoản</li>
+          </ul>
+        </div>
+        <div class="price-tier pro">
+          <h4>EduCare PRO ⭐</h4>
+          <div class="price-amount">49.000đ <span style="font-size:0.7rem;">/tháng</span></div>
+          <ul class="tier-ul">
+            <li>✓ <b>Không giới hạn</b> AI tạo đề ĐGNL</li>
+            <li>✓ Gia sư AI 1-1 chuyên sâu</li>
+            <li>✓ Xuất file PDF / Word</li>
+            <li>✓ Phân tích lỗ hổng kiến thức</li>
+          </ul>
+        </div>
+      </div>
+      <button type="button" class="btn-gold-full" onclick="activateProStatus()">
+        Kích hoạt EduCare PRO ngay
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= MODAL HƯỚNG DẪN CÀI APP ================= -->
+  <div class="overlay" id="installModal" onclick="closeModalOnBackdrop(event, 'installModal')">
+    <div class="sheet-modal">
+      <div class="sheet-header">
+        <h3>📱 Cài đặt EduCare AI lên điện thoại</h3>
+        <button type="button" class="btn-close" onclick="closeModal('installModal')">✕</button>
+      </div>
+      <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.6;">
+        1. Trên trình duyệt Safari (iPhone/iPad), nhấn biểu tượng <b>Chia sẻ (Share)</b> ở thanh dưới cùng.<br>
+        2. Cuộn xuống chọn <b>Thêm vào Màn hình chính (Add to Home Screen)</b>.<br>
+        3. Nhấn <b>Thêm</b> để mở ứng dụng toàn màn hình như App gốc.
+      </p>
+    </div>
+  </div>
+
   <script>
-    // DỮ LIỆU ĐẦY ĐỦ BỘ SÁCH GIÁO KHOA KẾT NỐI TRI THỨC (LỚP 10, 11, 12)
-    const TEXTBOOK_DATA = {
+    /* ================= LƯU TRỮ AN TOÀN (CHỐNG LỖI SANDBOX / SAFARI PRIVATE) ================= */
+    const memoryStorage = {};
+    const safeStorage = {
+      getItem(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (e) {
+          return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+        }
+      },
+      setItem(key, val) {
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (e) {
+          memoryStorage[key] = val;
+        }
+      },
+      removeItem(key) {
+        try {
+          window.localStorage.removeItem(key);
+        } catch (e) {
+          delete memoryStorage[key];
+        }
+      }
+    };
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toastBanner');
+      if (!toast) return;
+      toast.innerHTML = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.remove('show'), 2700);
+    }
+
+    /* ================= DỮ LIỆU SGK KẾT NỐI TRI THỨC ĐẦY ĐỦ TỪNG BÀI RIÊNG LẺ (LỚP 10, 11, 12) ================= */
+    const curriculumByGrade = {
       "12": {
-        "GDKTPL": [
-          "Bài 1: Tăng trưởng và phát triển kinh tế",
-          "Bài 2: Hội nhập kinh tế quốc tế",
-          "Bài 3: Bảo hiểm",
-          "Bài 4: An sinh xã hội",
-          "Bài 5: Lập kế hoạch kinh doanh",
-          "Bài 6: Trách nhiệm xã hội của doanh nghiệp",
-          "Bài 7: Quản lí thu, chi trong gia đình",
-          "Bài 8: Quyền và nghĩa vụ của công dân về kinh doanh và nộp thuế",
-          "Bài 9: Quyền và nghĩa vụ của công dân về sở hữu tài sản và tôn trọng tài sản của người khác",
-          "Bài 10: Quyền và nghĩa vụ của công dân trong hôn nhân và gia đình",
-          "Bài 11: Quyền và nghĩa vụ của công dân trong học tập",
-          "Bài 12: Quyền và nghĩa vụ của công dân trong bảo vệ, chăm sóc sức khỏe và bảo đảm an sinh xã hội",
-          "Bài 13: Quyền và nghĩa vụ của công dân trong bảo vệ di sản văn hóa, môi trường và tài nguyên thiên nhiên",
-          "Bài 14: Một số vấn đề chung về pháp luật quốc tế",
-          "Bài 15: Công pháp quốc tế về dân cư, lãnh thổ và chủ quyền quốc gia",
-          "Bài 16: Nguyên tắc cơ bản của Tổ chức Thương mại Thế giới và hợp đồng thương mại quốc tế"
+        toan: [
+          "Bài 1: Tính đơn điệu và cực trị của hàm số",
+          "Bài 2: Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
+          "Bài 3: Đường tiệm cận của đồ thị hàm số",
+          "Bài 4: Khảo sát sự biến thiên và vẽ đồ thị của hàm số",
+          "Bài 5: Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn",
+          "Bài 6: Vectơ trong không gian",
+          "Bài 7: Hệ trục tọa độ trong không gian",
+          "Bài 8: Biểu thức tọa độ của các phép toán vectơ",
+          "Bài 9: Khoảng biến thiên và khoảng tứ phân vị",
+          "Bài 10: Phương sai và độ lệch chuẩn",
+          "Bài 11: Nguyên hàm",
+          "Bài 12: Tích phân",
+          "Bài 13: Ứng dụng hình học của tích phân",
+          "Bài 14: Phương trình mặt phẳng",
+          "Bài 15: Phương trình đường thẳng trong không gian",
+          "Bài 16: Công thức tính góc trong không gian",
+          "Bài 17: Phương trình mặt cầu",
+          "Bài 18: Xác suất có điều kiện",
+          "Bài 19: Công thức xác suất toàn phần và công thức Bayes"
         ],
-        "DiaLi": [
+        van: [
+          "Bài 1: Khả năng lớn lao của tiểu thuyết",
+          "Bài 2: Những thế giới thơ",
+          "Bài 3: Lập luận trong văn bản nghị luận",
+          "Bài 4: Yếu tố kì ảo trong truyện kể",
+          "Bài 5: Tiếng cười của hài kịch",
+          "Bài 6: Hồ Chí Minh — Văn hóa phải soi đường cho quốc dân đi",
+          "Bài 7: Sự thật trong tác phẩm kí",
+          "Bài 8: Dữ liệu trong văn bản thông tin",
+          "Bài 9: Văn học và cuộc đời"
+        ],
+        anh: [
+          "Unit 1: Life stories we admire",
+          "Unit 2: A multicultural world",
+          "Unit 3: Green living",
+          "Unit 4: Urbanisation",
+          "Unit 5: The world of work",
+          "Unit 6: Artificial Intelligence",
+          "Unit 7: The world of mass media",
+          "Unit 8: Wildlife conservation",
+          "Unit 9: Career paths",
+          "Unit 10: Lifelong learning"
+        ],
+        ly: [
+          "Bài 1: Cấu trúc của chất. Sự chuyển thể",
+          "Bài 2: Nội năng. Định luật I của nhiệt động lực học",
+          "Bài 3: Nhiệt độ. Thang nhiệt độ - Nhiệt kế",
+          "Bài 4: Nhiệt dung riêng",
+          "Bài 5: Nhiệt nóng chảy riêng",
+          "Bài 6: Nhiệt hóa hơi riêng",
+          "Bài 8: Mô hình động học phân tử chất khí",
+          "Bài 9: Định luật Boyle",
+          "Bài 10: Định luật Charles",
+          "Bài 11: Phương trình trạng thái của khí lí tưởng",
+          "Bài 12: Áp suất khí theo mô hình động học phân tử",
+          "Bài 14: Từ trường",
+          "Bài 15: Lực từ tác dụng lên dây dẫn mang dòng điện. Cảm ứng từ",
+          "Bài 16: Từ thông. Hiện tượng cảm ứng điện từ",
+          "Bài 17: Máy phát điện xoay chiều",
+          "Bài 18: Ứng dụng hiện tượng cảm ứng điện từ",
+          "Bài 19: Điện từ trường. Mô hình sóng điện từ",
+          "Bài 21: Cấu trúc hạt nhân",
+          "Bài 22: Phản ứng hạt nhân và năng lượng liên kết",
+          "Bài 23: Hiện tượng phóng xạ",
+          "Bài 24: Công nghiệp hạt nhân"
+        ],
+        hoa: [
+          "Bài 1: Ester - Lipid",
+          "Bài 2: Xà phòng và chất giặt rửa",
+          "Bài 4: Giới thiệu về carbohydrate. Glucose và fructose",
+          "Bài 5: Saccharose và maltose",
+          "Bài 6: Tinh bột và cellulose",
+          "Bài 8: Amine",
+          "Bài 9: Amino acid và peptide",
+          "Bài 10: Protein và enzyme",
+          "Bài 12: Đại cương về polymer",
+          "Bài 13: Vật liệu polymer",
+          "Bài 15: Thế điện cực và nguồn điện hóa học",
+          "Bài 16: Điện phân",
+          "Bài 18: Cấu tạo và liên kết trong tinh thể kim loại",
+          "Bài 19: Tính chất vật lí và tính chất hóa học của kim loại",
+          "Bài 20: Kim loại trong tự nhiên và phương pháp tách kim loại",
+          "Bài 21: Hợp kim",
+          "Bài 22: Sự ăn mòn kim loại",
+          "Bài 24: Nguyên tố nhóm IA",
+          "Bài 25: Nguyên tố nhóm IIA",
+          "Bài 27: Đại cương về kim loại chuyển tiếp dãy thứ nhất",
+          "Bài 28: Sơ lược về phức chất"
+        ],
+        sinh: [
+          "Bài 1: DNA và cơ chế tái bản DNA",
+          "Bài 2: Gene, quá trình truyền đạt thông tin di truyền và hệ gene",
+          "Bài 3: Điều hòa biểu hiện gene",
+          "Bài 4: Đột biến gene",
+          "Bài 5: Nhiễm sắc thể và đột biến nhiễm sắc thể",
+          "Bài 7: Di truyền học Mendel và mở rộng học thuyết Mendel",
+          "Bài 8: Di truyền giới tính và di truyền liên kết với giới tính",
+          "Bài 9: Di truyền liên kết gene và hoán vị gene",
+          "Bài 11: Di truyền ngoài nhân",
+          "Bài 12: Mối quan hệ giữa kiểu gene - môi trường - kiểu hình",
+          "Bài 14: Di truyền học quần thể",
+          "Bài 15: Di truyền học người",
+          "Bài 16: Các bằng chứng tiến hóa",
+          "Bài 17: Thuyết tiến hóa Darwin",
+          "Bài 18: Thuyết tiến hóa tổng hợp hiện đại",
+          "Bài 19: Sự phát sinh và phát triển sự sống trên Trái Đất",
+          "Bài 20: Môi trường và các nhân tố sinh thái",
+          "Bài 21: Sinh thái học quần thể",
+          "Bài 22: Sinh thái học quần xã",
+          "Bài 23: Hệ sinh thái",
+          "Bài 24: Chu trình sinh - địa - hóa và sinh quyển",
+          "Bài 25: Sinh thái học phục hồi và bảo tồn đa dạng sinh học"
+        ],
+        su: [
+          "Bài 1: Liên hợp quốc",
+          "Bài 2: Trật tự thế giới trong Chiến tranh lạnh",
+          "Bài 3: Trật tự thế giới sau Chiến tranh lạnh",
+          "Bài 4: Sự ra đời và phát triển của Hiệp hội các quốc gia Đông Nam Á (ASEAN)",
+          "Bài 5: Cộng đồng ASEAN: Từ ý tưởng đến hiện thực",
+          "Bài 6: Cách mạng tháng Tám năm 1945",
+          "Bài 7: Cuộc kháng chiến chống thực dân Pháp (1945 - 1954)",
+          "Bài 8: Cuộc kháng chiến chống Mỹ, cứu nước (1954 - 1975)",
+          "Bài 9: Đấu tranh bảo vệ Tổ quốc từ sau tháng 4-1975 đến nay",
+          "Bài 10: Khái quát về công cuộc Đổi mới từ năm 1986 đến nay",
+          "Bài 11: Thành tựu cơ bản và bài học của công cuộc Đổi mới ở Việt Nam từ năm 1986 đến nay",
+          "Bài 12: Hoạt động đối ngoại của Việt Nam trong đấu tranh giành độc lập dân tộc",
+          "Bài 13: Hoạt động đối ngoại của Việt Nam trong kháng chiến chống Pháp và chống Mỹ",
+          "Bài 14: Hoạt động đối ngoại của Việt Nam từ năm 1975 đến nay",
+          "Bài 15: Khái quát về cuộc đời và sự nghiệp của Hồ Chí Minh",
+          "Bài 16: Hồ Chí Minh - Anh hùng giải phóng dân tộc",
+          "Bài 17: Dấu ấn Hồ Chí Minh trong lòng nhân dân thế giới và Việt Nam"
+        ],
+        dia: [
           "Bài 1: Vị trí địa lí và phạm vi lãnh thổ",
           "Bài 2: Thiên nhiên nhiệt đới ẩm gió mùa",
           "Bài 3: Sự phân hóa đa dạng của thiên nhiên",
@@ -795,140 +2020,25 @@
           "Bài 30: Phát triển kinh tế và đảm bảo quốc phòng an ninh ở Biển Đông và các đảo, quần đảo",
           "Bài 31: Thực hành: Tìm hiểu về kinh tế biển ở Việt Nam"
         ],
-        "NguVan": [
-          "Bài 1: Khả năng lớn lao của tiểu thuyết",
-          "Bài 2: Những thế giới thơ",
-          "Bài 3: Lập luận trong văn bản nghị luận",
-          "Bài 4: Yếu tố kì ảo trong truyện kể",
-          "Bài 5: Tiếng cười của hài kịch",
-          "Bài 6: Hồ Chí Minh - Văn hóa phải soi đường cho quốc dân đi",
-          "Bài 7: Sự thật trong tác phẩm kí",
-          "Bài 8: Dữ liệu trong văn bản thông tin",
-          "Bài 9: Văn học và cuộc đời"
+        ktpl: [
+          "Bài 1: Tăng trưởng và phát triển kinh tế",
+          "Bài 2: Hội nhập kinh tế quốc tế",
+          "Bài 3: Bảo hiểm",
+          "Bài 4: An sinh xã hội",
+          "Bài 5: Lập kế hoạch kinh doanh",
+          "Bài 6: Trách nhiệm xã hội của doanh nghiệp",
+          "Bài 7: Quản lí thu, chi trong gia đình",
+          "Bài 8: Quyền và nghĩa vụ của công dân về kinh doanh và nộp thuế",
+          "Bài 9: Quyền và nghĩa vụ của công dân về sở hữu tài sản và tôn trọng tài sản của người khác",
+          "Bài 10: Quyền và nghĩa vụ của công dân trong hôn nhân và gia đình",
+          "Bài 11: Quyền và nghĩa vụ của công dân trong học tập",
+          "Bài 12: Quyền và nghĩa vụ của công dân trong bảo vệ, chăm sóc sức khỏe và bảo đảm an sinh xã hội",
+          "Bài 13: Quyền và nghĩa vụ của công dân trong bảo vệ di sản văn hóa, môi trường và tài nguyên thiên nhiên",
+          "Bài 14: Một số vấn đề chung về pháp luật quốc tế",
+          "Bài 15: Công pháp quốc tế về dân cư, lãnh thổ và chủ quyền quốc gia",
+          "Bài 16: Nguyên tắc cơ bản của Tổ chức Thương mại Thế giới và hợp đồng thương mại quốc tế"
         ],
-        "Toan": [
-          "Chương I - Bài 1: Tính đơn điệu và cực trị của hàm số",
-          "Chương I - Bài 2: Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
-          "Chương I - Bài 3: Đường tiệm cận của đồ thị hàm số",
-          "Chương I - Bài 4: Khảo sát sự biến thiên và vẽ đồ thị của hàm số",
-          "Chương I - Bài 5: Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn",
-          "Chương II - Bài 6: Vectơ trong không gian",
-          "Chương II - Bài 7: Hệ trục tọa độ trong không gian",
-          "Chương II - Bài 8: Biểu thức tọa độ của các phép toán vectơ",
-          "Chương III - Bài 9: Khoảng biến thiên và khoảng tứ phân vị",
-          "Chương III - Bài 10: Phương sai và độ lệch chuẩn",
-          "Chương IV - Bài 11: Nguyên hàm",
-          "Chương IV - Bài 12: Tích phân",
-          "Chương IV - Bài 13: Ứng dụng hình học của tích phân",
-          "Chương V - Bài 14: Phương trình mặt phẳng",
-          "Chương V - Bài 15: Phương trình đường thẳng trong không gian",
-          "Chương V - Bài 16: Công thức tính góc trong không gian",
-          "Chương V - Bài 17: Phương trình mặt cầu",
-          "Chương VI - Bài 18: Xác suất có điều kiện",
-          "Chương VI - Bài 19: Công thức xác suất toàn phần và công thức Bayes"
-        ],
-        "LichSu": [
-          "Bài 1: Liên hợp quốc",
-          "Bài 2: Trật tự thế giới trong Chiến tranh lạnh",
-          "Bài 3: Trật tự thế giới sau Chiến tranh lạnh",
-          "Bài 4: Sự ra đời và phát triển của Hiệp hội các quốc gia Đông Nam Á (ASEAN)",
-          "Bài 5: Cộng đồng ASEAN: Từ ý tưởng đến hiện thực",
-          "Bài 6: Cách mạng tháng Tám năm 1945",
-          "Bài 7: Cuộc kháng chiến chống thực dân Pháp (1945 - 1954)",
-          "Bài 8: Cuộc kháng chiến chống Mỹ, cứu nước (1954 - 1975)",
-          "Bài 9: Đấu tranh bảo vệ Tổ quốc từ sau tháng 4-1975 đến nay",
-          "Bài 10: Khái quát về công cuộc Đổi mới từ năm 1986 đến nay",
-          "Bài 11: Thành tựu cơ bản và bài học của công cuộc Đổi mới ở Việt Nam từ năm 1986 đến nay",
-          "Bài 12: Hoạt động đối ngoại của Việt Nam trong đấu tranh giành độc lập dân tộc (từ đầu thế kỉ XX đến Cách mạng tháng Tám năm 1945)",
-          "Bài 13: Hoạt động đối ngoại của Việt Nam trong kháng chiến chống Pháp (1945 - 1954) và kháng chiến chống Mỹ (1954 - 1975)",
-          "Bài 14: Hoạt động đối ngoại của Việt Nam từ năm 1975 đến nay",
-          "Bài 15: Khái quát về cuộc đời và sự nghiệp của Hồ Chí Minh",
-          "Bài 16: Hồ Chí Minh - Anh hùng giải phóng dân tộc",
-          "Bài 17: Dấu ấn Hồ Chí Minh trong lòng nhân dân thế giới và Việt Nam"
-        ],
-        "TiengAnh": [
-          "Unit 1: Life stories we admire",
-          "Unit 2: A multicultural world",
-          "Unit 3: Green living",
-          "Unit 4: Urbanisation",
-          "Unit 5: The world of work",
-          "Unit 6: Artificial Intelligence",
-          "Unit 7: The world of mass media",
-          "Unit 8: Wildlife conservation",
-          "Unit 9: Career paths",
-          "Unit 10: Lifelong learning"
-        ],
-        "VatLi": [
-          "Chương I - Bài 1: Cấu trúc của chất. Sự chuyển thể",
-          "Chương I - Bài 2: Nội năng. Định luật I của nhiệt động lực học",
-          "Chương I - Bài 3: Nhiệt độ. Thang nhiệt độ - Nhiệt kế",
-          "Chương I - Bài 4: Nhiệt dung riêng",
-          "Chương I - Bài 5: Nhiệt nóng chảy riêng",
-          "Chương I - Bài 6: Nhiệt hóa hơi riêng",
-          "Chương II - Bài 8: Mô hình động học phân tử chất khí",
-          "Chương II - Bài 9: Định luật Boyle",
-          "Chương II - Bài 10: Định luật Charles",
-          "Chương II - Bài 11: Phương trình trạng thái của khí lí tưởng",
-          "Chương II - Bài 12: Áp suất khí theo mô hình động học phân tử. Quan hệ giữa động năng phân tử và nhiệt độ",
-          "Chương III - Bài 14: Từ trường",
-          "Chương III - Bài 15: Lực từ tác dụng lên dây dẫn mang dòng điện. Cảm ứng từ",
-          "Chương III - Bài 16: Từ thông. Hiện tượng cảm ứng điện từ",
-          "Chương III - Bài 17: Máy phát điện xoay chiều",
-          "Chương III - Bài 18: Ứng dụng hiện tượng cảm ứng điện từ",
-          "Chương III - Bài 19: Điện từ trường. Mô hình sóng điện từ",
-          "Chương IV - Bài 21: Cấu trúc hạt nhân",
-          "Chương IV - Bài 22: Phản ứng hạt nhân và năng lượng liên kết",
-          "Chương IV - Bài 23: Hiện tượng phóng xạ",
-          "Chương IV - Bài 24: Công nghiệp hạt nhân"
-        ],
-        "HoaHoc": [
-          "Chương 1 - Bài 1: Ester - Lipid",
-          "Chương 1 - Bài 2: Xà phòng và chất giặt rửa",
-          "Chương 2 - Bài 4: Giới thiệu về carbohydrate. Glucose và fructose",
-          "Chương 2 - Bài 5: Saccharose và maltose",
-          "Chương 2 - Bài 6: Tinh bột và cellulose",
-          "Chương 3 - Bài 8: Amine",
-          "Chương 3 - Bài 9: Amino acid và peptide",
-          "Chương 3 - Bài 10: Protein và enzyme",
-          "Chương 4 - Bài 12: Đại cương về polymer",
-          "Chương 4 - Bài 13: Vật liệu polymer",
-          "Chương 5 - Bài 15: Thế điện cực và nguồn điện hóa học",
-          "Chương 5 - Bài 16: Điện phân",
-          "Chương 6 - Bài 18: Cấu tạo và liên kết trong tinh thể kim loại",
-          "Chương 6 - Bài 19: Tính chất vật lí và tính chất hóa học của kim loại",
-          "Chương 6 - Bài 20: Kim loại trong tự nhiên và phương pháp tách kim loại",
-          "Chương 6 - Bài 21: Hợp kim",
-          "Chương 6 - Bài 22: Sự ăn mòn kim loại",
-          "Chương 7 - Bài 24: Nguyên tố nhóm IA",
-          "Chương 7 - Bài 25: Nguyên tố nhóm IIA",
-          "Chương 8 - Bài 27: Đại cương về kim loại chuyển tiếp dãy thứ nhất",
-          "Chương 8 - Bài 28: Sơ lược về phức chất"
-        ],
-        "SinhHoc": [
-          "Chương 1 - Bài 1: DNA và cơ chế tái bản DNA",
-          "Chương 1 - Bài 2: Gene, quá trình truyền đạt thông tin di truyền và hệ gene",
-          "Chương 1 - Bài 3: Điều hòa biểu hiện gene",
-          "Chương 1 - Bài 4: Đột biến gene",
-          "Chương 1 - Bài 5: Nhiễm sắc thể và đột biến nhiễm sắc thể",
-          "Chương 1 - Bài 7: Di truyền học Mendel và mở rộng học thuyết Mendel",
-          "Chương 1 - Bài 8: Di truyền giới tính và di truyền liên kết với giới tính",
-          "Chương 1 - Bài 9: Di truyền liên kết gene và hoán vị gene",
-          "Chương 1 - Bài 11: Di truyền ngoài nhân",
-          "Chương 1 - Bài 12: Mối quan hệ giữa kiểu gene - môi trường - kiểu hình",
-          "Chương 1 - Bài 14: Di truyền học quần thể",
-          "Chương 1 - Bài 15: Di truyền học người",
-          "Chương 2 - Bài 16: Các bằng chứng tiến hóa",
-          "Chương 2 - Bài 17: Thuyết tiến hóa Darwin",
-          "Chương 2 - Bài 18: Thuyết tiến hóa tổng hợp hiện đại",
-          "Chương 2 - Bài 19: Sự phát sinh và phát triển sự sống trên Trái Đất",
-          "Chương 3 - Bài 20: Môi trường và các nhân tố sinh thái",
-          "Chương 3 - Bài 21: Sinh thái học quần thể",
-          "Chương 3 - Bài 22: Sinh thái học quần xã",
-          "Chương 3 - Bài 23: Hệ sinh thái",
-          "Chương 3 - Bài 24: Chu trình sinh - địa - hóa và sinh quyển",
-          "Chương 3 - Bài 25: Sinh thái học phục hồi và bảo tồn đa dạng sinh học"
-        ],
-        "TinHoc": [
+        tin: [
           "Bài 1: Làm quen với Trí tuệ nhân tạo",
           "Bài 2: Trí tuệ nhân tạo trong khoa học và đời sống",
           "Bài 3: Một số thiết bị mạng thông dụng",
@@ -948,33 +2058,204 @@
           "Bài 17: Các mức ưu tiên của bộ chọn",
           "Bài 19: Dịch vụ sửa chữa và bảo trì máy tính",
           "Bài 20: Nhóm nghề quản trị thuộc ngành Công nghệ thông tin"
+        ],
+        cn_congnghiep: [
+          "Bài 1: Giới thiệu chung về kĩ thuật điện",
+          "Bài 2: Hệ thống điện quốc gia",
+          "Bài 3: Mạch điện xoay chiều ba pha",
+          "Bài 4: Hệ thống điện trong gia đình",
+          "Bài 5: An toàn điện",
+          "Bài 6: Tiết kiệm điện năng",
+          "Bài 7: Khái quát về kĩ thuật điện tử",
+          "Bài 8: Điện trở, tụ điện và cuộn cảm",
+          "Bài 9: Diode, transistor và mạch tích hợp IC",
+          "Bài 10: Khái niệm về mạch điện tử tương tự",
+          "Bài 11: Khuếch đại thuật toán",
+          "Bài 12: Tín hiệu số và các cổng logic cơ bản",
+          "Bài 13: Mạch xử lí tín hiệu số",
+          "Bài 14: Khái quát về vi điều khiển",
+          "Bài 15: Bo mạch lập trình vi điều khiển"
+        ],
+        cn_nongnghiep: [
+          "Bài 1: Vai trò và triển vọng của lâm nghiệp",
+          "Bài 2: Các hoạt động lâm nghiệp cơ bản và nguyên nhân chủ yếu làm suy thoái tài nguyên rừng",
+          "Bài 3: Vai trò, nhiệm vụ của việc trồng và chăm sóc rừng",
+          "Bài 4: Quy luật sinh trưởng và phát triển của cây rừng",
+          "Bài 5: Kĩ thuật trồng và chăm sóc rừng",
+          "Bài 6: Ý nghĩa, nhiệm vụ, thực trạng của việc bảo vệ và khai thác tài nguyên rừng",
+          "Bài 7: Biện pháp bảo vệ và khai thác tài nguyên rừng",
+          "Bài 8: Vai trò và triển vọng của thủy sản",
+          "Bài 9: Các nhóm thủy sản và một số phương thức nuôi phổ biến",
+          "Bài 10: Giới thiệu chung về môi trường nuôi thủy sản",
+          "Bài 11: Quản lí môi trường nuôi thủy sản",
+          "Bài 12: Biện pháp xử lí môi trường nuôi thủy sản",
+          "Bài 13: Vai trò của giống thủy sản",
+          "Bài 14: Sinh sản của cá và tôm",
+          "Bài 15: Ứng dụng công nghệ sinh học trong chọn và nhân giống thủy sản",
+          "Bài 16: Thức ăn thủy sản",
+          "Bài 17: Bảo quản và chế biến thức ăn thủy sản",
+          "Bài 18: Ứng dụng công nghệ sinh học trong bảo quản, chế biến thức ăn thủy sản",
+          "Bài 19: Công nghệ nuôi một số loài thủy sản phổ biến ở Việt Nam",
+          "Bài 20: Nuôi thủy sản theo tiêu chuẩn VietGAP",
+          "Bài 21: Vai trò của phòng, trị bệnh thủy sản",
+          "Bài 22: Một số bệnh thủy sản phổ biến và biện pháp phòng, trị",
+          "Bài 23: Ứng dụng công nghệ sinh học trong phòng, trị bệnh thủy sản",
+          "Bài 24: Bảo vệ nguồn lợi thủy sản",
+          "Bài 25: Khai thác nguồn lợi thủy sản"
+        ],
+        gdqp: [
+          "Bài 1: Bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa sau năm 1975",
+          "Bài 2: Tổ chức quân đội và công an nhân dân Việt Nam",
+          "Bài 3: Một số hiểu biết về chiến lược 'diễn biến hòa bình', bạo loạn lật đổ",
+          "Bài 4: Trường quân sự, trường công an và tuyển sinh đào tạo",
+          "Bài 5: Luật Sĩ quan Quân đội nhân dân Việt Nam và Luật Công an nhân dân",
+          "Bài 6: Các tư thế, động tác cơ bản vận động trong chiến đấu",
+          "Bài 7: Lợi dụng địa hình, địa vật",
+          "Bài 8: Công tác phòng không nhân dân",
+          "Bài 9: Trách nhiệm của học sinh với nhiệm vụ bảo vệ an ninh Tổ quốc"
         ]
       },
       "11": {
-        "GDKTPL": [
-          "Bài 1: Cạnh tranh trong nền kinh tế thị trường",
-          "Bài 2: Cung - cầu trong nền kinh tế thị trường",
-          "Bài 3: Lạm phát",
-          "Bài 4: Thất nghiệp",
-          "Bài 5: Thị trường lao động và việc làm",
-          "Bài 6: Ý tưởng, cơ hội kinh doanh và các năng lực cần thiết của người kinh doanh",
-          "Bài 7: Đạo đức kinh doanh",
-          "Bài 8: Văn hóa tiêu dùng",
-          "Bài 9: Quyền bình đẳng của công dân trước pháp luật",
-          "Bài 10: Bình đẳng giới trong các lĩnh vực",
-          "Bài 11: Quyền bình đẳng giữa các dân tộc",
-          "Bài 12: Quyền bình đẳng giữa các tôn giáo",
-          "Bài 13: Quyền và nghĩa vụ của công dân trong tham gia quản lí nhà nước và xã hội",
-          "Bài 14: Quyền và nghĩa vụ của công dân về bầu cử và ứng cử",
-          "Bài 15: Quyền và nghĩa vụ của công dân về khiếu nại, tố cáo",
-          "Bài 16: Quyền và nghĩa vụ của công dân về bảo vệ Tổ quốc",
-          "Bài 17: Quyền bất khả xâm phạm về thân thể và được pháp luật bảo hộ về tính mạng, sức khỏe, danh dự và nhân phẩm",
-          "Bài 18: Quyền bất khả xâm phạm về chỗ ở",
-          "Bài 19: Quyền được bảo đảm an toàn và bí mật thư tín, điện thoại, điện tín",
-          "Bài 20: Quyền và nghĩa vụ của công dân về tự do ngôn luận, báo chí và tiếp cận thông tin",
-          "Bài 21: Quyền và nghĩa vụ của công dân về tự do tín ngưỡng và tôn giáo"
+        toan: [
+          "Bài 1: Giá trị lượng giác của góc lượng giác",
+          "Bài 2: Công thức lượng giác",
+          "Bài 3: Hàm số lượng giác",
+          "Bài 4: Phương trình lượng giác cơ bản",
+          "Bài 5: Dãy số",
+          "Bài 6: Cấp số cộng",
+          "Bài 7: Cấp số nhân",
+          "Bài 8: Mẫu số liệu ghép nhóm",
+          "Bài 9: Các số đặc trưng đo xu thế trung tâm",
+          "Bài 10: Đường thẳng và mặt phẳng trong không gian",
+          "Bài 11: Hai đường thẳng song song",
+          "Bài 12: Đường thẳng và mặt phẳng song song",
+          "Bài 13: Hai mặt phẳng song song",
+          "Bài 14: Phép chiếu song song",
+          "Bài 15: Giới hạn của dãy số",
+          "Bài 16: Giới hạn của hàm số",
+          "Bài 17: Hàm số liên tục",
+          "Bài 18: Lũy thừa với số mũ thực",
+          "Bài 19: Lôgarit",
+          "Bài 20: Hàm số mũ và hàm số lôgarit",
+          "Bài 21: Phương trình, bất phương trình mũ và lôgarit",
+          "Bài 22: Hai đường thẳng vuông góc",
+          "Bài 23: Đường thẳng vuông góc với mặt phẳng",
+          "Bài 24: Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng",
+          "Bài 25: Hai mặt phẳng vuông góc",
+          "Bài 26: Khoảng cách",
+          "Bài 27: Thể tích",
+          "Bài 28: Biến cố hợp, biến cố giao, biến cố độc lập",
+          "Bài 29: Công thức cộng xác suất",
+          "Bài 30: Công thức nhân xác suất cho hai biến cố độc lập",
+          "Bài 31: Định nghĩa và ý nghĩa của đạo hàm",
+          "Bài 32: Các quy tắc tính đạo hàm",
+          "Bài 33: Đạo hàm cấp hai"
         ],
-        "DiaLi": [
+        van: [
+          "Bài 1: Câu chuyện và điểm nhìn trong truyện kể",
+          "Bài 2: Cấu tứ và hình ảnh trong thơ trữ tình",
+          "Bài 3: Cấu trúc của văn bản nghị luận",
+          "Bài 4: Tự sự trong truyện thơ dân gian và trong thơ trữ tình",
+          "Bài 5: Nhân vật và xung đột trong bi kịch",
+          "Bài 6: Nguyễn Du — 'Những điều trông thấy mà đau đớn lòng'",
+          "Bài 7: Ghi chép và tưởng tượng trong kí",
+          "Bài 8: Cấu trúc của văn bản thông tin",
+          "Bài 9: Lựa chọn và hành động"
+        ],
+        anh: [
+          "Unit 1: A long and healthy life",
+          "Unit 2: The generation gap",
+          "Unit 3: Cities of the future",
+          "Unit 4: ASEAN and Viet Nam",
+          "Unit 5: Global warming",
+          "Unit 6: Preserving our heritage",
+          "Unit 7: Education options for school-leavers",
+          "Unit 8: Becoming independent",
+          "Unit 9: Social issues",
+          "Unit 10: The ecosystem"
+        ],
+        ly: [
+          "Bài 1: Dao động điều hòa",
+          "Bài 2: Mô tả dao động điều hòa",
+          "Bài 3: Vận tốc, gia tốc trong dao động điều hòa",
+          "Bài 4: Bài tập về dao động điều hòa",
+          "Bài 5: Động năng. Thế năng. Sự chuyển hóa năng lượng trong dao động điều hòa",
+          "Bài 6: Dao động tắt dần. Dao động cưỡng bức. Hiện tượng cộng hưởng",
+          "Bài 8: Mô tả sóng",
+          "Bài 9: Sóng ngang. Sóng dọc. Sự truyền năng lượng của sóng cơ",
+          "Bài 11: Sóng điện từ",
+          "Bài 12: Giao thoa sóng",
+          "Bài 13: Sóng dừng",
+          "Bài 16: Lực tương tác giữa hai điện tích",
+          "Bài 17: Khái niệm điện trường",
+          "Bài 18: Điện trường đều",
+          "Bài 19: Thế năng điện",
+          "Bài 20: Điện thế",
+          "Bài 21: Tụ điện",
+          "Bài 22: Cường độ dòng điện",
+          "Bài 23: Điện trở. Định luật Ohm",
+          "Bài 24: Nguồn điện",
+          "Bài 25: Năng lượng và công suất điện"
+        ],
+        hoa: [
+          "Bài 1: Khái niệm về cân bằng hóa học",
+          "Bài 2: Cân bằng trong dung dịch nước",
+          "Bài 4: Nitrogen",
+          "Bài 5: Ammonia. Muối ammonium",
+          "Bài 6: Một số hợp chất của nitrogen với oxygen",
+          "Bài 7: Sulfur và sulfur dioxide",
+          "Bài 8: Sulfuric acid và muối sulfate",
+          "Bài 10: Hợp chất hữu cơ và hóa học hữu cơ",
+          "Bài 11: Phương pháp tách biệt và tinh chế hợp chất hữu cơ",
+          "Bài 12: Công thức phân tử hợp chất hữu cơ",
+          "Bài 13: Cấu tạo hóa học hợp chất hữu cơ",
+          "Bài 15: Alkane",
+          "Bài 16: Hydrocarbon không no",
+          "Bài 17: Arene (Hydrocarbon thơm)",
+          "Bài 19: Dẫn xuất halogen",
+          "Bài 20: Alcohol",
+          "Bài 21: Phenol",
+          "Bài 23: Hợp chất carbonyl",
+          "Bài 24: Carboxylic acid"
+        ],
+        sinh: [
+          "Bài 1: Khái quát về trao đổi chất và chuyển hóa năng lượng ở sinh vật",
+          "Bài 2: Trao đổi nước và khoáng ở thực vật",
+          "Bài 4: Quang hợp ở thực vật",
+          "Bài 6: Hô hấp ở thực vật",
+          "Bài 8: Dinh dưỡng và tiêu hóa ở động vật",
+          "Bài 9: Hô hấp ở động vật",
+          "Bài 10: Tuần hoàn ở động vật",
+          "Bài 12: Miễn dịch ở người và động vật",
+          "Bài 13: Bài tiết và cân bằng nội môi",
+          "Bài 14: Khái quát về cảm ứng ở sinh vật",
+          "Bài 15: Cảm ứng ở thực vật",
+          "Bài 17: Cảm ứng ở động vật",
+          "Bài 18: Tập tính ở động vật",
+          "Bài 19: Khái quát về sinh trưởng và phát triển ở sinh vật",
+          "Bài 20: Sinh trưởng và phát triển ở thực vật",
+          "Bài 21: Hormone thực vật",
+          "Bài 22: Sinh trưởng và phát triển ở động vật",
+          "Bài 24: Khái quát về sinh sản ở sinh vật",
+          "Bài 25: Sinh sản ở thực vật",
+          "Bài 26: Sinh sản ở động vật"
+        ],
+        su: [
+          "Bài 1: Một số vấn đề chung về cách mạng tư sản",
+          "Bài 2: Sự xác lập và phát triển của chủ nghĩa tư bản",
+          "Bài 3: Sự hình thành Liên bang Cộng hòa xã hội chủ nghĩa Xô viết",
+          "Bài 4: Sự phát triển của chủ nghĩa xã hội từ sau Chiến tranh thế giới thứ hai đến nay",
+          "Bài 5: Quá trình xâm lược và cai trị của chủ nghĩa thực dân ở Đông Nam Á",
+          "Bài 6: Hành trình đi đến độc lập dân tộc ở Đông Nam Á",
+          "Bài 7: Khái quát về chiến tranh bảo vệ Tổ quốc trong lịch sử Việt Nam",
+          "Bài 8: Một số cuộc khởi nghĩa và chiến tranh giải phóng trong lịch sử Việt Nam",
+          "Bài 9: Cuộc cải cách của Hồ Quý Ly và triều Hồ",
+          "Bài 10: Cuộc cải cách của Lê Thánh Tông",
+          "Bài 11: Cuộc cải cách của Minh Mạng",
+          "Bài 12: Vị trí và tầm quan trọng của Biển Đông",
+          "Bài 13: Việt Nam và Biển Đông"
+        ],
+        dia: [
           "Bài 1: Sự khác biệt về trình độ phát triển kinh tế - xã hội của các nhóm nước",
           "Bài 2: Toàn cầu hóa và khu vực hóa kinh tế",
           "Bài 3: Một số tổ chức khu vực và quốc tế",
@@ -998,78 +2279,239 @@
           "Bài 29: Kinh tế Cộng hòa Nhân dân Trung Hoa",
           "Bài 31: Cộng hòa Nam Phi"
         ],
-        "NguVan": [
-          "Bài 1: Câu chuyện và điểm nhìn trong truyện kể",
-          "Bài 2: Cấu tứ và hình ảnh trong thơ trữ tình",
-          "Bài 3: Cấu trúc của văn bản nghị luận",
-          "Bài 4: Tự sự trong truyện thơ dân gian và trong thơ trữ tình",
-          "Bài 5: Nhân vật và xung đột trong bi kịch",
-          "Bài 6: Nguyễn Du - 'Những điều trông thấy mà đau đớn lòng'",
-          "Bài 7: Ghi chép và tưởng tượng trong kí",
-          "Bài 8: Cấu trúc của văn bản thông tin",
-          "Bài 9: Lựa chọn và hành động"
+        ktpl: [
+          "Bài 1: Cạnh tranh trong nền kinh tế thị trường",
+          "Bài 2: Cung - cầu trong nền kinh tế thị trường",
+          "Bài 3: Lạm phát",
+          "Bài 4: Thất nghiệp",
+          "Bài 5: Thị trường lao động và việc làm",
+          "Bài 6: Ý tưởng, cơ hội kinh doanh và các năng lực cần thiết của người kinh doanh",
+          "Bài 7: Đạo đức kinh doanh",
+          "Bài 8: Văn hóa tiêu dùng",
+          "Bài 9: Quyền bình đẳng của công dân trước pháp luật",
+          "Bài 10: Bình đẳng giới trong các lĩnh vực",
+          "Bài 11: Quyền bình đẳng giữa các dân tộc",
+          "Bài 12: Quyền bình đẳng giữa các tôn giáo",
+          "Bài 13: Quyền và nghĩa vụ của công dân trong tham gia quản lí nhà nước và xã hội",
+          "Bài 14: Quyền và nghĩa vụ của công dân về bầu cử và ứng cử",
+          "Bài 15: Quyền và nghĩa vụ của công dân về khiếu nại, tố cáo",
+          "Bài 16: Quyền và nghĩa vụ của công dân về bảo vệ Tổ quốc",
+          "Bài 17: Quyền bất khả xâm phạm về thân thể và được pháp luật bảo hộ về tính mạng, sức khỏe, danh dự và nhân phẩm",
+          "Bài 18: Quyền bất khả xâm phạm về chỗ ở",
+          "Bài 19: Quyền được bảo đảm an toàn và bí mật thư tín, điện thoại, điện tín",
+          "Bài 20: Quyền và nghĩa vụ của công dân về tự do ngôn luận, báo chí và tiếp cận thông tin",
+          "Bài 21: Quyền và nghĩa vụ của công dân về tự do tín ngưỡng và tôn giáo"
         ],
-        "Toan": [
-          "Chương I: Hàm số lượng giác và phương trình lượng giác",
-          "Chương II: Dãy số. Cấp số cộng và cấp số nhân",
-          "Chương III: Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm",
-          "Chương IV: Quan hệ song song trong không gian",
-          "Chương V: Giới hạn. Hàm số liên tục",
-          "Chương VI: Hàm số mũ và hàm số lôgarit",
-          "Chương VII: Quan hệ vuông góc trong không gian",
-          "Chương VIII: Các quy tắc tính xác suất",
-          "Chương IX: Đạo hàm"
+        tin: [
+          "Bài 1: Hệ điều hành",
+          "Bài 2: Thực hành sử dụng hệ điều hành",
+          "Bài 3: Phần mềm nguồn mở và phần mềm chạy trên Internet",
+          "Bài 4: Bên trong máy tính",
+          "Bài 5: Kết nối máy tính với các thiết bị số",
+          "Bài 6: Lưu trữ và chia sẻ tệp tin trên Internet",
+          "Bài 7: Thực hành tìm kiếm thông tin trên Internet",
+          "Bài 8: Thực hành nâng cao sử dụng thư điện tử và mạng xã hội",
+          "Bài 9: Giao tiếp an toàn trên Internet",
+          "Bài 10: Lưu trữ dữ liệu và khai thác thông tin phục vụ quản lí",
+          "Bài 11: Cơ sở dữ liệu",
+          "Bài 12: Hệ quản trị cơ sở dữ liệu và hệ cơ sở dữ liệu",
+          "Bài 13: Cơ sở dữ liệu quan hệ",
+          "Bài 14: SQL - Ngôn ngữ truy vấn có cấu trúc",
+          "Bài 15: Bảo mật và an toàn hệ cơ sở dữ liệu"
         ],
-        "LichSu": [
-          "Bài 1: Một số vấn đề chung về cách mạng tư sản",
-          "Bài 2: Sự xác lập và phát triển của chủ nghĩa tư bản",
-          "Bài 3: Sự hình thành Liên bang Cộng hòa xã hội chủ nghĩa Xô viết",
-          "Bài 4: Sự phát triển của chủ nghĩa xã hội từ sau Chiến tranh thế giới thứ hai đến nay",
-          "Bài 5: Quá trình xâm lược và cai trị của chủ nghĩa thực dân ở Đông Nam Á",
-          "Bài 6: Hành trình đi đến độc lập dân tộc ở Đông Nam Á",
-          "Bài 7: Khái quát về chiến tranh bảo vệ Tổ quốc trong lịch sử Việt Nam",
-          "Bài 8: Một số cuộc khởi nghĩa và chiến tranh giải phóng trong lịch sử Việt Nam",
-          "Bài 9: Cuộc cải cách của Hồ Quý Ly và triều Hồ (cuối thế kỉ XIV, đầu thế kỉ XV)",
-          "Bài 10: Cuộc cải cách của Lê Thánh Tông (thế kỉ XV)",
-          "Bài 11: Cuộc cải cách của Minh Mạng (nửa đầu thế kỉ XIX)",
-          "Bài 12: Vị trí và tầm quan trọng của Biển Đông",
-          "Bài 13: Việt Nam và Biển Đông"
+        cn_congnghiep: [
+          "Bài 1: Khái quát về cơ khí chế tạo",
+          "Bài 2: Ngành nghề trong lĩnh vực cơ khí chế tạo",
+          "Bài 3: Tổng quan về vật liệu cơ khí",
+          "Bài 4: Vật liệu kim loại và hợp kim",
+          "Bài 5: Vật liệu phi kim loại",
+          "Bài 6: Vật liệu mới",
+          "Bài 7: Khái quát về gia công cơ khí",
+          "Bài 8: Một số phương pháp gia công cơ khí",
+          "Bài 9: Quy trình công nghệ gia công chi tiết",
+          "Bài 11: Quá trình sản xuất cơ khí",
+          "Bài 12: Dây chuyền sản xuất tự động với sự tham gia của robot",
+          "Bài 13: Tự động hóa quá trình sản xuất dưới tác động của cách mạng công nghiệp lần thứ 4",
+          "Bài 14: An toàn lao động và bảo vệ môi trường trong sản xuất cơ khí",
+          "Bài 15: Khái quát về động cơ đốt trong",
+          "Bài 16: Nguyên lí làm việc của động cơ đốt trong",
+          "Bài 17: Các cơ cấu trong động cơ đốt trong",
+          "Bài 18: Các hệ thống trong động cơ đốt trong",
+          "Bài 20: Khái quát về ô tô",
+          "Bài 21: Hệ thống truyền lực trên ô tô"
         ],
-        "TiengAnh": [
-          "Unit 1: A long and healthy life",
-          "Unit 2: The generation gap",
-          "Unit 3: Cities of the future",
-          "Unit 4: ASEAN and Viet Nam",
-          "Unit 5: Global warming",
-          "Unit 6: Preserving our heritage",
-          "Unit 7: Education options for school-leavers",
-          "Unit 8: Becoming independent",
-          "Unit 9: Social issues",
-          "Unit 10: The ecosystem"
+        cn_nongnghiep: [
+          "Bài 1: Vai trò và triển vọng của chăn nuôi",
+          "Bài 2: Vật nuôi và phương thức chăn nuôi",
+          "Bài 3: Khái niệm, vai trò của giống trong chăn nuôi",
+          "Bài 4: Chọn giống vật nuôi",
+          "Bài 5: Nhân giống vật nuôi",
+          "Bài 6: Ứng dụng công nghệ sinh học trong chọn và nhân giống vật nuôi",
+          "Bài 7: Nhu cầu dinh dưỡng của vật nuôi",
+          "Bài 8: Thức ăn chăn nuôi",
+          "Bài 9: Sản xuất và bảo quản thức ăn chăn nuôi",
+          "Bài 10: Ứng dụng công nghệ cao trong chế biến và bảo quản thức ăn chăn nuôi",
+          "Bài 11: Vai trò của phòng, trị bệnh trong chăn nuôi",
+          "Bài 12: Một số bệnh phổ biến ở lợn và biện pháp phòng, trị",
+          "Bài 13: Một số bệnh phổ biến ở gia cầm và biện pháp phòng, trị",
+          "Bài 14: Một số bệnh phổ biến ở trâu, bò và biện pháp phòng, trị",
+          "Bài 15: Ứng dụng công nghệ sinh học trong phòng, trị bệnh vật nuôi",
+          "Bài 16: Chuồng nuôi và biện pháp vệ sinh trong chăn nuôi",
+          "Bài 17: Nuôi dưỡng và chăm sóc vật nuôi",
+          "Bài 18: Chăn nuôi theo tiêu chuẩn VietGAP",
+          "Bài 19: Chăn nuôi công nghệ cao",
+          "Bài 20: Bảo quản và chế biến sản phẩm chăn nuôi",
+          "Bài 21: Bảo vệ môi trường trong chăn nuôi"
+        ],
+        gdqp: [
+          "Bài 1: Bảo vệ chủ quyền lãnh thổ, biên giới quốc gia nước Cộng hòa xã hội chủ nghĩa Việt Nam",
+          "Bài 2: Luật Nghĩa vụ quân sự và trách nhiệm của học sinh",
+          "Bài 3: Phòng, chống tệ nạn xã hội ở Việt Nam trong thời kì hội nhập quốc tế",
+          "Bài 4: Một số hiểu biết về chiến lược 'diễn biến hòa bình', bạo loạn lật đổ",
+          "Bài 5: Kĩ thuật sử dụng lựu đạn",
+          "Bài 6: Tính năng, cấu tạo và cách sử dụng một số loại súng bộ binh",
+          "Bài 7: Pháp luật về quản lí vũ khí, vật liệu nổ, công cụ hỗ trợ",
+          "Bài 8: Kĩ thuật cấp cứu và chuyển thương"
         ]
       },
       "10": {
-        "GDKTPL": [
-          "Bài 1: Các hoạt động kinh tế cơ bản trong đời sống xã hội",
-          "Bài 2: Các chủ thể của nền kinh tế",
-          "Bài 3: Thị trường",
-          "Bài 4: Cơ chế thị trường",
-          "Bài 5: Ngân sách nhà nước",
-          "Bài 6: Thuế",
-          "Bài 7: Sản xuất kinh doanh và các mô hình sản xuất kinh doanh",
-          "Bài 8: Tín dụng và vai trò của tín dụng trong đời sống",
-          "Bài 9: Dịch vụ tín dụng",
-          "Bài 10: Lập kế hoạch tài chính cá nhân",
-          "Bài 11: Khái niệm, đặc điểm và vai trò của pháp luật",
-          "Bài 12: Hệ thống pháp luật và văn bản pháp luật Việt Nam",
-          "Bài 13: Thực hiện pháp luật",
-          "Bài 14: Giới thiệu về Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam",
-          "Bài 15: Nội dung cơ bản của Hiến pháp về chế độ chính trị",
-          "Bài 16: Quyền con người, quyền và nghĩa vụ cơ bản của công dân trong Hiến pháp",
-          "Bài 17: Nội dung cơ bản của Hiến pháp về kinh tế, văn hóa, xã hội, giáo dục, khoa học, công nghệ, môi trường",
-          "Bài 18: Nội dung cơ bản của Hiến pháp về bộ máy nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam"
+        toan: [
+          "Bài 1: Mệnh đề",
+          "Bài 2: Tập hợp và các phép toán trên tập hợp",
+          "Bài 3: Bất phương trình bậc nhất hai ẩn",
+          "Bài 4: Hệ bất phương trình bậc nhất hai ẩn",
+          "Bài 5: Giá trị lượng giác của một góc từ 0° đến 180°",
+          "Bài 6: Hệ thức lượng trong tam giác",
+          "Bài 7: Các khái niệm mở đầu về vectơ",
+          "Bài 8: Tổng và hiệu của hai vectơ",
+          "Bài 9: Tích của một vectơ với một số",
+          "Bài 10: Vectơ trong mặt phẳng tọa độ",
+          "Bài 11: Tích vô hướng của hai vectơ",
+          "Bài 12: Số gần đúng và sai số",
+          "Bài 13: Các số đặc trưng đo xu thế trung tâm",
+          "Bài 14: Các số đặc trưng đo độ phân tán",
+          "Bài 15: Hàm số",
+          "Bài 16: Hàm số bậc hai",
+          "Bài 17: Dấu của tam thức bậc hai",
+          "Bài 18: Phương trình quy về phương trình bậc hai",
+          "Bài 19: Phương trình đường thẳng",
+          "Bài 20: Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách",
+          "Bài 21: Đường tròn trong mặt phẳng tọa độ",
+          "Bài 22: Ba đường conic",
+          "Bài 23: Quy tắc đếm",
+          "Bài 24: Hoán vị, chỉnh hợp và tổ hợp",
+          "Bài 25: Nhị thức Newton",
+          "Bài 26: Biến cố và định nghĩa cổ điển của xác suất",
+          "Bài 27: Thực hành tính xác suất theo định nghĩa cổ điển"
         ],
-        "DiaLi": [
+        van: [
+          "Bài 1: Sức hấp dẫn của truyện kể",
+          "Bài 2: Vẻ đẹp của thơ ca",
+          "Bài 3: Nghệ thuật thuyết phục trong văn nghị luận",
+          "Bài 4: Sức sống của sử thi",
+          "Bài 5: Tích trò sân khấu dân gian",
+          "Bài 6: Nguyễn Trãi — 'Dành còn để trợ dân này'",
+          "Bài 7: Quyền năng của người kể chuyện",
+          "Bài 8: Thế giới đa dạng của thông tin",
+          "Bài 9: Hành trang cuộc sống"
+        ],
+        anh: [
+          "Unit 1: Family life",
+          "Unit 2: Humans and the environment",
+          "Unit 3: Music",
+          "Unit 4: For a better community",
+          "Unit 5: Inventions",
+          "Unit 6: Gender equality",
+          "Unit 7: Viet Nam and international organisations",
+          "Unit 8: New ways to learn",
+          "Unit 9: Protecting the environment",
+          "Unit 10: Ecotourism"
+        ],
+        ly: [
+          "Bài 1: Làm quen với Vật lí",
+          "Bài 2: Các quy tắc an toàn trong phòng thực hành Vật lí",
+          "Bài 3: Thực hành tính sai số trong phép đo. Ghi kết quả đo",
+          "Bài 4: Độ dịch chuyển và quãng đường đi được",
+          "Bài 5: Tốc độ và vận tốc",
+          "Bài 7: Đồ thị độ dịch chuyển - thời gian",
+          "Bài 8: Chuyển động biến đổi. Gia tốc",
+          "Bài 9: Chuyển động thẳng biến đổi đều",
+          "Bài 10: Sự rơi tự do",
+          "Bài 12: Chuyển động ném",
+          "Bài 13: Tổng hợp và phân tích lực. Cân bằng lực",
+          "Bài 14: Định luật 1 Newton",
+          "Bài 15: Định luật 2 Newton",
+          "Bài 16: Định luật 3 Newton",
+          "Bài 17: Trọng lực và lực căng",
+          "Bài 18: Lực ma sát",
+          "Bài 19: Lực cản và lực nâng",
+          "Bài 21: Moment lực. Cân bằng của vật rắn",
+          "Bài 23: Năng lượng. Công cơ học",
+          "Bài 24: Công suất",
+          "Bài 25: Động năng, thế năng",
+          "Bài 26: Cơ năng và định luật bảo toàn cơ năng",
+          "Bài 28: Động lượng",
+          "Bài 29: Định luật bảo toàn động lượng",
+          "Bài 31: Động học của chuyển động tròn đều",
+          "Bài 32: Lực hướng tâm và gia tốc hướng tâm"
+        ],
+        hoa: [
+          "Bài 1: Nhập môn Hóa học",
+          "Bài 2: Thành phần của nguyên tử",
+          "Bài 3: Nguyên tố hóa học",
+          "Bài 4: Cấu trúc lớp vỏ electron của nguyên tử",
+          "Bài 5: Cấu tạo của bảng tuần hoàn các nguyên tố hóa học",
+          "Bài 6: Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố trong một chu kì và trong một nhóm",
+          "Bài 7: Xu hướng biến đổi thành phần và một số tính chất của hợp chất trong một chu kì",
+          "Bài 8: Định luật tuần hoàn. Ý nghĩa của bảng tuần hoàn các nguyên tố hóa học",
+          "Bài 10: Quy tắc octet",
+          "Bài 11: Liên kết ion",
+          "Bài 12: Liên kết cộng hóa trị",
+          "Bài 13: Liên kết hydrogen và tương tác van der Waals",
+          "Bài 15: Phản ứng oxi hóa - khử",
+          "Bài 17: Biến thiên enthalpy trong các phản ứng hóa học",
+          "Bài 19: Tốc độ phản ứng hóa học",
+          "Bài 21: Nhóm halogen",
+          "Bài 22: Hydrogen halide. Muối halide"
+        ],
+        sinh: [
+          "Bài 1: Giới thiệu khái quát chương trình môn Sinh học",
+          "Bài 2: Phương pháp nghiên cứu và học tập môn Sinh học",
+          "Bài 3: Các cấp độ tổ chức của thế giới sống",
+          "Bài 4: Các nguyên tố hóa học và nước",
+          "Bài 5: Các phân tử sinh học",
+          "Bài 7: Tế bào nhân sơ",
+          "Bài 8: Tế bào nhân thực",
+          "Bài 9: Trao đổi chất qua màng sinh chất",
+          "Bài 11: Tổng hợp và phân giải các chất trong tế bào",
+          "Bài 12: Thông tin tế bào",
+          "Bài 13: Chu kì tế bào và nguyên phân",
+          "Bài 14: Giảm phân",
+          "Bài 16: Công nghệ tế bào",
+          "Bài 17: Vi sinh vật và các phương pháp nghiên cứu vi sinh vật",
+          "Bài 18: Sinh trưởng và sinh sản ở vi sinh vật",
+          "Bài 20: Thành tựu của công nghệ vi sinh vật và ứng dụng của vi sinh vật",
+          "Bài 21: Khái niệm, cấu tạo và chu trình nhân lên của virus",
+          "Bài 22: Phương thức lây truyền, cách phòng chống và ứng dụng của virus"
+        ],
+        su: [
+          "Bài 1: Hiện thực lịch sử và lịch sử được con người nhận thức",
+          "Bài 2: Tri thức lịch sử và cuộc sống",
+          "Bài 3: Sử học với công tác bảo tồn và phát huy giá trị di sản văn hóa, di sản thiên nhiên và phát triển du lịch",
+          "Bài 4: Khái niệm văn minh. Một số nền văn minh phương Đông thời cổ - trung đại",
+          "Bài 5: Một số nền văn minh phương Tây thời cổ - trung đại",
+          "Bài 6: Cách mạng công nghiệp thời kì cận đại",
+          "Bài 7: Cách mạng công nghiệp thời kì hiện đại",
+          "Bài 8: Hành trình phát triển của văn minh Đông Nam Á thời kì cổ - trung đại",
+          "Bài 9: Một số thành tựu tiêu biểu của văn minh Đông Nam Á thời kì cổ - trung đại",
+          "Bài 10: Văn minh Văn Lang - Âu Lạc",
+          "Bài 11: Văn minh Chăm-pa và văn minh Phù Nam",
+          "Bài 12: Cơ sở hình thành và quá trình phát triển của văn minh Đại Việt",
+          "Bài 13: Một số thành tựu của văn minh Đại Việt",
+          "Bài 14: Các dân tộc trên đất nước Việt Nam",
+          "Bài 15: Khối đại đoàn kết dân tộc trong lịch sử Việt Nam"
+        ],
+        dia: [
           "Bài 1: Môn Địa lí với định hướng nghề nghiệp cho học sinh",
           "Bài 2: Phương pháp sử dụng bản đồ trong học tập Địa lí và đời sống",
           "Bài 4: Trái Đất, thuyết kiến tạo mảng",
@@ -1096,264 +2538,925 @@
           "Bài 34: Môi trường và tài nguyên thiên nhiên",
           "Bài 35: Phát triển bền vững và tăng trưởng xanh"
         ],
-        "NguVan": [
-          "Bài 1: Sức hấp dẫn của truyện kể",
-          "Bài 2: Vẻ đẹp của thơ ca",
-          "Bài 3: Nghệ thuật thuyết phục trong văn nghị luận",
-          "Bài 4: Sức sống của sử thi",
-          "Bài 5: Tích trò sân khấu dân gian",
-          "Bài 6: Nguyễn Trãi - 'Dành còn để trợ dân này'",
-          "Bài 7: Quyền năng của người kể chuyện",
-          "Bài 8: Thế giới đa dạng của thông tin",
-          "Bài 9: Hành trang cuộc sống"
+        ktpl: [
+          "Bài 1: Các hoạt động kinh tế cơ bản trong đời sống xã hội",
+          "Bài 2: Các chủ thể của nền kinh tế",
+          "Bài 3: Thị trường",
+          "Bài 4: Cơ chế thị trường",
+          "Bài 5: Ngân sách nhà nước",
+          "Bài 6: Thuế",
+          "Bài 7: Sản xuất kinh doanh và các mô hình sản xuất kinh doanh",
+          "Bài 8: Tín dụng và vai trò của tín dụng trong đời sống",
+          "Bài 9: Dịch vụ tín dụng",
+          "Bài 10: Lập kế hoạch tài chính cá nhân",
+          "Bài 11: Khái niệm, đặc điểm và vai trò của pháp luật",
+          "Bài 12: Hệ thống pháp luật và văn bản pháp luật Việt Nam",
+          "Bài 13: Thực hiện pháp luật",
+          "Bài 14: Giới thiệu về Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam",
+          "Bài 15: Nội dung cơ bản của Hiến pháp về chế độ chính trị",
+          "Bài 16: Quyền con người, quyền và nghĩa vụ cơ bản của công dân trong Hiến pháp",
+          "Bài 17: Nội dung cơ bản của Hiến pháp về kinh tế, văn hóa, xã hội, giáo dục, khoa học, công nghệ, môi trường",
+          "Bài 18: Nội dung cơ bản của Hiến pháp về bộ máy nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam"
         ],
-        "Toan": [
-          "Chương I: Mệnh đề và tập hợp",
-          "Chương II: Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
-          "Chương III: Hệ thức lượng trong tam giác",
-          "Chương IV: Vectơ",
-          "Chương V: Các số đặc trưng của mẫu số liệu không ghép nhóm",
-          "Chương VI: Hàm số, đồ thị và ứng dụng",
-          "Chương VII: Phương pháp tọa độ trong mặt phẳng",
-          "Chương VIII: Đại số tổ hợp",
-          "Chương IX: Tính xác suất theo định nghĩa cổ điển"
+        tin: [
+          "Bài 1: Thông tin và xử lí thông tin",
+          "Bài 2: Vai trò của thiết bị thông minh và tin học đối với xã hội",
+          "Bài 3: Một số kiểu dữ liệu và dữ liệu văn bản",
+          "Bài 4: Hệ nhị phân và dữ liệu số nguyên",
+          "Bài 5: Dữ liệu lôgic",
+          "Bài 6: Dữ liệu âm thanh và hình ảnh",
+          "Bài 7: Thực hành sử dụng thiết bị số thông dụng",
+          "Bài 8: Mạng máy tính trong cuộc sống hiện đại",
+          "Bài 9: An toàn trên không gian mạng",
+          "Bài 10: Thực hành khai thác tài nguyên trên Internet",
+          "Bài 11: Ứng xử trên môi trường số. Nghĩa vụ tôn trọng bản quyền",
+          "Bài 12: Phần mềm thiết kế đồ họa",
+          "Bài 13: Bổ sung các đối tượng đồ họa",
+          "Bài 14: Làm việc với đối tượng đường và văn bản",
+          "Bài 15: Hoàn thiện hình ảnh đồ họa",
+          "Bài 16: Ngôn ngữ lập trình bậc cao và Python",
+          "Bài 17: Biến và lệnh gán",
+          "Bài 18: Các lệnh vào ra đơn giản",
+          "Bài 19: Câu lệnh rẽ nhánh if",
+          "Bài 20: Câu lệnh lặp for",
+          "Bài 21: Câu lệnh lặp while",
+          "Bài 22: Kiểu dữ liệu danh sách",
+          "Bài 23: Một số lệnh làm việc với dữ liệu danh sách",
+          "Bài 24: Xâu kí tự",
+          "Bài 25: Một số lệnh làm việc với xâu kí tự",
+          "Bài 26: Hàm trong Python",
+          "Bài 27: Tham số của hàm",
+          "Bài 28: Phạm vi của biến"
         ],
-        "LichSu": [
-          "Bài 1: Hiện thực lịch sử và lịch sử được con người nhận thức",
-          "Bài 2: Tri thức lịch sử và cuộc sống",
-          "Bài 3: Sử học với công tác bảo tồn và phát huy giá trị di sản văn hóa, di sản thiên nhiên và phát triển du lịch",
-          "Bài 4: Khái niệm văn minh. Một số nền văn minh phương Đông thời cổ - trung đại",
-          "Bài 5: Một số nền văn minh phương Tây thời cổ - trung đại",
-          "Bài 6: Cách mạng công nghiệp thời kì cận đại",
-          "Bài 7: Cách mạng công nghiệp thời kì hiện đại",
-          "Bài 8: Hành trình phát triển của văn minh Đông Nam Á thời kì cổ - trung đại",
-          "Bài 9: Một số thành tựu tiêu biểu của văn minh Đông Nam Á thời kì cổ - trung đại",
-          "Bài 10: Văn minh Văn Lang - Âu Lạc",
-          "Bài 11: Văn minh Chăm-pa và văn minh Phù Nam",
-          "Bài 12: Cơ sở hình thành và quá trình phát triển của văn minh Đại Việt",
-          "Bài 13: Một số thành tựu của văn minh Đại Việt",
-          "Bài 14: Các dân tộc trên đất nước Việt Nam",
-          "Bài 15: Khối đại đoàn kết dân tộc trong lịch sử Việt Nam"
+        cn_congnghiep: [
+          "Bài 1: Khoa học và công nghệ",
+          "Bài 2: Hệ thống kĩ thuật",
+          "Bài 3: Công nghệ phổ biến",
+          "Bài 4: Một số công nghệ mới",
+          "Bài 5: Đánh giá công nghệ",
+          "Bài 6: Cách mạng công nghiệp",
+          "Bài 7: Ngành nghề kĩ thuật, công nghệ",
+          "Bài 8: Bản vẽ kĩ thuật và tiêu chuẩn trình bày bản vẽ kĩ thuật",
+          "Bài 9: Hình chiếu vuông góc",
+          "Bài 10: Mặt cắt và hình cắt",
+          "Bài 11: Hình chiếu trục đo",
+          "Bài 12: Hình chiếu phối cảnh",
+          "Bài 13: Biểu diễn quy ước ren",
+          "Bài 14: Bản vẽ cơ khí",
+          "Bài 15: Bản vẽ xây dựng",
+          "Bài 16: Vẽ kĩ thuật với sự trợ giúp của máy tính",
+          "Bài 17: Khái quát về thiết kế kĩ thuật",
+          "Bài 18: Quy trình thiết kế kĩ thuật",
+          "Bài 19: Những yếu tố ảnh hưởng đến quá trình thiết kế kĩ thuật",
+          "Bài 20: Nguyên tắc thiết kế kĩ thuật"
         ],
-        "TiengAnh": [
-          "Unit 1: Family life",
-          "Unit 2: Humans and the environment",
-          "Unit 3: Music",
-          "Unit 4: For a better community",
-          "Unit 5: Inventions",
-          "Unit 6: Gender equality",
-          "Unit 7: Viet Nam and international organisations",
-          "Unit 8: New ways to learn",
-          "Unit 9: Protecting the environment",
-          "Unit 10: Ecotourism"
+        cn_nongnghiep: [
+          "Bài 1: Giới thiệu chung về trồng trọt",
+          "Bài 2: Cây trồng và các yếu tố chính trong trồng trọt",
+          "Bài 3: Giới thiệu chung về đất trồng",
+          "Bài 4: Sử dụng, cải tạo và bảo vệ đất trồng",
+          "Bài 5: Giá thể trồng cây",
+          "Bài 6: Giới thiệu chung về phân bón",
+          "Bài 7: Sử dụng và bảo quản phân bón",
+          "Bài 8: Ứng dụng công nghệ vi sinh trong sản xuất phân bón",
+          "Bài 9: Khái niệm, vai trò của giống cây trồng",
+          "Bài 10: Một số phương pháp chọn, tạo giống cây trồng",
+          "Bài 11: Nhân giống cây trồng",
+          "Bài 12: Ứng dụng công nghệ sinh học trong chọn, tạo và nhân giống cây trồng",
+          "Bài 13: Sâu, bệnh hại cây trồng",
+          "Bài 14: Biện pháp phòng trừ sâu, bệnh hại cây trồng",
+          "Bài 15: Ứng dụng công nghệ vi sinh trong phòng trừ sâu, bệnh hại cây trồng",
+          "Bài 16: Quy trình trồng trọt và cơ giới hóa trong trồng trọt",
+          "Bài 17: Công nghệ cao trong thu hoạch và bảo quản sản phẩm trồng trọt",
+          "Bài 18: Chế biến sản phẩm trồng trọt",
+          "Bài 19: Trồng trọt công nghệ cao",
+          "Bài 20: Trồng cây không dùng đất",
+          "Bài 21: Trồng trọt và môi trường"
+        ],
+        gdqp: [
+          "Bài 1: Lịch sử, truyền thống của lực lượng vũ trang nhân dân Việt Nam",
+          "Bài 2: Nội dung cơ bản một số luật về quốc phòng và an ninh Việt Nam",
+          "Bài 3: Ma túy, tác hại của ma túy",
+          "Bài 4: Phòng, chống vi phạm pháp luật về trật tự an toàn giao thông",
+          "Bài 5: Bảo vệ môi trường và phòng, chống vi phạm pháp luật về bảo vệ môi trường",
+          "Bài 6: Bảo đảm an toàn thông tin và phòng, chống vi phạm pháp luật trên không gian mạng",
+          "Bài 7: Thường thức phòng tránh một số loại bom, mìn, đạn, lựu đạn, vũ khí hóa học, vũ khí sinh học, vũ khí công nghệ cao, thiên tai, dịch bệnh và cháy nổ",
+          "Bài 8: Điều lệnh đội ngũ từng người không có súng",
+          "Bài 9: Điều lệnh đội ngũ đơn vị",
+          "Bài 10: Kĩ thuật cấp cứu ban đầu các tai nạn thông thường và băng bó vết thương"
         ]
       }
     };
 
-    // Ngân hàng câu hỏi trắc nghiệm 60s
-    const QUIZ_BANK = [
+    function updateChapters() {
+      const subjectEl = document.getElementById('subjectSelect');
+      const gradeEl = document.getElementById('gradeSelect');
+      const chapterSelect = document.getElementById('chapterSelect');
+      const totalBadge = document.getElementById('lessonTotalBadge');
+      if (!subjectEl || !gradeEl || !chapterSelect) return;
+
+      const subject = subjectEl.value;
+      const grade = gradeEl.value;
+      const gradeBucket = curriculumByGrade[grade] || curriculumByGrade["12"];
+      const list = gradeBucket[subject] || ["Bài 1: Chuyên đề trọng tâm chương trình Kết nối tri thức"];
+
+      if (totalBadge) totalBadge.innerText = list.length;
+      chapterSelect.innerHTML = list.map((ch) => {
+        const safeVal = ch.replace(/"/g, '&quot;');
+        return `<option value="${safeVal}">[Lớp ${grade}] ${ch}</option>`;
+      }).join('');
+    }
+    updateChapters();
+
+    /* ================= KHO ĐỀ ĐGNL CÁC NĂM (V-ACT, H-SCA, HSA, TSA) & AI TẠO ĐỀ MỚI ================= */
+    const dgnlPastDatabase = {
+      vact: [
+        { title: "Đề Minh Họa V-ACT 2026 (Cấu trúc GDPT 2018)", year: "2026", info: "120 câu • Ngôn ngữ - Toán - Logic & Khoa học", bankKey: "vact_mix" },
+        { title: "Đề Chính Thức V-ACT Đợt 1 & Đợt 2 Năm 2025", year: "2025", info: "Tổng hợp câu hỏi Logic, Phân tích số liệu & Tiếng Việt", bankKey: "vact_mix" },
+        { title: "Đề Chính Thức ĐGNL ĐHQG TP.HCM Năm 2024", year: "2024", info: "120 câu trắc nghiệm khách quan (150 phút)", bankKey: "vact_mix" }
+      ],
+      hsca: [
+        { title: "Đề Minh Họa H-SCA ĐHSP TP.HCM 2026 (Môn Địa lí & Văn)", year: "2026", info: "Đánh giá năng lực chuyên biệt định hướng Sư phạm", bankKey: "hsca_geo" },
+        { title: "Tổng Hợp Đề Thi Chuyên Biệt ĐHSP TP.HCM 2025", year: "2025", info: "Câu hỏi tổng hợp bản đồ, số liệu & vận dụng thực tiễn", bankKey: "hsca_geo" },
+        { title: "Bộ Đề ĐGNL Chuyên Biệt H-SCA Năm 2024", year: "2024", info: "Cấu trúc trắc nghiệm & điền khuyết chuyên sâu", bankKey: "hsca_geo" }
+      ],
+      hsa: [
+        { title: "Đề Tham Khảo HSA ĐHQG Hà Nội 2026 (Tư duy Định tính & Định lượng)", year: "2026", info: "150 câu • Toán học, Ngữ văn - Ngôn ngữ, Khoa học", bankKey: "hsa_mix" },
+        { title: "Tuyển Tập Câu Hỏi Thực Chiến HSA Các Đợt Thi 2025", year: "2025", info: "Chuyên đề Đọc hiểu & Xử lý dữ liệu thống kê", bankKey: "hsa_mix" }
+      ],
+      tsa: [
+        { title: "Đề Minh Họa Đánh Giá Tư Duy TSA Bách Khoa 2026", year: "2026", info: "Tư duy Toán học, Đọc hiểu & Giải quyết vấn đề", bankKey: "hsa_mix" },
+        { title: "Tổng Hợp Đề Thi TSA Các Kíp Thi Năm 2025", year: "2025", info: "Dạng câu hỏi kéo thả, đúng/sai và tư duy logic", bankKey: "hsa_mix" }
+      ]
+    };
+
+    const dgnlQuestionBanks = {
+      vact_mix: [
+        {
+          q: "[Tư duy Logic - V-ACT] Năm người bạn An, Bình, Chi, Dũng, Em xếp thành một hàng dọc. Bình đứng ngay sau An; Chi đứng trước Dũng nhưng sau Em; An đứng sau Dũng. Hỏi ai là người đứng ở vị trí thứ ba?",
+          opts: ["An", "Bình", "Chi", "Dũng"],
+          ans: 3,
+          exp: "Thứ tự từ đầu hàng đến cuối hàng là: Em → Chi → Dũng → An → Bình. Do đó Dũng đứng thứ ba."
+        },
+        {
+          q: "[Sử dụng ngôn ngữ - V-ACT] Chọn từ viết đúng chính tả tiếng Việt trong các phương án sau:",
+          opts: ["Sán lạn", "Sáng lạng", "Sáng lạn", "Xán lạng"],
+          ans: 0,
+          exp: "'Sán lạn' là từ Hán Việt viết đúng chính tả (nghĩa là rực rỡ, tươi sáng)."
+        },
+        {
+          q: "[Phân tích số liệu - V-ACT] Sản lượng lúa của vùng ĐBSCL năm 2020 là 23,8 triệu tấn, năm 2025 đạt 24,99 triệu tấn. Tốc độ tăng trưởng sản lượng lúa giai đoạn này là bao nhiêu?",
+          opts: ["4,5%", "5,0%", "5,5%", "6,0%"],
+          ans: 1,
+          exp: "Tốc độ tăng trưởng = [(24,99 - 23,8) / 23,8] × 100% = (1,19 / 23,8) × 100% = 5,0%."
+        },
+        {
+          q: "[Toán tư duy - V-ACT] Một lớp học có 40 học sinh, trong đó 25 em thích môn Địa lí, 20 em thích môn Ngữ văn và 10 em thích cả hai môn. Hỏi có bao nhiêu học sinh không thích môn nào trong hai môn trên?",
+          opts: ["5", "10", "15", "0"],
+          ans: 0,
+          exp: "Số học sinh thích ít nhất một trong hai môn là: 25 + 20 - 10 = 35 em. Số em không thích môn nào là: 40 - 35 = 5 em."
+        }
+      ],
+      hsca_geo: [
+        {
+          q: "[Chuyên biệt Địa lí - H-SCA] Biện pháp quan trọng nhất để nâng cao giá trị sản phẩm cây công nghiệp lâu năm ở Tây Nguyên hiện nay là gì?",
+          opts: ["Mở rộng tối đa diện tích đất bazan", "Đẩy mạnh công nghiệp chế biến tinh và xây dựng thương hiệu", "Tăng cường xuất khẩu nguyên liệu thô", "Chuyển toàn bộ sang trồng cây lương thực"],
+          ans: 1,
+          exp: "Để nâng cao giá trị gia tăng và hiệu quả kinh tế bền vững, khâu then chốt là chế biến sâu kết hợp xây dựng thương hiệu xuất khẩu."
+        },
+        {
+          q: "[Chuyên biệt Địa lí - H-SCA] Nguyên nhân chủ yếu khiến vùng Đồng bằng sông Cửu Long bị xâm nhập mặn nghiêm trọng vào mùa khô là:",
+          opts: ["Địa hình thấp phẳng, nhiều cửa sông thông ra biển kết hợp lưu lượng nước thượng nguồn giảm", "Mưa lớn tập trung quanh năm", "Hệ thống đê sông ngăn lũ quá cao", "Nhiệt độ trung bình năm thấp"],
+          ans: 0,
+          exp: "Địa hình thấp, hệ thống kênh rạch chằng chịt thông ra biển cùng mùa khô lưu lượng nước sông Mê Kông giảm mạnh khiến thủy triều đẩy nước mặn vào sâu nội đồng."
+        },
+        {
+          q: "[Đọc hiểu Ngữ văn - H-SCA] Biện pháp tu từ nào được sử dụng chủ yếu trong câu: 'Mặt trời của bắp thì nằm trên đồi / Mặt trời của mẹ, em nằm trên lưng'?",
+          opts: ["Hoán dụ", "Ẩn dụ", "Nói quá", "Điệp ngữ vòng"],
+          ans: 1,
+          exp: "Hình ảnh 'Mặt trời của mẹ' là ẩn dụ chỉ đứa con — nguồn sống, niềm hạnh phúc và hy vọng của người mẹ."
+        },
+        {
+          q: "[Tư duy Khoa học Xã hội - H-SCA] Theo quy định của pháp luật Việt Nam, công dân thực hiện quyền tự do kinh doanh phải gắn liền với nghĩa vụ nào sau đây?",
+          opts: ["Nộp thuế đầy đủ theo quy định của pháp luật", "Chỉ kinh doanh trong phạm vi tỉnh cư trú", "Không được thuê thêm lao động", "Miễn toàn bộ trách nhiệm bảo vệ môi trường"],
+          ans: 0,
+          exp: "Quyền tự do kinh doanh luôn đi đôi với nghĩa vụ nộp thuế, bảo vệ môi trường và quyền lợi người tiêu dùng."
+        }
+      ],
+      hsa_mix: [
+        {
+          q: "[Tư duy Định lượng - HSA] Cho cấp số cộng (uₙ) có u₁ = 3 và công sai d = 4. Giá trị của u₁₀ bằng bao nhiêu?",
+          opts: ["36", "39", "40", "43"],
+          ans: 1,
+          exp: "Công thức số hạng tổng quát: u₁₀ = u₁ + 9d = 3 + 9×4 = 39."
+        },
+        {
+          q: "[Tư duy Định tính - HSA] Dòng nào nêu đúng đặc điểm của phong cách ngôn ngữ chính luận?",
+          opts: ["Tính công khai về quan điểm chính trị, tính chặt chẽ trong lập luận và tính truyền cảm", "Tính cá thể hóa cao và giàu hình ảnh hư cấu", "Chỉ dùng các thuật ngữ khoa học tự nhiên", "Mang tính chất khẩu ngữ tự nhiên hằng ngày"],
+          ans: 0,
+          exp: "Văn bản chính luận có 3 đặc trưng cơ bản: tính công khai về quan điểm, tính chặt chẽ trong diễn đạt/suy luận và tính truyền cảm thuyết phục."
+        },
+        {
+          q: "[Giải quyết vấn đề - TSA] Một đoàn tàu dài 120m chạy qua một cây cầu dài 480m với vận tốc 54 km/h. Thời gian từ lúc đầu tàu lên cầu đến lúc toa cuối cùng rời khỏi cầu là:",
+          opts: ["32 giây", "40 giây", "45 giây", "36 giây"],
+          ans: 1,
+          exp: "Đổi 54 km/h = 15 m/s. Tổng quãng đường tàu đi qua hết cầu là 120 + 480 = 600m. Thời gian t = 600 / 15 = 40 giây."
+        }
+      ]
+    };
+
+    let currentDgnlExamKey = 'vact';
+    let activeDgnlQuestions = [];
+    let dgnlUserAnswers = {};
+    let dgnlTimerInterval = null;
+
+    function selectDgnlExam(examKey, el) {
+      currentDgnlExamKey = examKey;
+      document.querySelectorAll('#dgnlExamChips .exam-chip').forEach(c => c.classList.remove('active'));
+      if (el) el.classList.add('active');
+      renderDgnlPastPapers();
+    }
+
+    function renderDgnlPastPapers() {
+      const list = dgnlPastDatabase[currentDgnlExamKey] || dgnlPastDatabase.vact;
+      const container = document.getElementById('dgnlPastPapersList');
+      if (!container) return;
+      container.innerHTML = list.map((item) => `
+        <div class="saved-item">
+          <div style="min-width:0;">
+            <strong style="font-size:0.84rem; display:block;">${item.title}</strong>
+            <p style="font-size:0.73rem; color:var(--text-muted);">${item.info}</p>
+          </div>
+          <button type="button" class="font-btn" style="background:var(--primary); color:#fff; border:none; flex-shrink:0;" onclick="startPastPaperPractice('${item.bankKey}', '${item.title}')">
+            Ôn ngay
+          </button>
+        </div>
+      `).join('');
+    }
+    renderDgnlPastPapers();
+
+    function startPastPaperPractice(bankKey, title) {
+      const pool = dgnlQuestionBanks[bankKey] || dgnlQuestionBanks.vact_mix;
+      launchDgnlArena(title, pool);
+    }
+
+    function generateDgnlLiveTest() {
+      const examType = document.getElementById('aiDgnlType').value;
+      const section = document.getElementById('aiDgnlSection').value;
+      let pool = dgnlQuestionBanks.vact_mix;
+      if (examType.includes('H-SCA') || section.includes('Địa lí')) pool = dgnlQuestionBanks.hsca_geo;
+      else if (examType.includes('HSA') || examType.includes('TSA')) pool = dgnlQuestionBanks.hsa_mix;
+
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      launchDgnlArena(`Đề AI Mới • ${examType} (${section})`, shuffled);
+      showToast("🤖 AI đã tạo xong đề ĐGNL mới! Bắt đầu làm bài nhé.");
+    }
+
+    function launchDgnlArena(title, questions) {
+      activeDgnlQuestions = questions;
+      dgnlUserAnswers = {};
+      document.getElementById('dgnlTestTitle').innerText = title;
+      document.getElementById('dgnlScoreSummaryBox').classList.remove('show');
+      document.getElementById('dgnlLiveArena').style.display = 'block';
+
+      const qContainer = document.getElementById('dgnlQuestionsContainer');
+      qContainer.innerHTML = questions.map((item, qIdx) => `
+        <div style="margin-bottom:14px; padding:12px; border-radius:12px; background:var(--bg-subtle); border:1px solid var(--border-color);">
+          <p style="font-size:0.84rem; font-weight:700; margin-bottom:8px;">Câu ${qIdx + 1}: ${item.q}</p>
+          ${item.opts.map((opt, oIdx) => `
+            <button type="button" class="quiz-option" id="dgnl_q${qIdx}_o${oIdx}" onclick="chooseDgnlOption(${qIdx}, ${oIdx})">
+              ${String.fromCharCode(65 + oIdx)}. ${opt}
+            </button>
+          `).join('')}
+          <div id="dgnl_exp_${qIdx}" style="display:none; margin-top:8px; font-size:0.78rem; color:var(--text-secondary); background:var(--bg-card); padding:8px; border-radius:8px; border-left:3px solid #10b981;"></div>
+        </div>
+      `).join('');
+
+      clearInterval(dgnlTimerInterval);
+      let secs = 15 * 60;
+      const timerEl = document.getElementById('dgnlTimerDisplay');
+      timerEl.innerText = "⏱️ 15:00";
+      dgnlTimerInterval = setInterval(() => {
+        if (secs <= 0) {
+          clearInterval(dgnlTimerInterval);
+          submitDgnlLiveTest();
+          return;
+        }
+        secs--;
+        timerEl.innerText = `⏱️ ${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
+      }, 1000);
+
+      document.getElementById('dgnlLiveArena').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function chooseDgnlOption(qIdx, oIdx) {
+      dgnlUserAnswers[qIdx] = oIdx;
+      const totalOpts = activeDgnlQuestions[qIdx].opts.length;
+      for (let i = 0; i < totalOpts; i++) {
+        const btn = document.getElementById(`dgnl_q${qIdx}_o${i}`);
+        if (btn) {
+          btn.style.borderColor = (i === oIdx) ? 'var(--primary)' : 'var(--border-color)';
+          btn.style.background = (i === oIdx) ? 'var(--primary-light)' : 'var(--bg-subtle)';
+        }
+      }
+    }
+
+    function submitDgnlLiveTest() {
+      clearInterval(dgnlTimerInterval);
+      let correctCount = 0;
+      activeDgnlQuestions.forEach((item, qIdx) => {
+        const userChoice = dgnlUserAnswers[qIdx];
+        if (userChoice === item.ans) correctCount++;
+
+        item.opts.forEach((_, oIdx) => {
+          const btn = document.getElementById(`dgnl_q${qIdx}_o${oIdx}`);
+          if (!btn) return;
+          btn.disabled = true;
+          btn.style.borderColor = '';
+          btn.style.background = '';
+          if (oIdx === item.ans) btn.classList.add('correct');
+          else if (oIdx === userChoice) btn.classList.add('wrong');
+        });
+
+        const expBox = document.getElementById(`dgnl_exp_${qIdx}`);
+        if (expBox) {
+          expBox.style.display = 'block';
+          expBox.innerHTML = `<b>💡 Giải thích:</b> ${item.exp}`;
+        }
+      });
+
+      const total = activeDgnlQuestions.length;
+      const scaledScore = Math.round((correctCount / total) * 1200);
+      const summary = document.getElementById('dgnlScoreSummaryBox');
+      summary.classList.add('show');
+      summary.innerHTML = `
+        <strong style="font-size:0.95rem; color:var(--primary);">🎯 Kết quả luyện tập ĐGNL: ${correctCount}/${total} câu đúng</strong>
+        <p style="margin-top:4px;">Điểm quy đổi tương đương thang V-ACT: <b>${scaledScore} / 1200 điểm</b></p>
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">Xem phần giải thích chi tiết màu xanh bên dưới từng câu hỏi.</p>
+      `;
+
+      const title = document.getElementById('dgnlTestTitle').innerText;
+      addSavedDoc(`${title} (${correctCount}/${total} câu)`, "Luyện ĐGNL");
+      showToast(`🎉 Hoàn thành bài ĐGNL: ${correctCount}/${total} câu đúng!`);
+    }
+
+    /* ================= MINI QUIZ 60 GIÂY TRANG CHỦ ================= */
+    const miniQuizzes = [
       {
-        q: "[Địa lí 12] Biện pháp chủ yếu để hạn chế rủi ro trong tiêu thụ sản phẩm cây công nghiệp nước ta hiện nay là gì?",
-        options: [
-          "A. Mở rộng tối đa diện tích chuyên canh cây công nghiệp.",
-          "B. Gắn sản xuất với công nghiệp chế biến và mở rộng thị trường.",
-          "C. Tăng cường sử dụng phân bón hóa học và thuốc bảo vệ thực vật.",
-          "D. Chỉ tập trung xuất khẩu sản phẩm thô sang một thị trường duy nhất."
-        ],
-        answer: 1
+        q: "[Địa lí 12] Vùng kinh tế nào dẫn đầu cả nước về sản lượng thủy sản khai thác và nuôi trồng?",
+        opts: ["Đồng bằng sông Hồng", "Đồng bằng sông Cửu Long", "Bắc Trung Bộ", "Đông Nam Bộ"],
+        ans: 1
       },
       {
-        q: "[GDKT&PL 12] Sự gia tăng quy mô sản lượng của nền kinh tế trong một thời kì nhất định được gọi là gì?",
-        options: [
-          "A. Tăng trưởng kinh tế.",
-          "B. Phát triển kinh tế.",
-          "C. Chuyển dịch cơ cấu kinh tế.",
-          "D. Hội nhập kinh tế quốc tế."
-        ],
-        answer: 0
+        q: "[GDKT&PL 12] Loại hình bảo hiểm nào do Nhà nước tổ chức mà người lao động và người sử dụng lao động phải tham gia?",
+        opts: ["Bảo hiểm nhân thọ", "Bảo hiểm xã hội bắt buộc", "Bảo hiểm thương mại", "Bảo hiểm du lịch"],
+        ans: 1
       },
       {
-        q: "[Địa lí 12] Thiên nhiên nước ta mang tính chất nhiệt đới ẩm gió mùa chủ yếu do tác động của:",
-        options: [
-          "A. Vị trí nội chí tuyến, tiếp giáp Biển Đông và hoạt động của gió mùa.",
-          "B. Địa hình đồi núi chiếm phần lớn diện tích và kéo dài theo chiều Bắc - Nam.",
-          "C. Mạng lưới sông ngòi dày đặc và nhiều đồng bằng châu thổ rộng lớn.",
-          "D. Nằm hoàn toàn trong vùng xích đạo và chịu ảnh hưởng của gió Tín phong."
-        ],
-        answer: 0
+        q: "[Toán 12] Hàm số y = x³ - 3x có bao nhiêu điểm cực trị?",
+        opts: ["0", "1", "2", "3"],
+        ans: 2
       }
     ];
-
-    let currentQuizIdx = 0;
-    let savedLessons = [];
-    let practiced = 175;
-    let goalDone = 5;
-
-    // 1. CẬP NHẬT DANH SÁCH BÀI HỌC AN TOÀN
-    function updateLessons() {
-      const gradeEl = document.getElementById("gradeSelect");
-      const subjectEl = document.getElementById("subjectSelect");
-      const lessonEl = document.getElementById("lessonSelect");
-      const countEl = document.getElementById("lessonCount");
-
-      if (!gradeEl || !subjectEl || !lessonEl) return;
-
-      const grade = gradeEl.value;
-      const subject = subjectEl.value;
-      lessonEl.innerHTML = "";
-
-      const lessons = (TEXTBOOK_DATA[grade] && TEXTBOOK_DATA[grade][subject]) ? TEXTBOOK_DATA[grade][subject] : [];
-      if (countEl) countEl.textContent = lessons.length;
-
-      if (lessons.length === 0) {
-        const opt = document.createElement("option");
-        opt.value = "";
-        opt.textContent = "Đang cập nhật mục lục môn này (Lớp " + grade + ")";
-        lessonEl.appendChild(opt);
-        return;
-      }
-
-      lessons.forEach((title) => {
-        const opt = document.createElement("option");
-        opt.value = title;
-        opt.textContent = title;
-        lessonEl.appendChild(opt);
-      });
+    let quizIdx = 0;
+    function renderMiniQuiz() {
+      const item = miniQuizzes[quizIdx];
+      document.getElementById('miniQuizQuestion').innerText = item.q;
+      document.getElementById('miniQuizOptions').innerHTML = item.opts.map((opt, i) => `
+        <button type="button" class="quiz-option" onclick="checkMiniQuiz(${i}, this)">${String.fromCharCode(65 + i)}. ${opt}</button>
+      `).join('');
     }
-
-    // 2. TẠO TÓM TẮT & SƠ ĐỒ TƯ DUY
-    function generateSummary() {
-      const grade = document.getElementById("gradeSelect").value;
-      const subjectSelect = document.getElementById("subjectSelect");
-      const subjectName = subjectSelect.options[subjectSelect.selectedIndex].text;
-      const lesson = document.getElementById("lessonSelect").value;
-
-      if (!lesson) {
-        alert("Vui lòng chọn một bài học hợp lệ!");
-        return;
-      }
-
-      const resultBox = document.getElementById("resultBox");
-      const resultTitle = document.getElementById("resultTitle");
-      const resultContent = document.getElementById("resultContent");
-
-      resultTitle.textContent = `Lớp ${grade} • ${subjectName}`;
-      resultContent.innerHTML = `
-        <div class="mindmap-node"><strong>📌 Chủ đề trọng tâm:</strong> ${lesson}</div>
-        <div class="mindmap-node"><strong>1. Khái niệm & Đặc điểm cốt lõi:</strong> Hệ thống hóa các định nghĩa chuẩn theo SGK Kết nối tri thức lớp ${grade}, phân biệt các từ khóa dễ nhầm lẫn trong đề thi TN THPT.</div>
-        <div class="mindmap-node"><strong>2. Phân tích chuyên sâu & Hệ quả:</strong> Trình bày mối quan hệ nhân - quả, các nhân tố tác động và biểu hiện thực tiễn tại Việt Nam.</div>
-        <div class="mindmap-node"><strong>3. Mẹo ghi nhớ nhanh & Bẫy trắc nghiệm:</strong> Lưu ý các từ khóa tuyệt đối ("chỉ", "tất cả", "duy nhất") và kỹ năng đọc hiểu dữ liệu/biểu đồ liên quan đến <em>${lesson}</em>.</div>
-      `;
-      resultBox.classList.add("show");
-    }
-
-    function saveCurrentLesson() {
-      const lesson = document.getElementById("lessonSelect").value;
-      const grade = document.getElementById("gradeSelect").value;
-      if (!lesson) return;
-      const item = `[Lớp ${grade}] ${lesson}`;
-      if (!savedLessons.includes(item)) {
-        savedLessons.push(item);
-        document.getElementById("savedCount").textContent = savedLessons.length;
-        alert("Đã lưu vào Thư viện: " + item);
-      } else {
-        alert("Bài học này đã có trong Thư viện của bạn!");
-      }
-    }
-
-    function showSavedLibrary() {
-      if (savedLessons.length === 0) {
-        alert("Thư viện đang trống. Hãy chọn bài học và bấm '+ Lưu bài' nhé!");
-      } else {
-        alert("Danh sách bài đã lưu:
-
-" + savedLessons.map((x, i) => `${i + 1}. ${x}`).join("
-"));
-      }
-    }
-
-    // 3. TRẮC NGHIỆM 60S
-    function renderQuiz() {
-      const item = QUIZ_BANK[currentQuizIdx % QUIZ_BANK.length];
-      document.getElementById("quizQuestion").textContent = item.q;
-      const optsEl = document.getElementById("quizOptions");
-      optsEl.innerHTML = "";
-
-      item.options.forEach((text, idx) => {
-        const btn = document.createElement("button");
-        btn.className = "quiz-opt";
-        btn.textContent = text;
-        btn.onclick = () => checkQuizAnswer(btn, idx, item.answer);
-        optsEl.appendChild(btn);
-      });
-    }
-
-    function checkQuizAnswer(btn, chosen, correct) {
-      const allBtns = document.querySelectorAll(".quiz-opt");
-      allBtns.forEach((b, i) => {
+    function checkMiniQuiz(selectedIdx, btn) {
+      const correctIdx = miniQuizzes[quizIdx].ans;
+      const allBtns = document.querySelectorAll('#miniQuizOptions .quiz-option');
+      allBtns.forEach((b, idx) => {
         b.disabled = true;
-        if (i === correct) b.classList.add("correct");
+        if (idx === correctIdx) b.classList.add('correct');
+        else if (idx === selectedIdx) b.classList.add('wrong');
       });
-      if (chosen !== correct) {
-        btn.classList.add("wrong");
-      } else {
-        practiced++;
-        goalDone = Math.min(20, goalDone + 1);
-        document.getElementById("practicedCount").textContent = practiced;
-        document.getElementById("goalText").textContent = `${goalDone} / 20 câu`;
-        const pct = Math.round((goalDone / 20) * 100);
-        document.getElementById("goalPercent").textContent = pct + "%";
-        document.getElementById("goalBar").style.width = pct + "%";
-      }
+      if (selectedIdx === correctIdx) showToast("🎉 Chính xác! Cộng thêm 1 câu hoàn thành.");
+      else showToast("❌ Chưa chính xác, xem đáp án màu xanh nhé!");
+    }
+    function nextMiniQuiz() {
+      quizIdx = (quizIdx + 1) % miniQuizzes.length;
+      renderMiniQuiz();
+    }
+    renderMiniQuiz();
+
+    /* ================= TÍNH ĐIỂM XÉT TUYỂN ĐH ================= */
+    function calcUniScore() {
+      const m1 = parseFloat(document.getElementById('scoreM1').value) || 0;
+      const m2 = parseFloat(document.getElementById('scoreM2').value) || 0;
+      const m3 = parseFloat(document.getElementById('scoreM3').value) || 0;
+      document.getElementById('uniTotalScore').innerText = (m1 + m2 + m3).toFixed(2) + " điểm";
     }
 
-    function nextQuestion() {
-      currentQuizIdx++;
-      renderQuiz();
+    /* ================= FLASHCARD ================= */
+    const flashcards = [
+      { q: "Công thức tính tốc độ tăng trưởng kinh tế (GDP) hàng năm là gì?", a: "Tốc độ tăng trưởng = [(GDP năm sau - GDP năm trước) / GDP năm trước] × 100%" },
+      { q: "Rừng phòng hộ đầu nguồn có vai trò chủ yếu nào trong Lâm nghiệp?", a: "Điều hòa nguồn nước, chống xói mòn đất, hạn chế lũ lụt và bảo vệ môi trường sinh thái." },
+      { q: "Điều kiện để hàm số y = f(x) đồng biến trên khoảng (a; b)?", a: "f'(x) ≥ 0 với mọi x ∈ (a; b) và f'(x) = 0 chỉ tại một số hữu hạn điểm." }
+    ];
+    let fcIndex = 0, fcFlipped = false;
+    function flipFlashcard() {
+      fcFlipped = !fcFlipped;
+      document.getElementById('fcSideTag').innerText = fcFlipped ? "ĐÁP ÁN & KIẾN THỨC CỐT LÕI" : "CÂU HỎI ÔN TẬP (BẤM ĐỂ LẬT)";
+      document.getElementById('fcText').innerText = fcFlipped ? flashcards[fcIndex].a : flashcards[fcIndex].q;
+    }
+    function nextFlashcard() {
+      fcIndex = (fcIndex + 1) % flashcards.length;
+      fcFlipped = false;
+      document.getElementById('fcSideTag').innerText = "CÂU HỎI ÔN TẬP (BẤM ĐỂ LẬT)";
+      document.getElementById('fcText').innerText = flashcards[fcIndex].q;
     }
 
-    // 4. POMODORO TIMER
-    let pomoSeconds = 25 * 60;
-    let pomoInterval = null;
+    /* ================= NHIỆM VỤ XP ================= */
+    let currentXP = 350;
+    function claimDailyXP(amount, btn) {
+      currentXP += amount;
+      document.getElementById('userXpBadge').innerText = `⭐ ${currentXP} XP`;
+      btn.disabled = true;
+      btn.innerText = "Đã nhận ✓";
+      showToast(`🏆 +${amount} XP! Tổng điểm hiện tại: ${currentXP} XP`);
+    }
+
+    /* ================= POMODORO & GIỌNG NÓI ================= */
+    let pomoSeconds = 25 * 60, pomoInterval = null;
     function togglePomodoro() {
-      const display = document.getElementById("pomoDisplay");
+      const badge = document.getElementById('pomodoroTimer');
       if (pomoInterval) {
         clearInterval(pomoInterval);
         pomoInterval = null;
+        showToast("⏸️ Đã tạm dừng đồng hồ tập trung");
         return;
       }
+      showToast("⏱️ Bắt đầu phiên học tập trung 25 phút!");
       pomoInterval = setInterval(() => {
         if (pomoSeconds <= 0) {
           clearInterval(pomoInterval);
           pomoInterval = null;
-          alert("Hết 25 phút học tập! Nghỉ giải lao 5 phút nhé.");
           pomoSeconds = 25 * 60;
-          display.textContent = "25:00";
+          showToast("🎉 Hoàn thành 25 phút học tập!");
           return;
         }
         pomoSeconds--;
-        const m = String(Math.floor(pomoSeconds / 60)).padStart(2, "0");
-        const s = String(pomoSeconds % 60).padStart(2, "0");
-        display.textContent = `${m}:${s}`;
+        badge.innerText = `${String(Math.floor(pomoSeconds / 60)).padStart(2, '0')}:${String(pomoSeconds % 60).padStart(2, '0')}`;
       }, 1000);
     }
 
-    // 5. NAVIGATION HELPERS
-    function scrollToCard(id) {
+    function toggleVoiceCommand() {
+      const icon = document.getElementById('voicePulseIcon');
+      const status = document.getElementById('voiceStatusText');
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        icon.classList.add('listening');
+        status.innerText = "Đang nghe lệnh: thử nói 'Luyện đánh giá năng lực'...";
+        setTimeout(() => {
+          icon.classList.remove('listening');
+          status.innerText = "Bấm đồng hồ để đếm ngược 25p học tập";
+        }, 2500);
+        return;
+      }
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'vi-VN';
+      icon.classList.add('listening');
+      status.innerText = "Đang lắng nghe giọng nói của bạn...";
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript.toLowerCase();
+        showToast(`🎙️ Bạn vừa nói: "${transcript}"`);
+        if (transcript.includes('năng lực') || transcript.includes('đgnl')) switchTab('tab-dgnl');
+        else if (transcript.includes('giải đề')) switchTab('tab-giaide');
+        else if (transcript.includes('gia sư')) switchTab('tab-giasu');
+        else if (transcript.includes('thư viện') || transcript.includes('kho')) switchTab('tab-thuvien');
+        else switchTab('tab-hocbai');
+      };
+      recognition.onend = () => {
+        icon.classList.remove('listening');
+        status.innerText = "Bấm đồng hồ để đếm ngược 25p học tập";
+      };
+      recognition.start();
+    }
+
+    /* ================= CHUYỂN TAB & CÔNG CỤ NHANH ================= */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
+      const targetView = document.getElementById(tabId);
+      if (targetView) targetView.classList.add('active');
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-target') === tabId);
+      });
+      if (tabId === 'tab-thuvien') renderSavedLibrary();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openMindmapTool() {
+      switchTab('tab-hocbai');
+      const panel = document.getElementById('sgkPanel');
+      if (panel) panel.scrollIntoView({ behavior: 'smooth' });
+      generateSummaryDemo();
+    }
+
+    /* ================= HỆ THỐNG TÀI KHOẢN & LỊCH SỬ RIÊNG TỪNG USER ================= */
+    function getAllAccounts() {
+      try {
+        return JSON.parse(safeStorage.getItem('educare_all_accounts')) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveAllAccounts(list) {
+      safeStorage.setItem('educare_all_accounts', JSON.stringify(list));
+    }
+
+    function getCurrentUser() {
+      try {
+        return JSON.parse(safeStorage.getItem('educare_current_user'));
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function getUserDocs(email) {
+      try {
+        const allDocs = JSON.parse(safeStorage.getItem('educare_user_docs_map')) || {};
+        return allDocs[email] || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveUserDocs(email, docs) {
+      try {
+        const allDocs = JSON.parse(safeStorage.getItem('educare_user_docs_map')) || {};
+        allDocs[email] = docs;
+        safeStorage.setItem('educare_user_docs_map', JSON.stringify(allDocs));
+      } catch (e) {}
+    }
+
+    function renderSavedLibrary() {
+      const container = document.getElementById('savedLibraryList');
+      if (!container) return;
+      const user = getCurrentUser();
+
+      if (!user) {
+        document.getElementById('statSavedCount').innerText = '0';
+        container.innerHTML = `
+          <div style="text-align:center; padding:18px 10px;">
+            <div style="font-size:2rem; margin-bottom:6px;">🔒</div>
+            <strong style="display:block; margin-bottom:4px;">Bạn đang ở chế độ Tài khoản Khách</strong>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;">
+              Tài khoản khách không lưu được lịch sử ôn tập. Hãy đăng ký hoặc đăng nhập để lưu trữ bài tóm tắt và đề ĐGNL đã luyện riêng cho bạn.
+            </p>
+            <button type="button" class="btn-primary-full" onclick="openModal('authModal')">Đăng nhập / Đăng ký ngay</button>
+          </div>
+        `;
+        return;
+      }
+
+      const docs = getUserDocs(user.email);
+      document.getElementById('statSavedCount').innerText = docs.length;
+      if (!docs.length) {
+        container.innerHTML = '<p style="font-size:0.84rem; color:var(--text-muted);">Tài khoản của bạn chưa lưu tài liệu nào. Hãy thử tạo tóm tắt SGK hoặc làm một đề ĐGNL nhé!</p>';
+        return;
+      }
+      container.innerHTML = docs.map((item, idx) => `
+        <div class="saved-item">
+          <div>
+            <strong>${item.title}</strong>
+            <p style="font-size:0.74rem; color:var(--text-muted);">${item.tag} • Lưu lúc: ${item.date}</p>
+          </div>
+          <button type="button" class="font-btn" style="color:#dc2626;" onclick="deleteSavedDoc(${idx})">Xóa</button>
+        </div>
+      `).join('');
+    }
+
+    function addSavedDoc(title, tag) {
+      const user = getCurrentUser();
+      if (!user) {
+        showToast("🔒 Bạn đang dùng tài khoản khách — Đăng nhập để lưu lịch sử!");
+        return false;
+      }
+      const docs = getUserDocs(user.email);
+      docs.unshift({ title, tag, date: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) });
+      saveUserDocs(user.email, docs);
+      renderSavedLibrary();
+      return true;
+    }
+
+    function deleteSavedDoc(idx) {
+      const user = getCurrentUser();
+      if (!user) return;
+      const docs = getUserDocs(user.email);
+      docs.splice(idx, 1);
+      saveUserDocs(user.email, docs);
+      renderSavedLibrary();
+      showToast("🗑️ Đã xóa khỏi lịch sử tài khoản");
+    }
+
+    /* ================= TÓM TẮT SGK & GIẢI ĐỀ AI ================= */
+    function generateSummaryDemo() {
+      const grade = document.getElementById('gradeSelect').value;
+      const subjectName = document.getElementById('subjectSelect').selectedOptions[0].text;
+      const chapterText = document.getElementById('chapterSelect').value;
+      const box = document.getElementById('summaryResultBox');
+      box.classList.add('show');
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong style="color:var(--primary);">📌 Sơ đồ & Tóm tắt (Lớp ${grade} • ${subjectName})</strong>
+          <button type="button" class="font-btn" onclick="saveCurrentSummary()">+ Lưu lịch sử</button>
+        </div>
+        <p><b>Bài học:</b> ${chapterText}</p>
+        <ul style="margin:8px 0 0 18px; display:flex; flex-direction:column; gap:4px;">
+          <li><b>Ý chính 1:</b> Nắm vững khái niệm cốt lõi, điều kiện áp dụng và bản chất kiến thức trong SGK Kết nối tri thức lớp ${grade}.</li>
+          <li><b>Ý chính 2:</b> Hệ thống hóa công thức/quy luật trọng tâm của <i>${chapterText}</i> thường xuất hiện trong đề thi.</li>
+          <li><b>Lưu ý bẫy trắc nghiệm:</b> Phân biệt rõ các trường hợp ngoại lệ và câu hỏi Đúng/Sai 4 ý.</li>
+        </ul>
+      `;
+    }
+
+    function saveCurrentSummary() {
+      const grade = document.getElementById('gradeSelect').value;
+      const subjectText = document.getElementById('subjectSelect').selectedOptions[0].text;
+      const chapterText = document.getElementById('chapterSelect').value;
+      if (addSavedDoc(`[Lớp ${grade}] ${chapterText}`, subjectText)) {
+        showToast("✅ Đã lưu vào lịch sử tài khoản của bạn!");
+      } else {
+        openModal('authModal');
+      }
+    }
+
+    function solveExamDemo() {
+      const subj = document.getElementById('examSubject').value;
+      const prompt = document.getElementById('examPromptInput').value.trim();
+      if (!prompt) {
+        showToast("⚠️ Vui lòng nhập nội dung câu hỏi trước khi giải");
+        return;
+      }
+      const user = getCurrentUser();
+      const savedNote = user
+        ? "Đã tự động lưu câu hỏi này vào lịch sử tài khoản của bạn."
+        : "<i>(Đang ở chế độ Khách — Đăng nhập để lưu lại bài giải này)</i>";
+
+      const box = document.getElementById('examResultBox');
+      box.classList.add('show');
+      box.innerHTML = `
+        <strong style="color:#10b981;">✅ Lời giải chi tiết AI (${subj}):</strong>
+        <p style="margin-top:6px;"><b>Đề bài:</b> ${prompt}</p>
+        <p style="margin-top:6px;"><b>Bước 1 (Nhận diện dạng bài):</b> Xác định dữ kiện đề bài thuộc chuyên đề trọng tâm chương trình GDPT 2018.</p>
+        <p style="margin-top:4px;"><b>Bước 2 (Phân tích & Xử lý):</b> Áp dụng kiến thức chuẩn xác để loại trừ các phương án nhiễu.</p>
+        <p style="margin-top:6px; font-size:0.78rem; color:var(--text-muted);">${savedNote}</p>
+      `;
+      if (user) {
+        addSavedDoc(`Giải đề ${subj}: ${prompt.slice(0, 42)}...`, `Giải đề ${subj}`);
+      }
+    }
+
+    function sendTutorMsg() {
+      const input = document.getElementById('tutorInput');
+      const text = input.value.trim();
+      if (!text) return;
+      const chatBox = document.getElementById('tutorChatBox');
+      chatBox.innerHTML += `<div class="chat-msg user">${text}</div>`;
+      input.value = '';
+      setTimeout(() => {
+        chatBox.innerHTML += `<div class="chat-msg ai"><b>Gia sư AI:</b> Với câu hỏi <i>"${text}"</i>, bạn hãy chia nhỏ thành 2 bước: xác định từ khóa chính trong câu hỏi và đối chiếu với kiến thức nền SGK Kết nối tri thức. Bạn cần mình lấy thêm ví dụ minh họa không?</div>`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 350);
+    }
+
+    /* ================= AVATAR & QUẢN LÝ TÀI KHOẢN ================= */
+    let tempAvatar = '🦊';
+
+    function renderAvatarBoxes(avatarVal) {
+      const previewBox = document.getElementById('avatarPreviewBox');
+      const headerMini = document.getElementById('headerAvatarMini');
+      if (!avatarVal) {
+        if (headerMini) headerMini.innerText = '👤';
+        return;
+      }
+      if (avatarVal.startsWith('data:image')) {
+        if (previewBox) previewBox.innerHTML = `<img src="${avatarVal}" alt="Avatar">`;
+        if (headerMini) headerMini.innerHTML = `<img src="${avatarVal}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`;
+      } else {
+        if (previewBox) previewBox.innerText = avatarVal;
+        if (headerMini) headerMini.innerText = avatarVal;
+      }
+    }
+
+    function selectAnimalAvatar(emoji, btnEl) {
+      if (!getCurrentUser()) return;
+      tempAvatar = emoji;
+      document.querySelectorAll('.animal-btn').forEach(b => b.classList.remove('selected'));
+      if (btnEl) btnEl.classList.add('selected');
+      renderAvatarBoxes(tempAvatar);
+    }
+
+    function handleAvatarUpload(event) {
+      if (!getCurrentUser()) return;
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        tempAvatar = e.target.result;
+        document.querySelectorAll('.animal-btn').forEach(b => b.classList.remove('selected'));
+        renderAvatarBoxes(tempAvatar);
+        showToast("🖼️ Đã chọn ảnh từ máy — bấm Lưu Avatar để áp dụng!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveAvatarOnly() {
+      const user = getCurrentUser();
+      if (!user) return;
+      user.avatar = tempAvatar;
+      safeStorage.setItem('educare_current_user', JSON.stringify(user));
+
+      const accounts = getAllAccounts();
+      const idx = accounts.findIndex(a => a.email === user.email);
+      if (idx !== -1) {
+        accounts[idx].avatar = tempAvatar;
+        saveAllAccounts(accounts);
+      }
+      applyUserUI();
+      showToast("✅ Đã lưu ảnh đại diện mới!");
+    }
+
+    let authMode = 'register';
+    function switchAuthMode(mode) {
+      authMode = mode;
+      document.getElementById('tabBtnRegister').classList.toggle('active', mode === 'register');
+      document.getElementById('tabBtnLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('nameInputGroup').style.display = mode === 'register' ? 'block' : 'none';
+      document.getElementById('gradeRegGroup').style.display = mode === 'register' ? 'block' : 'none';
+      document.getElementById('authSubmitText').innerText = mode === 'register' ? 'Tạo Tài Khoản & Mở Khóa Tính Năng' : 'Đăng Nhập Tài Khoản';
+    }
+
+    function handleAuthSubmit() {
+      const email = document.getElementById('authEmail').value.trim().toLowerCase();
+      const password = document.getElementById('authPassword').value.trim();
+      if (!email || !password) {
+        showToast("⚠️ Vui lòng nhập đầy đủ Email/Tên đăng nhập và Mật khẩu");
+        return;
+      }
+
+      const accounts = getAllAccounts();
+
+      if (authMode === 'register') {
+        const fullName = document.getElementById('regFullName').value.trim() || email.split('@')[0];
+        const grade = document.getElementById('regGrade').value;
+        const exists = accounts.find(a => a.email === email);
+        if (exists) {
+          showToast("⚠️ Tài khoản này đã tồn tại! Hãy chuyển sang tab Đăng nhập.");
+          return;
+        }
+        const newAcc = {
+          fullName,
+          email,
+          password,
+          grade,
+          avatar: '🦊',
+          createdAt: new Date().toLocaleDateString('vi-VN')
+        };
+        accounts.push(newAcc);
+        saveAllAccounts(accounts);
+        safeStorage.setItem('educare_current_user', JSON.stringify(newAcc));
+        applyUserUI();
+        showToast(`🎉 Đăng ký thành công! Chào ${fullName}`);
+      } else {
+        const found = accounts.find(a => a.email === email && a.password === password);
+        if (!found) {
+          showToast("❌ Sai tài khoản hoặc mật khẩu (nếu chưa có hãy chọn Đăng ký mới)");
+          return;
+        }
+        safeStorage.setItem('educare_current_user', JSON.stringify(found));
+        applyUserUI();
+        showToast(`👋 Chào mừng ${found.fullName} quay trở lại!`);
+      }
+    }
+
+    function quickSwitchAccount(email) {
+      const accounts = getAllAccounts();
+      const found = accounts.find(a => a.email === email);
+      if (found) {
+        safeStorage.setItem('educare_current_user', JSON.stringify(found));
+        applyUserUI();
+        showToast(`🔄 Đã chuyển sang tài khoản ${found.fullName}`);
+      }
+    }
+
+    function deleteRegisteredAccount(email) {
+      let accounts = getAllAccounts().filter(a => a.email !== email);
+      saveAllAccounts(accounts);
+      const curr = getCurrentUser();
+      if (curr && curr.email === email) {
+        safeStorage.removeItem('educare_current_user');
+      }
+      applyUserUI();
+      showToast("🗑️ Đã xóa tài khoản khỏi danh sách");
+    }
+
+    function renderAccountsManager() {
+      const accounts = getAllAccounts();
+      const html = !accounts.length
+        ? '<p style="font-size:0.78rem; color:var(--text-muted);">Chưa có tài khoản nào được đăng ký trên trình duyệt này.</p>'
+        : accounts.map(acc => `
+          <div class="saved-item" style="padding:8px 10px;">
+            <div style="min-width:0;">
+              <strong style="font-size:0.82rem; display:block;">${acc.avatar && !acc.avatar.startsWith('data:') ? acc.avatar : '👤'} ${acc.fullName}</strong>
+              <span style="font-size:0.71rem; color:var(--text-muted);">${acc.email} • ${acc.grade}</span>
+            </div>
+            <div style="display:flex; gap:5px; flex-shrink:0;">
+              <button type="button" class="font-btn" onclick="quickSwitchAccount('${acc.email}')">Dùng</button>
+              <button type="button" class="font-btn" style="color:#dc2626;" onclick="deleteRegisteredAccount('${acc.email}')">Xóa</button>
+            </div>
+          </div>
+        `).join('');
+
+      const list1 = document.getElementById('registeredAccountsList');
+      const list2 = document.getElementById('registeredAccountsListLoggedIn');
+      if (list1) list1.innerHTML = html;
+      if (list2) list2.innerHTML = html;
+    }
+
+    function exportAccountsCSV() {
+      const accounts = getAllAccounts();
+      if (!accounts.length) {
+        showToast("⚠️ Chưa có tài khoản nào để xuất file");
+        return;
+      }
+      const csvRows = ["Ho ten,Email,Khoi lop,Ngay tao"];
+      accounts.forEach(a => csvRows.push(`"${a.fullName}","${a.email}","${a.grade}","${a.createdAt || ''}"`));
+      const blob = new Blob(["\uFEFF" + csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Danh_sach_tai_khoan_EduCare.csv";
+      a.click();
+      showToast("📥 Đã tải xuống danh sách tài khoản (.CSV)!");
+    }
+
+    function handleLogout() {
+      safeStorage.removeItem('educare_current_user');
+      applyUserUI();
+      showToast("Đã đăng xuất về chế độ Khách");
+    }
+
+    function applyUserUI() {
+      const user = getCurrentUser();
+      renderAccountsManager();
+      renderSavedLibrary();
+
+      if (user) {
+        tempAvatar = user.avatar || '🦊';
+        renderAvatarBoxes(tempAvatar);
+        document.getElementById('headerUserName').innerText = user.fullName;
+        document.getElementById('welcomeBannerTitle').innerText = `Chào ${user.fullName}!`;
+        document.getElementById('accountStorageStatus').innerHTML = `Tài khoản: <b>${user.fullName} (Đang lưu lịch sử)</b>`;
+        document.getElementById('loggedOutSection').style.display = 'none';
+        document.getElementById('loggedInSection').style.display = 'block';
+        document.getElementById('profileDisplayName').innerText = user.fullName;
+        document.getElementById('profileDisplayMeta').innerText = `${user.email} • ${user.grade}`;
+      } else {
+        renderAvatarBoxes(null);
+        document.getElementById('headerUserName').innerText = 'Khách';
+        document.getElementById('welcomeBannerTitle').innerText = 'Chinh phục kỳ thi THPT 2027';
+        document.getElementById('accountStorageStatus').innerHTML = `Chế độ khách: <b>Đăng nhập để lưu lịch sử</b>`;
+        document.getElementById('loggedOutSection').style.display = 'block';
+        document.getElementById('loggedInSection').style.display = 'none';
+      }
+    }
+    applyUserUI();
+
+    function activateProStatus() {
+      document.getElementById('userPlanBadge').innerHTML = '👑 Thành viên EduCare PRO';
+      closeModal('proModal');
+      showToast("👑 Đã kích hoạt huy hiệu EduCare PRO!");
+    }
+
+    function openModal(id) {
       const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (el) el.classList.add('open');
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+    }
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
     }
 
-    function setActiveNav(btn) {
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+    let currentScale = 1;
+    function changeFontSize(delta) {
+      currentScale = Math.min(1.3, Math.max(0.85, currentScale + delta));
+      document.documentElement.style.setProperty('--font-scale', currentScale);
     }
-
-    // KHỞI TẠO NGAY KHI MỞ TRANG
-    document.addEventListener("DOMContentLoaded", () => {
-      updateLessons();
-      renderQuiz();
-    });
+    function resetFontSize() {
+      currentScale = 1;
+      document.documentElement.style.setProperty('--font-scale', 1);
+    }
+    function toggleDarkMode() { document.body.classList.toggle('dark-mode'); }
+    function toggleContrast() { document.body.classList.toggle('high-contrast'); }
   </script>
 </body>
 </html>
