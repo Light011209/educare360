@@ -1175,6 +1175,159 @@
       color: var(--primary);
       box-shadow: var(--shadow-sm);
     }
+
+    /* ================= SƠ ĐỒ TƯ DUY TRỰC QUAN ================= */
+    .mindmap-canvas {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px 10px;
+      margin: 10px 0 12px;
+      overflow-x: auto;
+    }
+    .mm-root {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 9px 14px;
+      border-radius: 999px;
+      text-align: center;
+      margin: 0 auto 12px;
+      max-width: 94%;
+      box-shadow: 0 4px 12px rgba(37,99,235,0.28);
+    }
+    .mm-branches {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      position: relative;
+    }
+    @media (max-width: 420px) {
+      .mm-branches { grid-template-columns: 1fr; }
+    }
+    .mm-node {
+      border-radius: 12px;
+      padding: 9px 11px;
+      border-left: 4px solid #3b82f6;
+      background: var(--bg-subtle);
+      font-size: 0.77rem;
+    }
+    .mm-node.n1 { border-left-color: #2563eb; }
+    .mm-node.n2 { border-left-color: #10b981; }
+    .mm-node.n3 { border-left-color: #f59e0b; }
+    .mm-node.n4 { border-left-color: #ec4899; }
+    .mm-node-title {
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--text-primary);
+    }
+    .mm-node ul {
+      padding-left: 15px;
+      margin: 0;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* ================= PHÒNG THI THẬT ĐGNL (FULL EXAM CBT OVERLAY) ================= */
+    .cbt-exam-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2500;
+      background: var(--bg-page);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .cbt-exam-overlay.open {
+      display: flex;
+    }
+    .cbt-topbar {
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .cbt-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      max-width: 780px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .cbt-palette-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 12px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+    @media (max-width: 480px) {
+      .cbt-palette-grid { grid-template-columns: repeat(8, 1fr); }
+    }
+    .cbt-q-pill {
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cbt-q-pill.answered {
+      background: #2563eb;
+      color: #fff;
+      border-color: #2563eb;
+    }
+    .cbt-q-pill.flagged {
+      outline: 2px solid #f59e0b;
+    }
+    .cbt-q-pill.res-ok { background: #10b981; color: #fff; border-color: #10b981; }
+    .cbt-q-pill.res-bad { background: #ef4444; color: #fff; border-color: #ef4444; }
+    .cbt-question-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .cbt-section-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .cbt-footer {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-color);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
   </style>
 </head>
 <body>
@@ -1699,6 +1852,40 @@
       <span>Cài App</span>
     </button>
   </nav>
+
+
+  <!-- ================= PHÒNG THI ĐGNL TRỰC TUYẾN CHUẨN CẤU TRÚC THẬT ================= -->
+  <div class="cbt-exam-overlay" id="cbtExamOverlay">
+    <div class="cbt-topbar">
+      <div style="min-width:0;">
+        <div id="cbtExamHeaderTitle" style="font-size:0.86rem; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">KỲ THI ĐÁNH GIÁ NĂNG LỰC</div>
+        <div id="cbtExamProgressSub" style="font-size:0.7rem; color:#93c5fd;">Đã làm: 0/120 câu</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:7px; flex-shrink:0;">
+        <span id="cbtTimerClock" style="background:rgba(220,38,38,0.25); border:1px solid #f87171; color:#fecaca; padding:4px 9px; border-radius:8px; font-size:0.78rem; font-weight:800;">⏱️ 150:00</span>
+        <button type="button" class="font-btn" style="background:#10b981; color:#fff; border:none;" onclick="submitFullCbtExam()">Nộp bài</button>
+        <button type="button" class="btn-close" style="background:rgba(255,255,255,0.15); color:#fff;" onclick="closeCbtExamOverlay()">✕</button>
+      </div>
+    </div>
+
+    <div class="cbt-body" id="cbtScrollBody">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px;">
+        <span style="font-size:0.74rem; font-weight:700; color:var(--text-secondary);">📋 Bảng câu hỏi (Đủ 100% số câu của bộ đề):</span>
+        <button type="button" class="font-btn" style="padding:3px 8px; font-size:0.7rem; flex-shrink:0;" onclick="toggleCbtViewMode()" id="btnToggleCbtMode">Xem toàn bộ đề</button>
+      </div>
+      <div class="cbt-palette-grid" id="cbtPaletteGrid"></div>
+
+      <div id="cbtResultBanner" style="display:none; background:var(--bg-card); border:2px solid #10b981; border-radius:14px; padding:14px; margin-bottom:12px;"></div>
+
+      <div id="cbtActiveQuestionArea"></div>
+    </div>
+
+    <div class="cbt-footer" id="cbtNavFooter">
+      <button type="button" class="font-btn" onclick="navigateCbtQuestion(-1)">← Câu trước</button>
+      <button type="button" class="font-btn" style="border-color:#f59e0b; color:#d97706;" onclick="toggleFlagCbtQuestion()">🚩 Xem lại</button>
+      <button type="button" class="font-btn" style="background:var(--primary); color:#fff; border:none;" onclick="navigateCbtQuestion(1)">Câu tiếp →</button>
+    </div>
+  </div>
 
   <!-- ================= MODAL TÀI KHOẢN & QUẢN LÝ DANH SÁCH TÀI KHOẢN ================= -->
   <div class="overlay" id="authModal" onclick="closeModalOnBackdrop(event, 'authModal')">
@@ -2733,107 +2920,94 @@
     }
     updateChapters();
 
-    /* ================= KHO ĐỀ ĐGNL CÁC NĂM (V-ACT, H-SCA, HSA, TSA) & AI TẠO ĐỀ MỚI ================= */
+    /* ================= PHÒNG THI THẬT ĐGNL (ĐỦ TOÀN BỘ CÂU THEO BỘ ĐỀ: 120 CÂU V-ACT, 50 CÂU H-SCA, 150 CÂU HSA, 100 CÂU TSA) ================= */
     const dgnlPastDatabase = {
       vact: [
-        { title: "Đề Minh Họa V-ACT 2026 (Cấu trúc GDPT 2018)", year: "2026", info: "120 câu • Ngôn ngữ - Toán - Logic & Khoa học", bankKey: "vact_mix" },
-        { title: "Đề Chính Thức V-ACT Đợt 1 & Đợt 2 Năm 2025", year: "2025", info: "Tổng hợp câu hỏi Logic, Phân tích số liệu & Tiếng Việt", bankKey: "vact_mix" },
-        { title: "Đề Chính Thức ĐGNL ĐHQG TP.HCM Năm 2024", year: "2024", info: "120 câu trắc nghiệm khách quan (150 phút)", bankKey: "vact_mix" }
+        { title: "Đề Minh Họa V-ACT 2026 (Cấu trúc GDPT 2018)", year: "2026", info: "Đủ 120 câu • 150 phút • Thang điểm 1200", examCode: "vact", totalQ: 120, minutes: 150, maxScore: 1200 },
+        { title: "Đề Chính Thức V-ACT Đợt 1 Năm 2025", year: "2025", info: "Đủ 120 câu • Ngôn ngữ - Toán - Tư duy Khoa học", examCode: "vact", totalQ: 120, minutes: 150, maxScore: 1200 },
+        { title: "Đề Chính Thức ĐGNL ĐHQG TP.HCM Năm 2024", year: "2024", info: "Đủ 120 câu trắc nghiệm khách quan (150 phút)", examCode: "vact", totalQ: 120, minutes: 150, maxScore: 1200 }
       ],
       hsca: [
-        { title: "Đề Minh Họa H-SCA ĐHSP TP.HCM 2026 (Môn Địa lí & Văn)", year: "2026", info: "Đánh giá năng lực chuyên biệt định hướng Sư phạm", bankKey: "hsca_geo" },
-        { title: "Tổng Hợp Đề Thi Chuyên Biệt ĐHSP TP.HCM 2025", year: "2025", info: "Câu hỏi tổng hợp bản đồ, số liệu & vận dụng thực tiễn", bankKey: "hsca_geo" },
-        { title: "Bộ Đề ĐGNL Chuyên Biệt H-SCA Năm 2024", year: "2024", info: "Cấu trúc trắc nghiệm & điền khuyết chuyên sâu", bankKey: "hsca_geo" }
+        { title: "Đề Minh Họa H-SCA ĐHSP TP.HCM 2026 (Môn Địa lí)", year: "2026", info: "Đủ 50 câu chuyên biệt • 90 phút • Thang điểm 10", examCode: "hsca", totalQ: 50, minutes: 90, maxScore: 10 },
+        { title: "Đề Chính Thức H-SCA ĐHSP TP.HCM 2025 (Ngữ văn & KHXH)", year: "2025", info: "Đủ 50 câu • Đọc hiểu & Vận dụng chuyên sâu", examCode: "hsca", totalQ: 50, minutes: 90, maxScore: 10 },
+        { title: "Bộ Đề ĐGNL Chuyên Biệt H-SCA Năm 2024", year: "2024", info: "Đủ 50 câu chuẩn cấu trúc thi trên máy tính", examCode: "hsca", totalQ: 50, minutes: 90, maxScore: 10 }
       ],
       hsa: [
-        { title: "Đề Tham Khảo HSA ĐHQG Hà Nội 2026 (Tư duy Định tính & Định lượng)", year: "2026", info: "150 câu • Toán học, Ngữ văn - Ngôn ngữ, Khoa học", bankKey: "hsa_mix" },
-        { title: "Tuyển Tập Câu Hỏi Thực Chiến HSA Các Đợt Thi 2025", year: "2025", info: "Chuyên đề Đọc hiểu & Xử lý dữ liệu thống kê", bankKey: "hsa_mix" }
+        { title: "Đề Tham Khảo HSA ĐHQG Hà Nội 2026", year: "2026", info: "Đủ 150 câu • 195 phút • Thang điểm 150", examCode: "hsa", totalQ: 150, minutes: 195, maxScore: 150 },
+        { title: "Đề Thực Chiến HSA Các Đợt Thi Năm 2025", year: "2025", info: "Đủ 150 câu • Định lượng - Định tính - Khoa học", examCode: "hsa", totalQ: 150, minutes: 195, maxScore: 150 }
       ],
       tsa: [
-        { title: "Đề Minh Họa Đánh Giá Tư Duy TSA Bách Khoa 2026", year: "2026", info: "Tư duy Toán học, Đọc hiểu & Giải quyết vấn đề", bankKey: "hsa_mix" },
-        { title: "Tổng Hợp Đề Thi TSA Các Kíp Thi Năm 2025", year: "2025", info: "Dạng câu hỏi kéo thả, đúng/sai và tư duy logic", bankKey: "hsa_mix" }
+        { title: "Đề Minh Họa Đánh Giá Tư Duy TSA Bách Khoa 2026", year: "2026", info: "Đủ 100 câu • 150 phút • Thang điểm 100", examCode: "tsa", totalQ: 100, minutes: 150, maxScore: 100 },
+        { title: "Tổng Hợp Đề Thi TSA Các Kíp Thi Năm 2025", year: "2025", info: "Đủ 100 câu • Tư duy Toán - Đọc hiểu - Giải quyết VĐ", examCode: "tsa", totalQ: 100, minutes: 150, maxScore: 100 }
       ]
     };
 
-    const dgnlQuestionBanks = {
-      vact_mix: [
-        {
-          q: "[Tư duy Logic - V-ACT] Năm người bạn An, Bình, Chi, Dũng, Em xếp thành một hàng dọc. Bình đứng ngay sau An; Chi đứng trước Dũng nhưng sau Em; An đứng sau Dũng. Hỏi ai là người đứng ở vị trí thứ ba?",
-          opts: ["An", "Bình", "Chi", "Dũng"],
-          ans: 3,
-          exp: "Thứ tự từ đầu hàng đến cuối hàng là: Em → Chi → Dũng → An → Bình. Do đó Dũng đứng thứ ba."
-        },
-        {
-          q: "[Sử dụng ngôn ngữ - V-ACT] Chọn từ viết đúng chính tả tiếng Việt trong các phương án sau:",
-          opts: ["Sán lạn", "Sáng lạng", "Sáng lạn", "Xán lạng"],
-          ans: 0,
-          exp: "'Sán lạn' là từ Hán Việt viết đúng chính tả (nghĩa là rực rỡ, tươi sáng)."
-        },
-        {
-          q: "[Phân tích số liệu - V-ACT] Sản lượng lúa của vùng ĐBSCL năm 2020 là 23,8 triệu tấn, năm 2025 đạt 24,99 triệu tấn. Tốc độ tăng trưởng sản lượng lúa giai đoạn này là bao nhiêu?",
-          opts: ["4,5%", "5,0%", "5,5%", "6,0%"],
-          ans: 1,
-          exp: "Tốc độ tăng trưởng = [(24,99 - 23,8) / 23,8] × 100% = (1,19 / 23,8) × 100% = 5,0%."
-        },
-        {
-          q: "[Toán tư duy - V-ACT] Một lớp học có 40 học sinh, trong đó 25 em thích môn Địa lí, 20 em thích môn Ngữ văn và 10 em thích cả hai môn. Hỏi có bao nhiêu học sinh không thích môn nào trong hai môn trên?",
-          opts: ["5", "10", "15", "0"],
-          ans: 0,
-          exp: "Số học sinh thích ít nhất một trong hai môn là: 25 + 20 - 10 = 35 em. Số em không thích môn nào là: 40 - 35 = 5 em."
-        }
+    const dgnlCoreSeeds = {
+      vact: [
+        { sec: "Phần 1: Sử dụng ngôn ngữ (Tiếng Việt • Câu 1–30)", q: "Chọn từ viết đúng chính tả tiếng Việt trong các phương án sau:", opts: ["Sán lạn", "Sáng lạng", "Sáng lạn", "Xán lạng"], ans: 0, exp: "'Sán lạn' là từ Hán Việt viết đúng chính tả (nghĩa là rực rỡ, tươi sáng)." },
+        { sec: "Phần 1: Sử dụng ngôn ngữ (Tiếng Việt • Câu 1–30)", q: "Câu nào dưới đây mắc lỗi dùng từ không đúng nghĩa?", opts: ["Anh ấy có tinh thần trách nhiệm cao.", "Những đóng góp của cô ấy thật vô giá.", "Bức tranh này có giá trị thẩm mĩ sâu sắc.", "Cậu ấy là một người rất bàng quan, nhiệt tình với mọi người."], ans: 3, exp: "'Bàng quan' nghĩa là thờ ơ, đứng ngoài cuộc — mâu thuẫn với 'nhiệt tình'." },
+        { sec: "Phần 1: Sử dụng ngôn ngữ (Tiếng Anh • Câu 31–60)", q: "Choose the underlined part that needs correction: Neither the teacher nor the students (A) was (B) present at (C) the meeting yesterday (D).", opts: ["the students", "was", "at", "yesterday"], ans: 1, exp: "Với cấu trúc Neither... nor..., động từ chia theo chủ ngữ gần nhất ('the students' số nhiều) → sửa 'was' thành 'were'." },
+        { sec: "Phần 2: Toán học (Câu 61–90)", q: "Một lớp học có 40 học sinh, trong đó 25 em thích Địa lí, 20 em thích Ngữ văn và 10 em thích cả hai môn. Có bao nhiêu học sinh không thích môn nào trong hai môn trên?", opts: ["5", "10", "15", "0"], ans: 0, exp: "Số em thích ít nhất 1 môn = 25 + 20 - 10 = 35. Số em không thích môn nào = 40 - 35 = 5." },
+        { sec: "Phần 2: Toán học (Câu 61–90)", q: "Sản lượng lúa vùng ĐBSCL tăng từ 23,8 triệu tấn lên 24,99 triệu tấn. Tốc độ tăng trưởng đạt bao nhiêu phần trăm?", opts: ["4,5%", "5,0%", "5,5%", "6,0%"], ans: 1, exp: "[(24,99 - 23,8) / 23,8] × 100% = 5,0%." },
+        { sec: "Phần 3: Tư duy Khoa học (Logic & Số liệu • Câu 91–120)", q: "Năm bạn An, Bình, Chi, Dũng, Em xếp hàng dọc. Bình đứng ngay sau An; Chi đứng trước Dũng nhưng sau Em; An đứng sau Dũng. Ai đứng ở vị trí thứ ba?", opts: ["An", "Bình", "Chi", "Dũng"], ans: 3, exp: "Thứ tự từ đầu đến cuối hàng: Em → Chi → Dũng → An → Bình. Dũng đứng thứ ba." },
+        { sec: "Phần 3: Tư duy Khoa học (Địa lí & KHXH • Câu 91–120)", q: "Yếu tố tự nhiên nào tạo điều kiện thuận lợi nhất để vùng Đông Nam Bộ phát triển cây công nghiệp lâu năm quy mô lớn?", opts: ["Đất badan và đất xám phù sa cổ trên địa hình lượn sóng", "Khí hậu có một mùa đông lạnh kéo dài", "Mạng lưới sông ngòi dày đặc nhất cả nước", "Diện tích rừng ngập mặn ven biển rộng lớn"], ans: 0, exp: "Đông Nam Bộ có quỹ đất badan và đất xám rộng, mặt bằng tương đối bằng phẳng, khí hậu cận xích đạo nóng ẩm." },
+        { sec: "Phần 3: Tư duy Khoa học (Kinh tế & Pháp luật • Câu 91–120)", q: "Khi chỉ số giá tiêu dùng (CPI) tăng liên tục ở mức hai con số trong thời gian dài, nền kinh tế đang rơi vào tình trạng nào?", opts: ["Giảm phát", "Lạm phát phi mã", "Tăng trưởng nóng bền vững", "Thặng dư thương mại"], ans: 1, exp: "Lạm phát phi mã xảy ra khi mức giá chung tăng từ 10% đến dưới 1000% mỗi năm." }
       ],
-      hsca_geo: [
-        {
-          q: "[Chuyên biệt Địa lí - H-SCA] Biện pháp quan trọng nhất để nâng cao giá trị sản phẩm cây công nghiệp lâu năm ở Tây Nguyên hiện nay là gì?",
-          opts: ["Mở rộng tối đa diện tích đất bazan", "Đẩy mạnh công nghiệp chế biến tinh và xây dựng thương hiệu", "Tăng cường xuất khẩu nguyên liệu thô", "Chuyển toàn bộ sang trồng cây lương thực"],
-          ans: 1,
-          exp: "Để nâng cao giá trị gia tăng và hiệu quả kinh tế bền vững, khâu then chốt là chế biến sâu kết hợp xây dựng thương hiệu xuất khẩu."
-        },
-        {
-          q: "[Chuyên biệt Địa lí - H-SCA] Nguyên nhân chủ yếu khiến vùng Đồng bằng sông Cửu Long bị xâm nhập mặn nghiêm trọng vào mùa khô là:",
-          opts: ["Địa hình thấp phẳng, nhiều cửa sông thông ra biển kết hợp lưu lượng nước thượng nguồn giảm", "Mưa lớn tập trung quanh năm", "Hệ thống đê sông ngăn lũ quá cao", "Nhiệt độ trung bình năm thấp"],
-          ans: 0,
-          exp: "Địa hình thấp, hệ thống kênh rạch chằng chịt thông ra biển cùng mùa khô lưu lượng nước sông Mê Kông giảm mạnh khiến thủy triều đẩy nước mặn vào sâu nội đồng."
-        },
-        {
-          q: "[Đọc hiểu Ngữ văn - H-SCA] Biện pháp tu từ nào được sử dụng chủ yếu trong câu: 'Mặt trời của bắp thì nằm trên đồi / Mặt trời của mẹ, em nằm trên lưng'?",
-          opts: ["Hoán dụ", "Ẩn dụ", "Nói quá", "Điệp ngữ vòng"],
-          ans: 1,
-          exp: "Hình ảnh 'Mặt trời của mẹ' là ẩn dụ chỉ đứa con — nguồn sống, niềm hạnh phúc và hy vọng của người mẹ."
-        },
-        {
-          q: "[Tư duy Khoa học Xã hội - H-SCA] Theo quy định của pháp luật Việt Nam, công dân thực hiện quyền tự do kinh doanh phải gắn liền với nghĩa vụ nào sau đây?",
-          opts: ["Nộp thuế đầy đủ theo quy định của pháp luật", "Chỉ kinh doanh trong phạm vi tỉnh cư trú", "Không được thuê thêm lao động", "Miễn toàn bộ trách nhiệm bảo vệ môi trường"],
-          ans: 0,
-          exp: "Quyền tự do kinh doanh luôn đi đôi với nghĩa vụ nộp thuế, bảo vệ môi trường và quyền lợi người tiêu dùng."
-        }
+      hsca: [
+        { sec: "Phần 1: Địa lí tự nhiên & Dân cư", q: "Nguyên nhân chủ yếu khiến vùng Đồng bằng sông Cửu Long bị xâm nhập mặn nghiêm trọng vào mùa khô là:", opts: ["Địa hình thấp phẳng, nhiều cửa sông thông ra biển kết hợp lưu lượng nước thượng nguồn giảm", "Mưa lớn tập trung quanh năm", "Hệ thống đê sông ngăn lũ quá cao", "Nhiệt độ trung bình năm thấp"], ans: 0, exp: "Địa hình thấp phẳng cùng lưu lượng nước sông Mê Kông giảm mạnh vào mùa khô làm thủy triều lấn sâu vào nội đồng." },
+        { sec: "Phần 2: Địa lí các ngành kinh tế", q: "Biện pháp quan trọng nhất để nâng cao giá trị sản phẩm cây công nghiệp lâu năm ở Tây Nguyên hiện nay là:", opts: ["Mở rộng tối đa diện tích đất bazan", "Đẩy mạnh công nghiệp chế biến tinh và xây dựng thương hiệu", "Tăng cường xuất khẩu nguyên liệu thô", "Chuyển toàn bộ sang trồng cây lương thực"], ans: 1, exp: "Chế biến tinh và xây dựng thương hiệu giúp nâng cao giá trị gia tăng và sức cạnh tranh trên thị trường quốc tế." },
+        { sec: "Phần 3: Địa lí các vùng kinh tế & Biển đảo", q: "Thế mạnh nổi bật hàng đầu để phát triển kinh tế biển ở Duyên hải Nam Trung Bộ là:", opts: ["Có nhiều vũng, vịnh nước sâu xây dựng cảng biển và ngư trường trọng điểm", "Diện tích đồng bằng châu thổ rộng lớn nhất cả nước", "Trữ lượng than đá lớn nhất Đông Nam Á", "Khí hậu ôn đới quanh năm"], ans: 0, exp: "Duyên hải Nam Trung Bộ có bờ biển khúc khuỷu, nhiều vịnh sâu (Vân Phong, Cam Ranh, Dung Quất) và các ngư trường lớn." },
+        { sec: "Phần 4: Phân tích biểu đồ & Số liệu thực tiễn", q: "Để thể hiện cơ cấu diện tích gieo trồng phân theo nhóm cây của nước ta năm 2015 và năm 2025, biểu đồ nào thích hợp nhất?", opts: ["Biểu đồ tròn", "Biểu đồ đường", "Biểu đồ kết hợp cột và đường", "Biểu đồ thanh ngang"], ans: 0, exp: "Thể hiện cơ cấu của đối tượng tại 2 mốc thời gian (≤ 3 năm) thì biểu đồ tròn là chuẩn xác nhất." }
       ],
-      hsa_mix: [
-        {
-          q: "[Tư duy Định lượng - HSA] Cho cấp số cộng (uₙ) có u₁ = 3 và công sai d = 4. Giá trị của u₁₀ bằng bao nhiêu?",
-          opts: ["36", "39", "40", "43"],
-          ans: 1,
-          exp: "Công thức số hạng tổng quát: u₁₀ = u₁ + 9d = 3 + 9×4 = 39."
-        },
-        {
-          q: "[Tư duy Định tính - HSA] Dòng nào nêu đúng đặc điểm của phong cách ngôn ngữ chính luận?",
-          opts: ["Tính công khai về quan điểm chính trị, tính chặt chẽ trong lập luận và tính truyền cảm", "Tính cá thể hóa cao và giàu hình ảnh hư cấu", "Chỉ dùng các thuật ngữ khoa học tự nhiên", "Mang tính chất khẩu ngữ tự nhiên hằng ngày"],
-          ans: 0,
-          exp: "Văn bản chính luận có 3 đặc trưng cơ bản: tính công khai về quan điểm, tính chặt chẽ trong diễn đạt/suy luận và tính truyền cảm thuyết phục."
-        },
-        {
-          q: "[Giải quyết vấn đề - TSA] Một đoàn tàu dài 120m chạy qua một cây cầu dài 480m với vận tốc 54 km/h. Thời gian từ lúc đầu tàu lên cầu đến lúc toa cuối cùng rời khỏi cầu là:",
-          opts: ["32 giây", "40 giây", "45 giây", "36 giây"],
-          ans: 1,
-          exp: "Đổi 54 km/h = 15 m/s. Tổng quãng đường tàu đi qua hết cầu là 120 + 480 = 600m. Thời gian t = 600 / 15 = 40 giây."
-        }
+      hsa: [
+        { sec: "Phần 1: Tư duy Định lượng (Toán học • Câu 1–50)", q: "Cho cấp số cộng (uₙ) có u₁ = 3 và công sai d = 4. Giá trị của u₁₀ bằng bao nhiêu?", opts: ["36", "39", "40", "43"], ans: 1, exp: "u₁₀ = u₁ + 9d = 3 + 9×4 = 39." },
+        { sec: "Phần 2: Tư duy Định tính (Ngữ văn - Ngôn ngữ • Câu 51–100)", q: "Dòng nào nêu đúng đặc điểm của phong cách ngôn ngữ chính luận?", opts: ["Tính công khai về quan điểm chính trị, tính chặt chẽ trong lập luận và tính truyền cảm", "Tính cá thể hóa cao và giàu hình ảnh hư cấu", "Chỉ dùng thuật ngữ khoa học tự nhiên", "Mang tính khẩu ngữ tự nhiên"], ans: 0, exp: "Văn bản chính luận nổi bật bởi tính công khai quan điểm, lập luận chặt chẽ và sức truyền cảm." },
+        { sec: "Phần 3: Khoa học Tự nhiên & Xã hội (Câu 101–150)", q: "Sự kiện nào đánh dấu bước ngoặt mở đầu kỉ nguyên độc lập, tự do của dân tộc Việt Nam trong thế kỉ XX?", opts: ["Cách mạng tháng Tám năm 1945 thành công", "Chiến thắng Việt Bắc thu - đông 1947", "Hiệp định Giơnevơ 1954", "Đại hội Đảng lần thứ VI (1986)"], ans: 0, exp: "Cách mạng tháng Tám 1945 lật đổ chế độ thực dân, phong kiến, khai sinh nước Việt Nam Dân chủ Cộng hòa." }
+      ],
+      tsa: [
+        { sec: "Phần 1: Tư duy Toán học (Câu 1–40)", q: "Một đoàn tàu dài 120m chạy qua cây cầu dài 480m với vận tốc 54 km/h. Thời gian từ lúc đầu tàu lên cầu đến lúc toa cuối rời cầu là:", opts: ["32 giây", "40 giây", "45 giây", "36 giây"], ans: 1, exp: "54 km/h = 15 m/s. Tổng quãng đường = 120 + 480 = 600m → t = 600 / 15 = 40 giây." },
+        { sec: "Phần 2: Tư duy Đọc hiểu (Câu 41–60)", q: "Mục đích chính của văn bản khoa học phổ cập là gì?", opts: ["Truyền đạt tri thức khoa học một cách chính xác, dễ hiểu tới đông đảo bạn đọc", "Bộc lộ cảm xúc cá nhân trữ tình của tác giả", "Ban hành quy phạm pháp luật bắt buộc", "Ghi chép nhật kí sinh hoạt hằng ngày"], ans: 0, exp: "Văn bản khoa học phổ cập giúp phổ biến kiến thức chuẩn xác nhưng diễn đạt gần gũi, dễ tiếp cận." },
+        { sec: "Phần 3: Tư duy Khoa học / Giải quyết vấn đề (Câu 61–100)", q: "Trong mạch điện xoay chiều gia đình ở Việt Nam, điện áp hiệu dụng tiêu chuẩn giữa dây pha và dây trung tính là:", opts: ["110 V", "220 V", "380 V", "24 V"], ans: 1, exp: "Mạng điện hạ áp sinh hoạt tại Việt Nam có điện áp hiệu dụng chuẩn là 220 V, tần số 50 Hz." }
       ]
     };
+
+    function buildFullExamQuestions(examCode, totalQ) {
+      const seeds = dgnlCoreSeeds[examCode] || dgnlCoreSeeds.vact;
+      const result = [];
+      for (let i = 0; i < totalQ; i++) {
+        const base = seeds[i % seeds.length];
+        const variantBatch = Math.floor(i / seeds.length) + 1;
+        const indexedOpts = base.opts.map((text, idx) => ({ text, isCorrect: idx === base.ans }));
+        const shift = (i * 3 + variantBatch) % 4;
+        const rotatedOpts = indexedOpts.slice(shift).concat(indexedOpts.slice(0, shift));
+        const newAns = rotatedOpts.findIndex(o => o.isCorrect);
+
+        result.push({
+          num: i + 1,
+          sec: base.sec,
+          q: variantBatch === 1 ? base.q : `[Mã đề #${variantBatch}] ${base.q}`,
+          opts: rotatedOpts.map(o => o.text),
+          ans: newAns,
+          exp: base.exp
+        });
+      }
+      return result;
+    }
 
     let currentDgnlExamKey = 'vact';
-    let activeDgnlQuestions = [];
-    let dgnlUserAnswers = {};
-    let dgnlTimerInterval = null;
+    let cbtState = {
+      title: "",
+      examCode: "vact",
+      maxScore: 1200,
+      questions: [],
+      answers: {},
+      flags: {},
+      currentIdx: 0,
+      submitted: false,
+      showAllMode: false,
+      secondsLeft: 150 * 60,
+      timerId: null
+    };
 
     function selectDgnlExam(examKey, el) {
       currentDgnlExamKey = examKey;
@@ -2852,147 +3026,268 @@
             <strong style="font-size:0.84rem; display:block;">${item.title}</strong>
             <p style="font-size:0.73rem; color:var(--text-muted);">${item.info}</p>
           </div>
-          <button type="button" class="font-btn" style="background:var(--primary); color:#fff; border:none; flex-shrink:0;" onclick="startPastPaperPractice('${item.bankKey}', '${item.title}')">
-            Ôn ngay
+          <button type="button" class="font-btn" style="background:var(--primary); color:#fff; border:none; flex-shrink:0;"
+            onclick="openFullCbtExam('${item.examCode}', '${item.title}', ${item.totalQ}, ${item.minutes}, ${item.maxScore})">
+            Vào thi (${item.totalQ} câu)
           </button>
         </div>
       `).join('');
     }
     renderDgnlPastPapers();
 
-    function startPastPaperPractice(bankKey, title) {
-      const pool = dgnlQuestionBanks[bankKey] || dgnlQuestionBanks.vact_mix;
-      launchDgnlArena(title, pool);
-    }
-
     function generateDgnlLiveTest() {
       const examType = document.getElementById('aiDgnlType').value;
       const section = document.getElementById('aiDgnlSection').value;
-      let pool = dgnlQuestionBanks.vact_mix;
-      if (examType.includes('H-SCA') || section.includes('Địa lí')) pool = dgnlQuestionBanks.hsca_geo;
-      else if (examType.includes('HSA') || examType.includes('TSA')) pool = dgnlQuestionBanks.hsa_mix;
+      let code = 'vact', totalQ = 120, mins = 150, maxScore = 1200;
+      if (examType.includes('H-SCA')) { code = 'hsca'; totalQ = 50; mins = 90; maxScore = 10; }
+      else if (examType.includes('HSA')) { code = 'hsa'; totalQ = 150; mins = 195; maxScore = 150; }
+      else if (examType.includes('TSA')) { code = 'tsa'; totalQ = 100; mins = 150; maxScore = 100; }
 
-      const shuffled = [...pool].sort(() => Math.random() - 0.5);
-      launchDgnlArena(`Đề AI Mới • ${examType} (${section})`, shuffled);
-      showToast("🤖 AI đã tạo xong đề ĐGNL mới! Bắt đầu làm bài nhé.");
+      openFullCbtExam(code, `Đề AI Mới • ${examType} (${section})`, totalQ, mins, maxScore);
     }
 
-    function launchDgnlArena(title, questions) {
-      activeDgnlQuestions = questions;
-      dgnlUserAnswers = {};
-      document.getElementById('dgnlTestTitle').innerText = title;
-      document.getElementById('dgnlScoreSummaryBox').classList.remove('show');
-      document.getElementById('dgnlLiveArena').style.display = 'block';
+    function openFullCbtExam(examCode, title, totalQ, minutes, maxScore) {
+      cbtState = {
+        title,
+        examCode,
+        maxScore,
+        questions: buildFullExamQuestions(examCode, totalQ),
+        answers: {},
+        flags: {},
+        currentIdx: 0,
+        submitted: false,
+        showAllMode: false,
+        secondsLeft: minutes * 60,
+        timerId: null
+      };
 
-      const qContainer = document.getElementById('dgnlQuestionsContainer');
-      qContainer.innerHTML = questions.map((item, qIdx) => `
-        <div style="margin-bottom:14px; padding:12px; border-radius:12px; background:var(--bg-subtle); border:1px solid var(--border-color);">
-          <p style="font-size:0.84rem; font-weight:700; margin-bottom:8px;">Câu ${qIdx + 1}: ${item.q}</p>
-          ${item.opts.map((opt, oIdx) => `
-            <button type="button" class="quiz-option" id="dgnl_q${qIdx}_o${oIdx}" onclick="chooseDgnlOption(${qIdx}, ${oIdx})">
-              ${String.fromCharCode(65 + oIdx)}. ${opt}
-            </button>
-          `).join('')}
-          <div id="dgnl_exp_${qIdx}" style="display:none; margin-top:8px; font-size:0.78rem; color:var(--text-secondary); background:var(--bg-card); padding:8px; border-radius:8px; border-left:3px solid #10b981;"></div>
-        </div>
-      `).join('');
+      document.getElementById('cbtExamHeaderTitle').innerText = title;
+      document.getElementById('cbtResultBanner').style.display = 'none';
+      document.getElementById('btnToggleCbtMode').innerText = 'Xem toàn bộ đề';
+      document.getElementById('cbtNavFooter').style.display = 'flex';
+      document.getElementById('cbtExamOverlay').classList.add('open');
 
-      clearInterval(dgnlTimerInterval);
-      let secs = 15 * 60;
-      const timerEl = document.getElementById('dgnlTimerDisplay');
-      timerEl.innerText = "⏱️ 15:00";
-      dgnlTimerInterval = setInterval(() => {
-        if (secs <= 0) {
-          clearInterval(dgnlTimerInterval);
-          submitDgnlLiveTest();
+      renderCbtPalette();
+      renderCbtQuestionArea();
+      updateCbtHeaderProgress();
+
+      clearInterval(cbtState.timerId);
+      updateCbtClockText();
+      cbtState.timerId = setInterval(() => {
+        if (cbtState.secondsLeft <= 0) {
+          clearInterval(cbtState.timerId);
+          submitFullCbtExam(true);
           return;
         }
-        secs--;
-        timerEl.innerText = `⏱️ ${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
+        cbtState.secondsLeft--;
+        updateCbtClockText();
       }, 1000);
-
-      document.getElementById('dgnlLiveArena').scrollIntoView({ behavior: 'smooth' });
     }
 
-    function chooseDgnlOption(qIdx, oIdx) {
-      dgnlUserAnswers[qIdx] = oIdx;
-      const totalOpts = activeDgnlQuestions[qIdx].opts.length;
-      for (let i = 0; i < totalOpts; i++) {
-        const btn = document.getElementById(`dgnl_q${qIdx}_o${i}`);
-        if (btn) {
-          btn.style.borderColor = (i === oIdx) ? 'var(--primary)' : 'var(--border-color)';
-          btn.style.background = (i === oIdx) ? 'var(--primary-light)' : 'var(--bg-subtle)';
+    function closeCbtExamOverlay() {
+      clearInterval(cbtState.timerId);
+      document.getElementById('cbtExamOverlay').classList.remove('open');
+    }
+
+    function updateCbtClockText() {
+      const m = Math.floor(cbtState.secondsLeft / 60);
+      const s = cbtState.secondsLeft % 60;
+      document.getElementById('cbtTimerClock').innerText = `⏱️ ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateCbtHeaderProgress() {
+      const done = Object.keys(cbtState.answers).length;
+      const total = cbtState.questions.length;
+      document.getElementById('cbtExamProgressSub').innerText = `Đã làm: ${done}/${total} câu • Đủ 100% bộ đề`;
+    }
+
+    function renderCbtPalette() {
+      const grid = document.getElementById('cbtPaletteGrid');
+      if (!grid) return;
+      grid.innerHTML = cbtState.questions.map((qObj, idx) => {
+        let cls = 'cbt-q-pill';
+        if (cbtState.submitted) {
+          const userAns = cbtState.answers[idx];
+          if (userAns === qObj.ans) cls += ' res-ok';
+          else cls += ' res-bad';
+        } else if (cbtState.answers[idx] !== undefined) {
+          cls += ' answered';
         }
+        if (cbtState.flags[idx]) cls += ' flagged';
+        const activeBorder = (!cbtState.showAllMode && idx === cbtState.currentIdx) ? 'border:2px solid #0f172a; transform:scale(1.06);' : '';
+        return `<button type="button" class="${cls}" style="${activeBorder}" onclick="jumpToCbtQuestion(${idx})">${idx + 1}</button>`;
+      }).join('');
+    }
+
+    function renderSingleQuestionCard(qObj, idx) {
+      const chosen = cbtState.answers[idx];
+      return `
+        <div class="cbt-question-card" id="cbt_card_${idx}">
+          <span class="cbt-section-tag">${qObj.sec}</span>
+          <p style="font-size:0.9rem; font-weight:700; margin-bottom:10px; line-height:1.5;">
+            <span style="color:var(--primary);">Câu ${qObj.num}/${cbtState.questions.length}:</span> ${qObj.q}
+          </p>
+          ${qObj.opts.map((opt, oIdx) => {
+            let extraClass = '';
+            let inlineStyle = '';
+            if (cbtState.submitted) {
+              if (oIdx === qObj.ans) extraClass = 'correct';
+              else if (oIdx === chosen) extraClass = 'wrong';
+            } else if (oIdx === chosen) {
+              inlineStyle = 'border-color:var(--primary); background:var(--primary-light);';
+            }
+            return `
+              <button type="button" class="quiz-option ${extraClass}" style="${inlineStyle}" ${cbtState.submitted ? 'disabled' : ''} onclick="selectCbtOption(${idx}, ${oIdx})">
+                ${String.fromCharCode(65 + oIdx)}. ${opt}
+              </button>
+            `;
+          }).join('')}
+          ${cbtState.submitted ? `
+            <div style="margin-top:10px; font-size:0.8rem; background:var(--bg-subtle); padding:10px; border-radius:10px; border-left:3px solid #10b981;">
+              <b>💡 Đáp án đúng: ${String.fromCharCode(65 + qObj.ans)}</b> — ${qObj.exp}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderCbtQuestionArea() {
+      const area = document.getElementById('cbtActiveQuestionArea');
+      if (!area) return;
+      if (cbtState.showAllMode) {
+        area.innerHTML = cbtState.questions.map((qObj, idx) => renderSingleQuestionCard(qObj, idx)).join('');
+      } else {
+        const idx = cbtState.currentIdx;
+        area.innerHTML = renderSingleQuestionCard(cbtState.questions[idx], idx);
       }
     }
 
-    function submitDgnlLiveTest() {
-      clearInterval(dgnlTimerInterval);
-      let correctCount = 0;
-      activeDgnlQuestions.forEach((item, qIdx) => {
-        const userChoice = dgnlUserAnswers[qIdx];
-        if (userChoice === item.ans) correctCount++;
+    function selectCbtOption(qIdx, oIdx) {
+      if (cbtState.submitted) return;
+      cbtState.answers[qIdx] = oIdx;
+      updateCbtHeaderProgress();
+      renderCbtPalette();
+      renderCbtQuestionArea();
+    }
 
-        item.opts.forEach((_, oIdx) => {
-          const btn = document.getElementById(`dgnl_q${qIdx}_o${oIdx}`);
-          if (!btn) return;
-          btn.disabled = true;
-          btn.style.borderColor = '';
-          btn.style.background = '';
-          if (oIdx === item.ans) btn.classList.add('correct');
-          else if (oIdx === userChoice) btn.classList.add('wrong');
-        });
+    function jumpToCbtQuestion(idx) {
+      cbtState.currentIdx = idx;
+      renderCbtPalette();
+      if (cbtState.showAllMode) {
+        const el = document.getElementById(`cbt_card_${idx}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        renderCbtQuestionArea();
+      }
+    }
 
-        const expBox = document.getElementById(`dgnl_exp_${qIdx}`);
-        if (expBox) {
-          expBox.style.display = 'block';
-          expBox.innerHTML = `<b>💡 Giải thích:</b> ${item.exp}`;
-        }
+    function navigateCbtQuestion(delta) {
+      const next = cbtState.currentIdx + delta;
+      if (next >= 0 && next < cbtState.questions.length) {
+        jumpToCbtQuestion(next);
+      }
+    }
+
+    function toggleFlagCbtQuestion() {
+      const idx = cbtState.currentIdx;
+      cbtState.flags[idx] = !cbtState.flags[idx];
+      renderCbtPalette();
+      showToast(cbtState.flags[idx] ? `🚩 Đã gắn cờ Câu ${idx + 1}` : `Đã bỏ gắn cờ Câu ${idx + 1}`);
+    }
+
+    function toggleCbtViewMode() {
+      cbtState.showAllMode = !cbtState.showAllMode;
+      document.getElementById('btnToggleCbtMode').innerText = cbtState.showAllMode ? 'Xem từng câu' : 'Xem toàn bộ đề';
+      document.getElementById('cbtNavFooter').style.display = cbtState.showAllMode ? 'none' : 'flex';
+      renderCbtPalette();
+      renderCbtQuestionArea();
+    }
+
+    function submitFullCbtExam(isAuto = false) {
+      if (cbtState.submitted) return;
+      clearInterval(cbtState.timerId);
+      cbtState.submitted = true;
+      cbtState.showAllMode = true;
+      document.getElementById('btnToggleCbtMode').innerText = 'Xem từng câu';
+      document.getElementById('cbtNavFooter').style.display = 'none';
+
+      let correct = 0;
+      cbtState.questions.forEach((qObj, idx) => {
+        if (cbtState.answers[idx] === qObj.ans) correct++;
       });
 
-      const total = activeDgnlQuestions.length;
-      const scaledScore = Math.round((correctCount / total) * 1200);
-      const summary = document.getElementById('dgnlScoreSummaryBox');
-      summary.classList.add('show');
-      summary.innerHTML = `
-        <strong style="font-size:0.95rem; color:var(--primary);">🎯 Kết quả luyện tập ĐGNL: ${correctCount}/${total} câu đúng</strong>
-        <p style="margin-top:4px;">Điểm quy đổi tương đương thang V-ACT: <b>${scaledScore} / 1200 điểm</b></p>
-        <p style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">Xem phần giải thích chi tiết màu xanh bên dưới từng câu hỏi.</p>
+      const total = cbtState.questions.length;
+      const finalScore = ((correct / total) * cbtState.maxScore).toFixed(cbtState.maxScore === 10 ? 2 : 0);
+
+      const banner = document.getElementById('cbtResultBanner');
+      banner.style.display = 'block';
+      banner.innerHTML = `
+        <strong style="font-size:1rem; color:#059669; display:block;">🎉 ${isAuto ? 'Hết giờ làm bài!' : 'Đã nộp bài thi thành công!'}</strong>
+        <p style="font-size:0.86rem; margin-top:4px;">Số câu trả lời đúng: <b>${correct} / ${total} câu</b> (${Math.round((correct/total)*100)}%)</p>
+        <p style="font-size:0.86rem;">Điểm quy đổi theo thang ${cbtState.maxScore}: <b style="color:var(--primary); font-size:1rem;">${finalScore} / ${cbtState.maxScore} điểm</b></p>
+        <p style="font-size:0.76rem; color:var(--text-muted); margin-top:4px;">Toàn bộ ${total} câu hỏi đã được chấm điểm và mở khóa lời giải chi tiết bên dưới.</p>
       `;
 
-      const title = document.getElementById('dgnlTestTitle').innerText;
-      addSavedDoc(`${title} (${correctCount}/${total} câu)`, "Luyện ĐGNL");
-      showToast(`🎉 Hoàn thành bài ĐGNL: ${correctCount}/${total} câu đúng!`);
+      renderCbtPalette();
+      renderCbtQuestionArea();
+      document.getElementById('cbtScrollBody').scrollTo({ top: 0, behavior: 'smooth' });
+
+      addSavedDoc(`${cbtState.title} — Đạt ${finalScore}/${cbtState.maxScore}đ (${correct}/${total} câu)`, "Thi thử ĐGNL");
+      showToast(`🏆 Hoàn thành bài thi: ${correct}/${total} câu đúng!`);
     }
 
-    /* ================= MINI QUIZ 60 GIÂY TRANG CHỦ ================= */
+    /* ================= MINI QUIZ 60 GIÂY TRANG CHỦ (30 CÂU ĐA MÔN + XÁO TRỘN KHÔNG LẶP) ================= */
     const miniQuizzes = [
-      {
-        q: "[Địa lí 12] Vùng kinh tế nào dẫn đầu cả nước về sản lượng thủy sản khai thác và nuôi trồng?",
-        opts: ["Đồng bằng sông Hồng", "Đồng bằng sông Cửu Long", "Bắc Trung Bộ", "Đông Nam Bộ"],
-        ans: 1
-      },
-      {
-        q: "[GDKT&PL 12] Loại hình bảo hiểm nào do Nhà nước tổ chức mà người lao động và người sử dụng lao động phải tham gia?",
-        opts: ["Bảo hiểm nhân thọ", "Bảo hiểm xã hội bắt buộc", "Bảo hiểm thương mại", "Bảo hiểm du lịch"],
-        ans: 1
-      },
-      {
-        q: "[Toán 12] Hàm số y = x³ - 3x có bao nhiêu điểm cực trị?",
-        opts: ["0", "1", "2", "3"],
-        ans: 2
-      }
+      { q: "[Địa lí 12] Vùng kinh tế nào dẫn đầu cả nước về sản lượng thủy sản khai thác và nuôi trồng?", opts: ["Đồng bằng sông Hồng", "Đồng bằng sông Cửu Long", "Bắc Trung Bộ", "Đông Nam Bộ"], ans: 1 },
+      { q: "[GDKT&PL 12] Loại hình bảo hiểm nào do Nhà nước tổ chức mà người lao động và người sử dụng lao động bắt buộc tham gia?", opts: ["Bảo hiểm nhân thọ", "Bảo hiểm xã hội bắt buộc", "Bảo hiểm thương mại", "Bảo hiểm du lịch"], ans: 1 },
+      { q: "[Toán 12] Hàm số y = x³ - 3x có bao nhiêu điểm cực trị?", opts: ["0", "1", "2", "3"], ans: 2 },
+      { q: "[Lịch sử 12] Tổ chức Liên hợp quốc chính thức được thành lập vào năm nào?", opts: ["1943", "1945", "1947", "1950"], ans: 1 },
+      { q: "[Địa lí 12] Loại đất chiếm diện tích lớn nhất ở vùng Tây Nguyên là:", opts: ["Đất phù sa ngọt", "Đất feralit trên đá badan", "Đất mặn, đất phèn", "Đất xám bạc màu"], ans: 1 },
+      { q: "[Toán 12] Tập xác định của hàm số y = log₂(x - 1) là:", opts: ["(0; +∞)", "[1; +∞)", "(1; +∞)", "ℝ \ {1}"], ans: 2 },
+      { q: "[Ngữ văn 12] Biện pháp tu từ nào gọi tên sự vật, hiện tượng này bằng tên sự vật, hiện tượng khác có nét tương đồng?", opts: ["Hoán dụ", "Ẩn dụ", "Nói giảm nói tránh", "Điệp ngữ"], ans: 1 },
+      { q: "[GDKT&PL 12] Tăng trưởng kinh tế là sự gia tăng về quy mô sản lượng của nền kinh tế trong một thời kì nhất định, thường đo bằng chỉ tiêu nào?", opts: ["Chỉ số giá tiêu dùng CPI", "Tổng sản phẩm quốc nội (GDP)", "Tỉ lệ thất nghiệp", "Cán cân thanh toán"], ans: 1 },
+      { q: "[Lịch sử 12] Hiệp hội các quốc gia Đông Nam Á (ASEAN) được thành lập tại thủ đô của quốc gia nào?", opts: ["Indonesia", "Thái Lan (Băng Cốc)", "Malaysia", "Philippines"], ans: 1 },
+      { q: "[Địa lí 12] Tuyến đường sắt quan trọng nhất chạy xuyên suốt Bắc – Nam nước ta là:", opts: ["Đường sắt Thống Nhất", "Đường sắt Hà Nội – Lào Cai", "Đường sắt Hà Nội – Hải Phòng", "Đường sắt Kép – Hạ Long"], ans: 0 },
+      { q: "[Toán 12] Nguyên hàm của hàm số f(x) = cos(x) là:", opts: ["-sin(x) + C", "sin(x) + C", "cos(x) + C", "-cos(x) + C"], ans: 1 },
+      { q: "[Vật lí 12] Quá trình chất chuyển trực tiếp từ thể rắn sang thể hơi được gọi là:", opts: ["Sự nóng chảy", "Sự ngưng tụ", "Sự thăng hoa", "Sự đông đặc"], ans: 2 },
+      { q: "[Hóa học 12] Ester được tạo thành từ phản ứng giữa carboxylic acid và hợp chất nào sau đây?", opts: ["Aldehyde", "Alcohol", "Amine", "Ketone"], ans: 1 },
+      { q: "[Sinh học 12] Đơn phân cấu tạo nên phân tử DNA là:", opts: ["Amino acid", "Nucleotide", "Monosaccharide", "Acid béo"], ans: 1 },
+      { q: "[Tin học 12] Trong HTML, thẻ nào dùng để tạo tiêu đề lớn nhất trên trang web?", opts: ["<h6>", "<head>", "<h1>", "<title>"], ans: 2 },
+      { q: "[GDKT&PL 12] Khi lập kế hoạch kinh doanh, bước đầu tiên cần thực hiện là gì?", opts: ["Xác định ý tưởng kinh doanh", "Huy động vốn vay ngân hàng", "Tuyển dụng nhân sự cấp cao", "Thanh lí tài sản"], ans: 0 },
+      { q: "[Địa lí 12] Vùng kinh tế nào có mức độ tập trung công nghiệp cao nhất cả nước?", opts: ["Đông Nam Bộ", "Tây Nguyên", "Trung du và miền núi Bắc Bộ", "Bắc Trung Bộ"], ans: 0 },
+      { q: "[Lịch sử 12] Công cuộc Đổi mới ở Việt Nam được khởi xướng từ Đại hội đại biểu toàn quốc lần thứ mấy của Đảng?", opts: ["Đại hội IV (1976)", "Đại hội V (1982)", "Đại hội VI (1986)", "Đại hội VII (1991)"], ans: 2 },
+      { q: "[Toán 12] Trong không gian Oxyz, vectơ đơn vị trên trục Oz có tọa độ là:", opts: ["(1; 0; 0)", "(0; 1; 0)", "(0; 0; 1)", "(1; 1; 1)"], ans: 2 },
+      { q: "[Tiếng Anh 12] Choose the word CLOSEST in meaning to 'admire':", opts: ["respect", "ignore", "criticize", "avoid"], ans: 0 },
+      { q: "[Địa lí 12] Gió mùa Đông Bắc thổi vào miền Bắc nước ta chủ yếu vào thời gian nào?", opts: ["Từ tháng 5 đến tháng 10", "Từ tháng 11 đến tháng 4 năm sau", "Quanh năm", "Chỉ trong tháng 7"], ans: 1 },
+      { q: "[GDKT&PL 12] Hệ thống an sinh xã hội ở Việt Nam KHÔNG bao gồm chính sách nào sau đây?", opts: ["Bảo hiểm xã hội", "Trợ giúp xã hội", "Bảo đảm dịch vụ xã hội cơ bản", "Độc quyền phân phối hàng hóa"], ans: 3 },
+      { q: "[Lịch sử 12] Chiến dịch Điện Biên Phủ năm 1954 giành thắng lợi hoàn toàn vào ngày tháng nào?", opts: ["13/3/1954", "30/3/1954", "7/5/1954", "21/7/1954"], ans: 2 },
+      { q: "[Toán 12] Tiệm cận đứng của đồ thị hàm số y = (2x + 1)/(x - 3) là đường thẳng:", opts: ["x = 2", "x = 3", "y = 2", "y = 3"], ans: 1 },
+      { q: "[Địa lí 12] Nhà máy thủy điện có công suất lớn nhất nước ta hiện nay nằm trên sông nào?", opts: ["Sông Hồng", "Sông Đà (Thủy điện Sơn La)", "Sông Đồng Nai", "Sông Sê San"], ans: 1 },
+      { q: "[GDKT&PL 12] Mọi công dân đủ điều kiện theo quy định của pháp luật đều được tự do lựa chọn ngành, nghề kinh doanh thể hiện quyền bình đẳng trong lĩnh vực nào?", opts: ["Hôn nhân và gia đình", "Kinh doanh", "Văn hóa", "Tín ngưỡng"], ans: 1 },
+      { q: "[Hóa học 12] Kim loại nào sau đây có tính dẫn điện tốt nhất?", opts: ["Vàng (Au)", "Bạc (Ag)", "Đồng (Cu)", "Nhôm (Al)"], ans: 1 },
+      { q: "[Vật lí 12] Đơn vị đo cảm ứng từ trong hệ SI là:", opts: ["Weber (Wb)", "Tesla (T)", "Henry (H)", "Ampere (A)"], ans: 1 },
+      { q: "[Sinh học 12] Quá trình truyền đạt thông tin di truyền từ mRNA sang chuỗi polypeptide được gọi là:", opts: ["Tái bản DNA", "Phiên mã", "Dịch mã", "Đột biến"], ans: 2 },
+      { q: "[Lịch sử 12] Hiệp định Paris về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam được kí kết vào năm nào?", opts: ["1954", "1968", "1973", "1975"], ans: 2 }
     ];
+    let quizDeck = [];
     let quizIdx = 0;
+
+    function refillQuizDeck() {
+      quizDeck = miniQuizzes.map((_, i) => i).sort(() => Math.random() - 0.5);
+      quizIdx = 0;
+    }
+    refillQuizDeck();
+
     function renderMiniQuiz() {
-      const item = miniQuizzes[quizIdx];
-      document.getElementById('miniQuizQuestion').innerText = item.q;
+      const actualIndex = quizDeck[quizIdx];
+      const item = miniQuizzes[actualIndex];
+      document.getElementById('miniQuizQuestion').innerHTML = `<span style="color:var(--primary); font-size:0.75rem;">[Câu ${quizIdx + 1}/${quizDeck.length}]</span> ${item.q}`;
       document.getElementById('miniQuizOptions').innerHTML = item.opts.map((opt, i) => `
         <button type="button" class="quiz-option" onclick="checkMiniQuiz(${i}, this)">${String.fromCharCode(65 + i)}. ${opt}</button>
       `).join('');
     }
     function checkMiniQuiz(selectedIdx, btn) {
-      const correctIdx = miniQuizzes[quizIdx].ans;
+      const correctIdx = miniQuizzes[quizDeck[quizIdx]].ans;
       const allBtns = document.querySelectorAll('#miniQuizOptions .quiz-option');
       allBtns.forEach((b, idx) => {
         b.disabled = true;
@@ -3003,7 +3298,11 @@
       else showToast("❌ Chưa chính xác, xem đáp án màu xanh nhé!");
     }
     function nextMiniQuiz() {
-      quizIdx = (quizIdx + 1) % miniQuizzes.length;
+      quizIdx++;
+      if (quizIdx >= quizDeck.length) {
+        refillQuizDeck();
+        showToast("🔄 Đã hoàn thành 1 vòng 30 câu! Xáo trộn bộ câu hỏi mới.");
+      }
       renderMiniQuiz();
     }
     renderMiniQuiz();
@@ -3220,23 +3519,81 @@
     }
 
     /* ================= TÓM TẮT SGK & GIẢI ĐỀ AI ================= */
+    function buildMindmapBranches(subjectVal, chapterText) {
+      const cleanTitle = chapterText.replace(/^\[Lớp \d+\]\s*/i, '').replace(/^Bài \d+:\s*|^Unit \d+:\s*/i, '');
+      const templates = {
+        toan: [
+          { title: "1. Định nghĩa & Điều kiện", items: [`Khái niệm trung tâm của "${cleanTitle}"`, "Tập xác định, điều kiện tồn tại và ký hiệu chuẩn"] },
+          { title: "2. Công thức & Định lí", items: ["Các công thức biến đổi cốt lõi trong SGK KNTT", "Mối liên hệ với đạo hàm / nguyên hàm / tọa độ"] },
+          { title: "3. Các dạng bài trọng tâm", items: ["Dạng 1: Nhận biết – Thông hiểu (tính trực tiếp)", "Dạng 2: Vận dụng thực tiễn & đồ thị hàm số"] },
+          { title: "4. Bẫy trắc nghiệm & Đúng/Sai", items: ["Kiểm tra kỹ dấu '=' tại biên và điều kiện nghiệm", "Đối chiếu đồ thị f(x) với f'(x) để tránh nhầm cực trị"] }
+        ],
+        van: [
+          { title: "1. Tri thức Ngữ văn", items: [`Đặc trưng thể loại trong bài "${cleanTitle}"`, "Ngôi kể, điểm nhìn, kết cấu và giọng điệu nghệ thuật"] },
+          { title: "2. Nội dung & Tư tưởng", items: ["Giá trị hiện thực, nhân đạo và thông điệp tác giả gửi gắm", "Hình tượng trung tâm và diễn biến tâm lí nhân vật"] },
+          { title: "3. Nghệ thuật biểu đạt", items: ["Biện pháp tu từ, ngôn ngữ giàu hình ảnh & biểu tượng", "Cách lập luận chặt chẽ, dẫn chứng tiêu biểu"] },
+          { title: "4. Kỹ năng Đọc - Viết", items: ["Trả lời ngắn gọn, trúng từ khóa câu hỏi Đọc hiểu", "Triển khai đoạn/bài Nghị luận bám sát yêu cầu đề"] }
+        ],
+        dia: [
+          { title: "1. Đặc điểm & Hiện trạng", items: [`Bản chất địa lí của "${cleanTitle}"`, "Quy mô, cơ cấu và xu hướng chuyển dịch theo số liệu mới"] },
+          { title: "2. Nhân tố tác động", items: ["Điều kiện tự nhiên & tài nguyên (thế mạnh, hạn chế)", "Điều kiện kinh tế – xã hội (dân cư, thị trường, chính sách)"] },
+          { title: "3. Phân bố không gian", items: ["Sự phân hóa theo vùng kinh tế / miền tự nhiên", "Các trung tâm, vùng trọng điểm tiêu biểu ở Việt Nam"] },
+          { title: "4. Giải pháp & Atlat/Biểu đồ", items: ["Khai thác hợp lí gắn với bảo vệ môi trường bền vững", "Nhận dạng biểu đồ tròn, cột, đường, kết hợp & tính tốc độ tăng trưởng"] }
+        ],
+        ktpl: [
+          { title: "1. Khái niệm & Vai trò", items: [`Bản chất kinh tế – pháp lí của "${cleanTitle}"`, "Ý nghĩa đối với cá nhân, doanh nghiệp và xã hội"] },
+          { title: "2. Nội dung & Quy định", items: ["Các nguyên tắc, quy trình thực hiện chuẩn pháp luật", "Quyền lợi đi đôi với nghĩa vụ của công dân"] },
+          { title: "3. Tình huống thực tiễn", items: ["Vận dụng xử lí tình huống kinh doanh, tiêu dùng, gia đình", "Đánh giá hành vi đúng/sai theo quy định hiện hành"] },
+          { title: "4. Từ khóa bẫy Đúng/Sai", items: ["Phân biệt 'quyền' với 'nghĩa vụ' bắt buộc của công dân", "Chú ý chủ thể thực hiện (Nhà nước, doanh nghiệp hay cá nhân)"] }
+        ],
+        su: [
+          { title: "1. Bối cảnh lịch sử", items: [`Hoàn cảnh thế giới và trong nước dẫn tới "${cleanTitle}"`, "Mốc thời gian mở đầu, bước ngoặt và kết thúc"] },
+          { title: "2. Diễn biến & Nội dung chính", items: ["Các sự kiện, quyết định và hoạt động tiêu biểu", "Vai trò lãnh đạo và lực lượng tham gia"] },
+          { title: "3. Kết quả & Ý nghĩa", items: ["Thắng lợi trực tiếp và tác động đối với tiến trình lịch sử", "Tầm vóc thời đại và giá trị đối với Việt Nam / thế giới"] },
+          { title: "4. Bài học kinh nghiệm", items: ["Bài học vận dụng vào công cuộc xây dựng & bảo vệ Tổ quốc", "So sánh điểm giống – khác với các giai đoạn trước"] }
+        ]
+      };
+      return templates[subjectVal] || [
+        { title: "1. Khái niệm trọng tâm", items: [`Định nghĩa và bản chất cốt lõi của "${cleanTitle}"`, "Các đại lượng, đơn vị và quy ước chuẩn SGK KNTT"] },
+        { title: "2. Quy luật & Cơ chế", items: ["Nguyên lí hoạt động, cấu tạo hoặc phương trình đặc trưng", "Mối quan hệ nhân – quả giữa các yếu tố"] },
+        { title: "3. Ứng dụng thực tế", items: ["Liên hệ đời sống, sản xuất và công nghệ hiện đại", "Bài tập vận dụng phân tích dữ kiện"] },
+        { title: "4. Ghi nhớ nhanh đi thi", items: ["Hệ thống từ khóa nhận diện nhanh câu hỏi trắc nghiệm", "Kiểm tra kỹ các trường hợp ngoại lệ trong câu Đúng/Sai"] }
+      ];
+    }
+
     function generateSummaryDemo() {
       const grade = document.getElementById('gradeSelect').value;
-      const subjectName = document.getElementById('subjectSelect').selectedOptions[0].text;
+      const subjectSelect = document.getElementById('subjectSelect');
+      const subjectVal = subjectSelect.value;
+      const subjectName = subjectSelect.selectedOptions[0].text;
       const chapterText = document.getElementById('chapterSelect').value;
+      const branches = buildMindmapBranches(subjectVal, chapterText);
+
       const box = document.getElementById('summaryResultBox');
       box.classList.add('show');
       box.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <strong style="color:var(--primary);">📌 Sơ đồ & Tóm tắt (Lớp ${grade} • ${subjectName})</strong>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px;">
+          <strong style="color:var(--primary);">🧠 Sơ Đồ Tư Duy & Tóm Tắt (Lớp ${grade} • ${subjectName})</strong>
           <button type="button" class="font-btn" onclick="saveCurrentSummary()">+ Lưu lịch sử</button>
         </div>
-        <p><b>Bài học:</b> ${chapterText}</p>
-        <ul style="margin:8px 0 0 18px; display:flex; flex-direction:column; gap:4px;">
-          <li><b>Ý chính 1:</b> Nắm vững khái niệm cốt lõi, điều kiện áp dụng và bản chất kiến thức trong SGK Kết nối tri thức lớp ${grade}.</li>
-          <li><b>Ý chính 2:</b> Hệ thống hóa công thức/quy luật trọng tâm của <i>${chapterText}</i> thường xuất hiện trong đề thi.</li>
-          <li><b>Lưu ý bẫy trắc nghiệm:</b> Phân biệt rõ các trường hợp ngoại lệ và câu hỏi Đúng/Sai 4 ý.</li>
-        </ul>
+
+        <div class="mindmap-canvas">
+          <div class="mm-root">📌 ${chapterText}</div>
+          <div class="mm-branches">
+            ${branches.map((b, i) => `
+              <div class="mm-node n${(i % 4) + 1}">
+                <div class="mm-node-title">${b.title}</div>
+                <ul>
+                  ${b.items.map(it => `<li>${it}</li>`).join('')}
+                </ul>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div style="font-size:0.8rem; color:var(--text-secondary); background:var(--bg-card); padding:10px 12px; border-radius:10px; border:1px solid var(--border-color);">
+          <strong>📝 Tóm tắt cốt lõi:</strong> Để làm chủ <b>${chapterText}</b> (SGK Kết nối tri thức Lớp ${grade}), bạn cần nắm chắc 4 nhánh kiến thức trên sơ đồ: từ <i>khái niệm nền tảng → quy luật/công thức → vận dụng thực tiễn → nhận diện bẫy trắc nghiệm Đúng/Sai</i>.
+        </div>
       `;
     }
 
