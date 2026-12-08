@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>EduCare AI 360° — Nền Tảng Học Tập Thông Minh KNTT 10–11–12</title>
+  <title>EduCare AI 360° — Trợ Lý Học Tập KNTT 10–11–12</title>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,6 +74,38 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
+    /* ================= TOAST THÔNG BÁO MỀM (KHÔNG DÙNG ALERT) ================= */
+    .toast-banner {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      z-index: 3000;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      max-width: 92vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     /* ================= TOP NAVBAR 1 DÒNG ================= */
     .top-navbar {
       position: sticky;
@@ -96,6 +128,7 @@
       align-items: center;
       gap: 7px;
       min-width: 0;
+      cursor: pointer;
     }
 
     .brand-icon {
@@ -110,7 +143,7 @@
     }
 
     .brand-title {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 800;
       white-space: nowrap;
       display: flex;
@@ -119,7 +152,7 @@
     }
 
     .badge-360 {
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       font-weight: 700;
       padding: 1px 5px;
       border-radius: 5px;
@@ -138,19 +171,32 @@
     .btn-account-pill {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      background: rgba(255, 255, 255, 0.1);
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.12);
       color: #f8fafc;
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 999px;
-      padding: 5px 10px;
+      padding: 3px 9px 3px 4px;
       font-size: 0.72rem;
       font-weight: 600;
       cursor: pointer;
-      max-width: 112px;
+      max-width: 118px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+    }
+
+    .nav-avatar-mini {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #3b82f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
     }
 
     .btn-pro-pill {
@@ -204,7 +250,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ================= VOICE BAR ================= */
+    /* ================= POMODORO & GIỌNG NÓI RẢNH TAY ================= */
     .voice-bar {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -214,7 +260,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .voice-info {
@@ -236,13 +282,25 @@
       flex-shrink: 0;
     }
 
+    .voice-pulse.listening {
+      animation: pulseRing 1.2s infinite;
+      background: #dc2626;
+      color: #fff;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5); }
+      70% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+
     .voice-text h4 {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
     }
 
     .voice-text p {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       color: var(--text-muted);
     }
 
@@ -254,12 +312,14 @@
     }
 
     .timer-badge {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 4px 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 5px 9px;
       border-radius: 8px;
       background: #fef3c7;
       color: #b45309;
+      cursor: pointer;
+      user-select: none;
     }
 
     .btn-mic {
@@ -267,13 +327,13 @@
       color: #fff;
       border: none;
       border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 0.75rem;
+      padding: 7px 10px;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    /* ================= HERO DASHBOARD ================= */
+    /* ================= HERO DASHBOARD + ĐẾM NGƯỢC THI THPT ================= */
     .hero-dashboard {
       background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #4f46e5 100%);
       border-radius: var(--radius-lg);
@@ -282,16 +342,45 @@
       box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.35);
     }
 
+    .hero-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
     .plan-tag {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 700;
       background: rgba(255, 255, 255, 0.18);
       padding: 3px 9px;
       border-radius: 999px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
+    }
+
+    .countdown-pill {
+      background: rgba(15, 23, 42, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 11px;
+      padding: 6px 10px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .countdown-pill strong {
+      display: block;
+      font-size: 0.95rem;
+      color: #fde047;
+      line-height: 1.1;
+    }
+
+    .countdown-pill span {
+      font-size: 0.64rem;
+      color: #dbeafe;
     }
 
     .hero-title {
@@ -300,7 +389,7 @@
     }
 
     .hero-sub {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: #dbeafe;
       margin-top: 2px;
       margin-bottom: 12px;
@@ -323,7 +412,7 @@
 
     .stat-num {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
       display: block;
     }
@@ -459,7 +548,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
     }
 
@@ -500,14 +589,14 @@
       border: 1px solid var(--border-color);
       background: var(--bg-subtle);
       color: var(--text-primary);
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 600;
       font-family: inherit;
       outline: none;
     }
 
     .form-textarea {
-      min-height: 95px;
+      min-height: 92px;
       resize: vertical;
       font-weight: 500;
     }
@@ -519,7 +608,7 @@
       border-radius: 12px;
       background: linear-gradient(135deg, #2563eb, #4f46e5);
       color: #ffffff;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -544,6 +633,42 @@
       display: block;
     }
 
+    /* ================= FLASHCARD GHI NHỚ NHANH ================= */
+    .flashcard-box {
+      background: linear-gradient(135deg, #f8fafc, #eff6ff);
+      border: 1.5px dashed #93c5fd;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease;
+    }
+
+    body.dark-mode .flashcard-box {
+      background: linear-gradient(135deg, #1e293b, #172554);
+      border-color: #3b82f6;
+    }
+
+    .flashcard-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .flashcard-content {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
     /* ================= PRO SHOWCASE ================= */
     .pro-showcase {
       background: linear-gradient(145deg, #0f172a, #1e293b);
@@ -561,7 +686,7 @@
     }
 
     .pro-showcase-head h3 {
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -650,6 +775,59 @@
       gap: 10px;
     }
 
+    /* ================= AVATAR PICKER ================= */
+    .avatar-preview-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .avatar-circle-lg {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 3px solid var(--primary);
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      overflow: hidden;
+    }
+
+    .avatar-circle-lg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .animal-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .animal-btn {
+      height: 42px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-subtle);
+      font-size: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .animal-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      transform: scale(1.06);
+    }
+
     /* ================= BOTTOM NAVIGATION ================= */
     .bottom-nav {
       position: fixed;
@@ -708,7 +886,7 @@
       color: var(--text-primary);
       border-radius: 22px 22px 0 0;
       padding: 20px 18px 28px;
-      max-height: 88vh;
+      max-height: 90vh;
       overflow-y: auto;
       animation: slideUp 0.22s ease;
     }
@@ -752,6 +930,7 @@
       color: var(--text-primary);
       font-weight: 700;
       cursor: pointer;
+      font-size: 0.78rem;
     }
 
     .pricing-cards {
@@ -823,6 +1002,9 @@
 </head>
 <body>
 
+  <!-- TOAST THÔNG BÁO MỀM GỌN -->
+  <div id="toastBanner" class="toast-banner"></div>
+
   <!-- ================= THANH CÔNG CỤ 1 DÒNG DUY NHẤT ================= -->
   <header class="top-navbar">
     <div class="brand-group" onclick="switchTab('tab-hocbai')">
@@ -836,8 +1018,8 @@
 
     <div class="nav-controls">
       <button class="btn-account-pill" id="headerAccountBtn" onclick="openModal('authModal')">
-        <i data-lucide="user-circle" size="14"></i>
-        <span id="headerUserName">Đăng nhập</span>
+        <span class="nav-avatar-mini" id="headerAvatarMini">🦊</span>
+        <span id="headerUserName">Tài khoản</span>
       </button>
       <button class="btn-pro-pill" onclick="openModal('proModal')">
         <i data-lucide="crown" size="13"></i>
@@ -855,26 +1037,34 @@
     <div id="tab-hocbai" class="tab-view active">
       <section class="voice-bar">
         <div class="voice-info">
-          <div class="voice-pulse">
+          <div class="voice-pulse" id="voicePulseIcon">
             <i data-lucide="mic" size="17"></i>
           </div>
           <div class="voice-text">
-            <h4>Giọng nói Rảnh tay</h4>
-            <p>"Học bài", "Giải đề", "Gia sư", "Thư viện"...</p>
+            <h4>Học tập Rảnh tay & Pomodoro</h4>
+            <p id="voiceStatusText">Bấm đồng hồ để đếm ngược 25p học tập</p>
           </div>
         </div>
         <div class="voice-actions">
-          <span class="timer-badge" id="pomodoroTimer">25:00</span>
-          <button class="btn-mic" onclick="startVoiceDemo()">Nói lệnh</button>
+          <span class="timer-badge" id="pomodoroTimer" onclick="togglePomodoro()" title="Bấm để bắt đầu/tạm dừng">25:00</span>
+          <button class="btn-mic" onclick="toggleVoiceCommand()">Nói lệnh</button>
         </div>
       </section>
 
       <section class="hero-dashboard">
-        <span class="plan-tag" id="userPlanBadge">
-          <i data-lucide="sparkles" size="12"></i> Bản Trải Nghiệm Mở Full Tính Năng
-        </span>
-        <h2 class="hero-title" id="welcomeBannerTitle">Lộ trình Ôn thi THPT 2027</h2>
-        <p class="hero-sub">Chương trình Kết nối tri thức 10–11–12 đầy đủ các môn</p>
+        <div class="hero-top-row">
+          <div>
+            <span class="plan-tag" id="userPlanBadge">
+              <i data-lucide="sparkles" size="12"></i> EduCare Plus • Đã mở toàn bộ công cụ
+            </span>
+            <h2 class="hero-title" id="welcomeBannerTitle">Chinh phục kỳ thi THPT 2027</h2>
+          </div>
+          <div class="countdown-pill">
+            <strong id="examDaysLeft">185 ngày</strong>
+            <span>đến thi TN THPT</span>
+          </div>
+        </div>
+        <p class="hero-sub">Hệ thống ôn luyện chuẩn SGK Kết nối tri thức 10–11–12</p>
 
         <div class="stats-grid">
           <div class="stat-box">
@@ -886,7 +1076,7 @@
             <span class="stat-label">Câu đã luyện</span>
           </div>
           <div class="stat-box">
-            <span class="stat-num" id="statStreakCount">1 ngày</span>
+            <span class="stat-num" id="statStreakCount">5 ngày</span>
             <span class="stat-label">Chuỗi học tập</span>
           </div>
         </div>
@@ -900,16 +1090,16 @@
             <div class="progress-fill" id="todayProgressBar"></div>
           </div>
           <div class="quota-footer">
-            <span>Chế độ dùng thử: <b>Mở toàn bộ công cụ</b></span>
-            <span class="quota-link" onclick="openModal('proModal')">Xem bảng giá Pro →</span>
+            <span>Quyền lợi: <b>Trải nghiệm không giới hạn</b></span>
+            <span class="quota-link" onclick="openModal('proModal')">Gói EduCare Pro →</span>
           </div>
         </div>
       </section>
 
-      <!-- 4 CÔNG CỤ NHANH (BẤM ĐƯỢC TRỰC TIẾP) -->
+      <!-- 4 CÔNG CỤ NHANH -->
       <section class="quick-grid">
         <div class="quick-card" onclick="openMindmapTool()">
-          <span class="pro-corner">FREE+</span>
+          <span class="pro-corner">MỚI</span>
           <div class="quick-icon ic-purple">
             <i data-lucide="network" size="20"></i>
           </div>
@@ -917,7 +1107,7 @@
         </div>
 
         <div class="quick-card" onclick="switchTab('tab-giaide')">
-          <span class="pro-corner">FREE+</span>
+          <span class="pro-corner">AI</span>
           <div class="quick-icon ic-amber">
             <i data-lucide="zap" size="20"></i>
           </div>
@@ -925,7 +1115,7 @@
         </div>
 
         <div class="quick-card" onclick="switchTab('tab-giasu')">
-          <span class="pro-corner gold">PRO DEMO</span>
+          <span class="pro-corner gold">PRO</span>
           <div class="quick-icon ic-blue">
             <i data-lucide="bot" size="20"></i>
           </div>
@@ -940,7 +1130,7 @@
         </div>
       </section>
 
-      <!-- KHỐI TÓM TẮT SGK ĐẦY ĐỦ MỌI MÔN -->
+      <!-- KHỐI TÓM TẮT SGK ĐẦY ĐỦ MỌI MÔN (CÓ TÁCH CÔNG NGHỆ NÔNG NGHIỆP & CÔNG NGHIỆP) -->
       <section class="card-panel" id="sgkPanel">
         <div class="panel-header">
           <div class="panel-title">
@@ -961,7 +1151,7 @@
             </select>
           </div>
           <div>
-            <label class="form-label">2. Môn học (Đầy đủ KNTT)</label>
+            <label class="form-label">2. Môn học (KNTT)</label>
             <select class="form-select" id="subjectSelect" onchange="updateChapters()">
               <option value="toan" selected>Toán học</option>
               <option value="van">Ngữ văn</option>
@@ -973,14 +1163,15 @@
               <option value="dia">Địa lí</option>
               <option value="ktpl">GD Kinh tế & Pháp luật</option>
               <option value="tin">Tin học</option>
-              <option value="congnghe">Công nghệ</option>
+              <option value="cn_congnghiep">Công nghệ (Công nghiệp)</option>
+              <option value="cn_nongnghiep">Công nghệ (Nông nghiệp)</option>
               <option value="gdqp">GD Quốc phòng & An ninh</option>
             </select>
           </div>
         </div>
 
         <div class="form-group">
-          <label class="form-label">3. Chương / Chuyên đề chuẩn 2026</label>
+          <label class="form-label">3. Chương / Chuyên đề trọng tâm</label>
           <select class="form-select" id="chapterSelect"></select>
         </div>
 
@@ -992,11 +1183,26 @@
         <div class="result-box" id="summaryResultBox"></div>
       </section>
 
-      <!-- KHU VỰC DEMO GÓI PRO CHO GIÁM KHẢO -->
+      <!-- TÍNH NĂNG MỚI: FLASHCARD GHI NHỚ NHANH -->
+      <section class="card-panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="panel-title-icon"><i data-lucide="layers" size="18"></i></div>
+            <span>Thẻ Ghi Nhớ Nhanh (Flashcard)</span>
+          </div>
+          <button class="font-btn" onclick="nextFlashcard()">Thẻ tiếp theo →</button>
+        </div>
+        <div class="flashcard-box" onclick="flipFlashcard()">
+          <span class="flashcard-tag" id="fcSideTag">CÂU HỎI ÔN TẬP (BẤM ĐỂ LẬT)</span>
+          <div class="flashcard-content" id="fcText">Công thức tính tốc độ tăng trưởng kinh tế (GDP) hàng năm là gì?</div>
+        </div>
+      </section>
+
+      <!-- KHU VỰC GÓI PRO -->
       <section class="pro-showcase">
         <div class="pro-showcase-head">
-          <h3><i data-lucide="crown" size="18"></i> Mô hình Thương mại EduCare Pro</h3>
-          <span style="font-size:0.7rem; color:#94a3b8;">Bản trình diễn</span>
+          <h3><i data-lucide="crown" size="18"></i> Nâng cấp EduCare Pro</h3>
+          <span style="font-size:0.7rem; color:#94a3b8;">Gói học tập toàn diện</span>
         </div>
         <div class="pro-feature-list">
           <div class="pro-feat-item">
@@ -1017,7 +1223,7 @@
           </div>
         </div>
         <button class="btn-gold-full" onclick="openModal('proModal')">
-          <span>Xem bảng giá & Quyền lợi Pro (Demo)</span>
+          <span>Khám phá quyền lợi & Bảng giá Pro</span>
           <i data-lucide="arrow-right" size="16"></i>
         </button>
       </section>
@@ -1045,12 +1251,13 @@
             <option>Địa lí</option>
             <option>GD Kinh tế & Pháp luật</option>
             <option>Tin học</option>
-            <option>Công nghệ</option>
+            <option>Công nghệ (Công nghiệp)</option>
+            <option>Công nghệ (Nông nghiệp)</option>
           </select>
         </div>
         <div class="form-group">
           <label class="form-label">Nhập câu hỏi trắc nghiệm, đúng/sai hoặc đề tự luận</label>
-          <textarea class="form-textarea" id="examPromptInput" placeholder="Ví dụ: Cho hàm số y = x^3 - 3x + 2. Tìm giá trị cực đại của hàm số..."></textarea>
+          <textarea class="form-textarea" id="examPromptInput" placeholder="Dán câu hỏi hoặc đề bài tại đây để AI phân tích từng bước..."></textarea>
         </div>
         <button class="btn-primary-full" onclick="solveExamDemo()">
           <i data-lucide="cpu" size="18"></i>
@@ -1066,33 +1273,30 @@
         <div class="panel-header">
           <div class="panel-title">
             <div class="panel-title-icon"><i data-lucide="bot" size="18"></i></div>
-            <span>Gia Sư AI 1-1 (Đang mở trải nghiệm)</span>
+            <span>Gia Sư AI 1-1 Thông Minh</span>
           </div>
         </div>
         <div class="chat-box" id="tutorChatBox">
           <div class="chat-msg ai">
-            Chào bạn! Mình là Gia sư EduCare AI. Bạn đang cần ôn tập kiến thức hay giải bài tập môn nào trong chương trình Kết nối tri thức 10–11–12?
+            Chào bạn! Mình là Gia sư EduCare AI. Bạn đang gặp khó khăn ở bài tập hay chuyên đề nào trong bộ SGK Kết nối tri thức? Cứ nhắn cho mình nhé!
           </div>
         </div>
         <div style="display:flex; gap:8px;">
-          <input type="text" class="form-input" id="tutorInput" placeholder="Nhập câu hỏi cho gia sư AI..." onkeypress="if(event.key==='Enter') sendTutorMsg()">
+          <input type="text" class="form-input" id="tutorInput" placeholder="Hỏi bài hoặc nhờ giải thích khái niệm..." onkeypress="if(event.key==='Enter') sendTutorMsg()">
           <button class="btn-primary-full" style="width:auto; padding:0 16px;" onclick="sendTutorMsg()">Gửi</button>
         </div>
       </section>
     </div>
 
-    <!-- ================= VIEW 4: KẾT QUẢ & THỐNG KÊ ================= -->
+    <!-- ================= VIEW 4: KẾT QUẢ & GHI CHÚ MỤC TIÊU ================= -->
     <div id="tab-ketqua" class="tab-view">
       <section class="card-panel">
         <div class="panel-header">
           <div class="panel-title">
             <div class="panel-title-icon"><i data-lucide="bar-chart-3" size="18"></i></div>
-            <span>Phân Tích Năng Lực Học Tập</span>
+            <span>Phân Tích Năng Lực & Mục Tiêu Điểm</span>
           </div>
         </div>
-        <p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:12px;">
-          Hệ thống tự động ghi nhận tiến độ luyện đề và lưu trữ theo tài khoản cá nhân của bạn.
-        </p>
         <div class="saved-item">
           <div>
             <strong>Toán học 12 — Ứng dụng đạo hàm</strong>
@@ -1109,10 +1313,10 @@
         </div>
         <div class="saved-item">
           <div>
-            <strong>GD Kinh tế & Pháp luật 12</strong>
-            <p style="font-size:0.75rem; color:var(--text-muted);">Độ chính xác: 80% (16/20 câu)</p>
+            <strong>Công nghệ Nông nghiệp 12 — Lâm nghiệp & Thủy sản</strong>
+            <p style="font-size:0.75rem; color:var(--text-muted);">Độ chính xác: 88% (22/25 câu)</p>
           </div>
-          <span style="color:#2563eb; font-weight:800; font-size:0.8rem;">Khá</span>
+          <span style="color:#2563eb; font-weight:800; font-size:0.8rem;">Tốt</span>
         </div>
       </section>
     </div>
@@ -1156,12 +1360,39 @@
     </button>
   </nav>
 
-  <!-- ================= MODAL ĐĂNG KÝ / ĐĂNG NHẬP TÀI KHOẢN ================= -->
+  <!-- ================= MODAL TÀI KHOẢN + CHỌN AVATAR TỪ MÁY / CON VẬT HOẠT HÌNH ================= -->
   <div class="overlay" id="authModal" onclick="closeModalOnBackdrop(event, 'authModal')">
     <div class="sheet-modal">
       <div class="sheet-header">
-        <h3>👤 Tài khoản Học tập EduCare</h3>
+        <h3>👤 Hồ sơ Học tập EduCare</h3>
         <button class="btn-close" onclick="closeModal('authModal')">✕</button>
+      </div>
+
+      <!-- KHU VỰC CHỌN AVATAR -->
+      <div class="avatar-preview-wrap">
+        <div class="avatar-circle-lg" id="avatarPreviewBox">🦊</div>
+        <label class="font-btn" style="cursor:pointer; display:inline-flex; align-items:center; gap:5px;">
+          <i data-lucide="image-plus" size="15"></i>
+          <span>Tải ảnh đại diện từ máy</span>
+          <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event)">
+        </label>
+        <div style="width:100%;">
+          <span class="form-label" style="text-align:center; margin-top:4px;">Hoặc chọn linh vật học tập:</span>
+          <div class="animal-grid" id="animalAvatarGrid">
+            <button type="button" class="animal-btn selected" onclick="selectAnimalAvatar('🦊', this)">🦊</button>
+            <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐱', this)">🐱</button>
+            <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐶', this)">🐶</button>
+            <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐼', this)">🐼</button>
+            <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐰', this)">🐰</button>
+            <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🦉', this)">🦉</button>
+            <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🦁', this)">🦁</button>
+            <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐨', this)">🐨</button>
+            <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐧', this)">🐧</button>
+            <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐸', this)">🐸</button>
+            <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🦄', this)">🦄</button>
+            <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐯', this)">🐯</button>
+          </div>
+        </div>
       </div>
 
       <div id="loggedOutSection">
@@ -1172,18 +1403,19 @@
 
         <div class="form-group" id="nameInputGroup">
           <label class="form-label">Họ và tên học sinh</label>
-          <input type="text" class="form-input" id="regFullName" placeholder="Ví dụ: Phạm Tuấn Anh">
+          <input type="text" class="form-input" id="regFullName" placeholder="Nhập họ tên của bạn...">
         </div>
 
         <div class="form-group">
           <label class="form-label">Email hoặc Tên đăng nhập</label>
-          <input type="text" class="form-input" id="authEmail" placeholder="nhapemail@gmail.com">
+          <input type="text" class="form-input" id="authEmail" placeholder="hocsinh@gmail.com">
         </div>
 
         <div class="form-group" id="gradeRegGroup">
-          <label class="form-label">Khối lớp đang học</label>
+          <label class="form-label">Khối lớp & Tổ hợp</label>
           <select class="form-select" id="regGrade">
-            <option value="Lớp 12">Lớp 12 (Ôn thi THPT)</option>
+            <option value="Lớp 12 • KHXH">Lớp 12 — Tổ hợp Khoa học Xã hội</option>
+            <option value="Lớp 12 • KHTN">Lớp 12 — Tổ hợp Khoa học Tự nhiên</option>
             <option value="Lớp 11">Lớp 11</option>
             <option value="Lớp 10">Lớp 10</option>
           </select>
@@ -1195,21 +1427,19 @@
         </div>
 
         <button class="btn-primary-full" onclick="handleAuthSubmit()">
-          <span id="authSubmitText">Tạo Tài Khoản & Lưu Lịch Sử</span>
+          <span id="authSubmitText">Lưu Hồ Sơ & Tạo Tài Khoản</span>
         </button>
       </div>
 
       <div id="loggedInSection" style="display:none;">
         <div class="saved-item" style="flex-direction:column; align-items:flex-start;">
           <strong id="profileDisplayName" style="font-size:1rem;">Học sinh EduCare</strong>
-          <span id="profileDisplayMeta" style="font-size:0.8rem; color:var(--text-muted);">Lớp 12 • Gói Trải Nghiệm Full</span>
+          <span id="profileDisplayMeta" style="font-size:0.8rem; color:var(--text-muted);">Lớp 12</span>
         </div>
-        <p style="font-size:0.8rem; color:var(--text-secondary); margin:10px 0 14px;">
-          Toàn bộ tóm tắt SGK, đề đã giải và lịch sử hỏi Gia sư AI được tự động lưu vào trình duyệt của tài khoản này.
-        </p>
-        <button class="btn-primary-full" style="background:#dc2626;" onclick="handleLogout()">
-          Đăng xuất tài khoản
-        </button>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
+          <button class="btn-primary-full" onclick="saveAvatarOnly()">Cập nhật Avatar</button>
+          <button class="btn-primary-full" style="background:#dc2626;" onclick="handleLogout()">Đăng xuất</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1235,7 +1465,7 @@
       <div class="setting-row">
         <div>
           <strong>Chế độ ban đêm (Dark Mode)</strong>
-          <p style="font-size:0.75rem; color:var(--text-muted);">Giao diện tối dịu mắt</p>
+          <p style="font-size:0.75rem; color:var(--text-muted);">Giao diện tối dịu mắt khi học khuya</p>
         </div>
         <button class="font-btn" onclick="toggleDarkMode()">Bật / Tắt</button>
       </div>
@@ -1249,25 +1479,25 @@
     </div>
   </div>
 
-  <!-- ================= MODAL BẢNG GIÁ PRO (DEMO GIÁM KHẢO) ================= -->
+  <!-- ================= MODAL BẢNG GIÁ PRO ================= -->
   <div class="overlay" id="proModal" onclick="closeModalOnBackdrop(event, 'proModal')">
     <div class="sheet-modal">
       <div class="sheet-header">
-        <h3>👑 Hệ Sinh Thái EduCare AI Pro</h3>
+        <h3>👑 Gói Thành Viên EduCare AI Pro</h3>
         <button class="btn-close" onclick="closeModal('proModal')">✕</button>
       </div>
       <p style="font-size:0.8rem; color:var(--text-secondary);">
-        <i>Lưu ý Demo: Hiện tại toàn bộ tính năng Pro đã được mở khóa miễn phí để bạn và Ban giám khảo trải nghiệm trực tiếp.</i>
+        Nâng cấp trải nghiệm ôn luyện chuyên sâu với trí tuệ nhân tạo bám sát đề minh họa THPT.
       </p>
       <div class="pricing-cards">
         <div class="price-tier">
           <h4>Gói Cơ Bản</h4>
           <div class="price-amount">0đ <span style="font-size:0.7rem;">/tháng</span></div>
           <ul class="tier-ul">
-            <li>✓ Tóm tắt SGK 12 môn KNTT</li>
+            <li>✓ Tóm tắt SGK 13 môn KNTT</li>
             <li>✓ Sơ đồ tư duy cơ bản</li>
-            <li>✓ 5 lượt Giải đề AI / ngày</li>
-            <li>✓ Lưu tối đa 10 tài liệu</li>
+            <li>✓ Luyện tập & Flashcard</li>
+            <li>✓ Lưu trữ tài liệu cá nhân</li>
           </ul>
         </div>
         <div class="price-tier pro">
@@ -1277,12 +1507,12 @@
             <li>✓ <b>Không giới hạn</b> Giải đề AI</li>
             <li>✓ Gia sư AI 1-1 chuyên sâu</li>
             <li>✓ Xuất file PDF / Word</li>
-            <li>✓ Lưu trữ đám mây không giới hạn</li>
+            <li>✓ Phân tích lỗ hổng kiến thức</li>
           </ul>
         </div>
       </div>
-      <button class="btn-gold-full" onclick="activateDemoPro()">
-        Kích hoạt trạng thái Pro Demo ngay
+      <button class="btn-gold-full" onclick="activateProStatus()">
+        Kích hoạt EduCare PRO ngay
       </button>
     </div>
   </div>
@@ -1305,7 +1535,17 @@
   <script>
     lucide.createIcons();
 
-    // Dữ liệu chương trình KNTT đầy đủ các môn
+    // Thông báo Toast tự nhiên (thay thế hoàn toàn alert thô)
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toastBanner');
+      toast.innerHTML = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    // Dữ liệu chương trình KNTT đầy đủ các môn (bao gồm Công nghệ Công nghiệp & Công nghệ Nông nghiệp)
     const curriculumData = {
       toan: [
         "Chương I: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
@@ -1375,10 +1615,15 @@
         "Chủ đề B: Mạng máy tính và Internet",
         "Chủ đề F: Giải quyết vấn đề với sự trợ giúp của máy tính (HTML, CSS, Tạo trang web)"
       ],
-      congnghe: [
-        "Phần 1: Công nghệ điện – điện tử",
-        "Phần 2: Kỹ thuật điện tử số và vi điều khiển",
-        "Phần 3: Lâm nghiệp và Thủy sản bền vững"
+      cn_congnghiep: [
+        "Phần I: Công nghệ điện (Mạch điện xoay chiều ba pha, Hệ thống điện quốc gia)",
+        "Phần II: Công nghệ điện tử (Linh kiện điện tử, Khuếch đại thuật toán, Điện tử số)",
+        "Phần III: Vi điều khiển và ứng dụng tự động hóa trong công nghiệp"
+      ],
+      cn_nongnghiep: [
+        "Phần I: Lâm nghiệp (Vai trò, trồng và chăm sóc rừng, bảo vệ và khai thác tài nguyên rừng bền vững)",
+        "Phần II: Thủy sản (Môi trường nuôi thủy sản, công nghệ giống, thức ăn và phòng trị bệnh thủy sản)",
+        "Phần III: Bảo vệ nguồn lợi thủy sản và phát triển nông nghiệp công nghệ cao"
       ],
       gdqp: [
         "Bài 1: Bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa sau năm 1975",
@@ -1396,7 +1641,96 @@
     }
     updateChapters();
 
-    // Chuyển Tab chức năng mượt mà
+    // Flashcard ghi nhớ nhanh
+    const flashcards = [
+      { q: "Công thức tính tốc độ tăng trưởng kinh tế (GDP) hàng năm là gì?", a: "Tốc độ tăng trưởng = [(GDP năm sau - GDP năm trước) / GDP năm trước] × 100%" },
+      { q: "Rừng phòng hộ đầu nguồn có vai trò chủ yếu nào trong Lâm nghiệp?", a: "Điều hòa nguồn nước, chống xói mòn đất, hạn chế lũ lụt và bảo vệ môi trường sinh thái." },
+      { q: "Điều kiện để hàm số y = f(x) đồng biến trên khoảng (a; b)?", a: "f'(x) ≥ 0 với mọi x ∈ (a; b) và f'(x) = 0 chỉ tại một số hữu hạn điểm." },
+      { q: "Phát triển kinh tế khác Tăng trưởng kinh tế ở điểm cốt lõi nào?", a: "Phát triển kinh tế bao gồm cả tăng trưởng kinh tế gắn liền với chuyển dịch cơ cấu hợp lý và tiến bộ xã hội." }
+    ];
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    function flipFlashcard() {
+      fcFlipped = !fcFlipped;
+      document.getElementById('fcSideTag').innerText = fcFlipped ? "ĐÁP ÁN & KIẾN THỨC CỐT LÕI" : "CÂU HỎI ÔN TẬP (BẤM ĐỂ LẬT)";
+      document.getElementById('fcText').innerText = fcFlipped ? flashcards[fcIndex].a : flashcards[fcIndex].q;
+    }
+
+    function nextFlashcard() {
+      fcIndex = (fcIndex + 1) % flashcards.length;
+      fcFlipped = false;
+      document.getElementById('fcSideTag').innerText = "CÂU HỎI ÔN TẬP (BẤM ĐỂ LẬT)";
+      document.getElementById('fcText').innerText = flashcards[fcIndex].q;
+    }
+
+    // Đồng hồ Pomodoro 25:00 chạy thật
+    let pomoSeconds = 25 * 60;
+    let pomoInterval = null;
+    function togglePomodoro() {
+      const badge = document.getElementById('pomodoroTimer');
+      if (pomoInterval) {
+        clearInterval(pomoInterval);
+        pomoInterval = null;
+        showToast("⏸️ Đã tạm dừng đồng hồ tập trung");
+        return;
+      }
+      showToast("⏱️ Bắt đầu phiên học tập trung 25 phút!");
+      pomoInterval = setInterval(() => {
+        if (pomoSeconds <= 0) {
+          clearInterval(pomoInterval);
+          pomoInterval = null;
+          pomoSeconds = 25 * 60;
+          showToast("🎉 Hoàn thành 25 phút học tập! Nghỉ giải lao 5 phút nhé.");
+          return;
+        }
+        pomoSeconds--;
+        const m = String(Math.floor(pomoSeconds / 60)).padStart(2, '0');
+        const s = String(pomoSeconds % 60).padStart(2, '0');
+        badge.innerText = `${m}:${s}`;
+      }, 1000);
+    }
+
+    // Điều khiển giọng nói (Web Speech API thật nếu trình duyệt hỗ trợ)
+    function toggleVoiceCommand() {
+      const icon = document.getElementById('voicePulseIcon');
+      const status = document.getElementById('voiceStatusText');
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      if (!SpeechRecognition) {
+        icon.classList.add('listening');
+        status.innerText = "Đang nghe lệnh: thử nói 'Giải đề' hoặc 'Thư viện'...";
+        setTimeout(() => {
+          icon.classList.remove('listening');
+          status.innerText = "Bấm đồng hồ để đếm ngược 25p học tập";
+        }, 2500);
+        return;
+      }
+
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'vi-VN';
+      icon.classList.add('listening');
+      status.innerText = "Đang lắng nghe giọng nói của bạn...";
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript.toLowerCase();
+        showToast(`🎙️ Bạn vừa nói: "${transcript}"`);
+        if (transcript.includes('giải đề')) switchTab('tab-giaide');
+        else if (transcript.includes('gia sư')) switchTab('tab-giasu');
+        else if (transcript.includes('thư viện') || transcript.includes('kho')) switchTab('tab-thuvien');
+        else if (transcript.includes('kết quả')) switchTab('tab-ketqua');
+        else switchTab('tab-hocbai');
+      };
+
+      recognition.onend = () => {
+        icon.classList.remove('listening');
+        status.innerText = "Bấm đồng hồ để đếm ngược 25p học tập";
+      };
+
+      recognition.start();
+    }
+
+    // Chuyển Tab chức năng
     function switchTab(tabId) {
       document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
       const targetView = document.getElementById(tabId);
@@ -1414,10 +1748,10 @@
       generateSummaryDemo();
     }
 
-    // Lưu trữ kho tài liệu trong LocalStorage
+    // Kho tài liệu LocalStorage
     let savedDocs = JSON.parse(localStorage.getItem('educare_saved_docs')) || [
       { title: "Tóm tắt: Địa lí các ngành kinh tế Việt Nam (Lớp 12)", date: "Hôm nay", tag: "Địa lí 12" },
-      { title: "Sơ đồ tư duy: Ứng dụng đạo hàm khảo sát hàm số", date: "Hôm qua", tag: "Toán 12" }
+      { title: "Sơ đồ: Lâm nghiệp & Thủy sản bền vững (Công nghệ NN)", date: "Hôm qua", tag: "Công nghệ NN 12" }
     ];
 
     function renderSavedLibrary() {
@@ -1448,12 +1782,12 @@
       savedDocs.splice(idx, 1);
       localStorage.setItem('educare_saved_docs', JSON.stringify(savedDocs));
       renderSavedLibrary();
+      showToast("🗑️ Đã xóa tài liệu khỏi kho");
     }
     renderSavedLibrary();
 
     // Tạo tóm tắt & sơ đồ SGK
     function generateSummaryDemo() {
-      const subjectText = document.getElementById('subjectSelect').selectedOptions[0].text;
       const chapterText = document.getElementById('chapterSelect').value;
       const box = document.getElementById('summaryResultBox');
       box.classList.add('show');
@@ -1475,15 +1809,15 @@
       const subjectText = document.getElementById('subjectSelect').selectedOptions[0].text;
       const chapterText = document.getElementById('chapterSelect').value;
       addSavedDoc(`Tóm tắt: ${chapterText}`, subjectText);
-      alert('Đã lưu tóm tắt vào Thư viện tài khoản!');
+      showToast("✅ Đã lưu vào Thư viện của bạn!");
     }
 
-    // Giải đề AI Demo
+    // Giải đề AI
     function solveExamDemo() {
       const subj = document.getElementById('examSubject').value;
       const prompt = document.getElementById('examPromptInput').value.trim();
       if (!prompt) {
-        alert('Vui lòng nhập nội dung câu hỏi hoặc đề bài cần giải!');
+        showToast("⚠️ Vui lòng nhập nội dung câu hỏi trước khi giải");
         return;
       }
       const box = document.getElementById('examResultBox');
@@ -1492,13 +1826,13 @@
         <strong style="color:#10b981;">✅ Lời giải chi tiết AI (${subj}):</strong>
         <p style="margin-top:6px;"><b>Đề bài:</b> ${prompt}</p>
         <p style="margin-top:6px;"><b>Bước 1 (Nhận diện dạng bài):</b> Xác định dữ kiện đề bài thuộc chuyên đề trọng tâm chương trình GDPT 2018.</p>
-        <p style="margin-top:4px;"><b>Bước 2 (Phân tích & Xử lý):</b> Áp dụng định lý/công thức chuẩn xác để loại trừ các phương án nhiễu.</p>
-        <p style="margin-top:4px;"><b>Kết luận:</b> Đã lưu câu hỏi này vào lịch sử luyện tập của bạn.</p>
+        <p style="margin-top:4px;"><b>Bước 2 (Phân tích & Xử lý):</b> Áp dụng kiến thức chuẩn xác để loại trừ các phương án nhiễu.</p>
+        <p style="margin-top:4px;"><b>Kết luận:</b> Đã tự động lưu câu hỏi này vào lịch sử ôn luyện.</p>
       `;
       addSavedDoc(`Giải đề ${subj}: ${prompt.slice(0, 42)}...`, `Giải đề ${subj}`);
     }
 
-    // Gia sư AI Chat Demo
+    // Gia sư AI Chat
     function sendTutorMsg() {
       const input = document.getElementById('tutorInput');
       const text = input.value.trim();
@@ -1507,12 +1841,53 @@
       chatBox.innerHTML += `<div class="chat-msg user">${text}</div>`;
       input.value = '';
       setTimeout(() => {
-        chatBox.innerHTML += `<div class="chat-msg ai"><b>Gia sư AI:</b> Với câu hỏi <i>"${text}"</i>, bạn hãy chia nhỏ thành 2 bước: xác định từ khóa chính trong câu hỏi và đối chiếu với kiến thức nền SGK Kết nối tri thức. Bạn muốn mình lấy thêm ví dụ minh họa không?</div>`;
+        chatBox.innerHTML += `<div class="chat-msg ai"><b>Gia sư AI:</b> Với câu hỏi <i>"${text}"</i>, bạn hãy chia nhỏ thành 2 bước: xác định từ khóa chính trong câu hỏi và đối chiếu với kiến thức nền SGK Kết nối tri thức. Bạn cần mình lấy thêm ví dụ minh họa không?</div>`;
         chatBox.scrollTop = chatBox.scrollHeight;
       }, 350);
     }
 
-    // Quản lý Tài khoản Đăng ký / Đăng nhập
+    // ================= QUẢN LÝ TÀI KHOẢN & AVATAR =================
+    let selectedAvatar = localStorage.getItem('educare_avatar') || '🦊';
+
+    function renderAvatarElements() {
+      const previewBox = document.getElementById('avatarPreviewBox');
+      const headerMini = document.getElementById('headerAvatarMini');
+      if (selectedAvatar.startsWith('data:image')) {
+        previewBox.innerHTML = `<img src="${selectedAvatar}" alt="Avatar">`;
+        headerMini.innerHTML = `<img src="${selectedAvatar}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`;
+      } else {
+        previewBox.innerText = selectedAvatar;
+        headerMini.innerText = selectedAvatar;
+      }
+    }
+
+    function selectAnimalAvatar(emoji, btnEl) {
+      selectedAvatar = emoji;
+      document.querySelectorAll('.animal-btn').forEach(b => b.classList.remove('selected'));
+      if (btnEl) btnEl.classList.add('selected');
+      renderAvatarElements();
+    }
+
+    function handleAvatarUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        selectedAvatar = e.target.result;
+        document.querySelectorAll('.animal-btn').forEach(b => b.classList.remove('selected'));
+        renderAvatarElements();
+        showToast("🖼️ Đã tải ảnh đại diện lên!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveAvatarOnly() {
+      localStorage.setItem('educare_avatar', selectedAvatar);
+      renderAvatarElements();
+      closeModal('authModal');
+      showToast("✅ Đã cập nhật ảnh đại diện!");
+    }
+
     let authMode = 'register';
     function switchAuthMode(mode) {
       authMode = mode;
@@ -1520,56 +1895,56 @@
       document.getElementById('tabBtnLogin').classList.toggle('active', mode === 'login');
       document.getElementById('nameInputGroup').style.display = mode === 'register' ? 'block' : 'none';
       document.getElementById('gradeRegGroup').style.display = mode === 'register' ? 'block' : 'none';
-      document.getElementById('authSubmitText').innerText = mode === 'register' ? 'Tạo Tài Khoản & Lưu Lịch Sử' : 'Đăng Nhập Ngay';
+      document.getElementById('authSubmitText').innerText = mode === 'register' ? 'Lưu Hồ Sơ & Tạo Tài Khoản' : 'Đăng Nhập Ngay';
     }
 
     function handleAuthSubmit() {
       const email = document.getElementById('authEmail').value.trim();
-      const fullName = document.getElementById('regFullName').value.trim() || email.split('@')[0] || 'Học sinh 2k9';
+      const fullName = document.getElementById('regFullName').value.trim() || email.split('@')[0] || 'Học sinh 12';
       const grade = document.getElementById('regGrade').value;
       if (!email) {
-        alert('Vui lòng nhập Email hoặc Tên đăng nhập!');
+        showToast("⚠️ Vui lòng nhập Email hoặc Tên đăng nhập");
         return;
       }
+      localStorage.setItem('educare_avatar', selectedAvatar);
       const userData = { fullName, email, grade };
       localStorage.setItem('educare_user', JSON.stringify(userData));
       applyUserUI();
       closeModal('authModal');
+      showToast(`👋 Chào mừng ${fullName} đến với EduCare AI!`);
     }
 
     function handleLogout() {
       localStorage.removeItem('educare_user');
       applyUserUI();
       closeModal('authModal');
+      showToast("Đã đăng xuất tài khoản");
     }
 
     function applyUserUI() {
+      renderAvatarElements();
       const savedUser = JSON.parse(localStorage.getItem('educare_user'));
       if (savedUser) {
         document.getElementById('headerUserName').innerText = savedUser.fullName;
-        document.getElementById('welcomeBannerTitle').innerText = `Xin chào, ${savedUser.fullName}!`;
+        document.getElementById('welcomeBannerTitle').innerText = `Chào ${savedUser.fullName}!`;
         document.getElementById('loggedOutSection').style.display = 'none';
         document.getElementById('loggedInSection').style.display = 'block';
         document.getElementById('profileDisplayName').innerText = savedUser.fullName;
         document.getElementById('profileDisplayMeta').innerText = `${savedUser.email} • ${savedUser.grade}`;
       } else {
-        document.getElementById('headerUserName').innerText = 'Đăng nhập';
-        document.getElementById('welcomeBannerTitle').innerText = 'Lộ trình Ôn thi THPT 2027';
+        document.getElementById('headerUserName').innerText = 'Tài khoản';
+        document.getElementById('welcomeBannerTitle').innerText = 'Chinh phục kỳ thi THPT 2027';
         document.getElementById('loggedOutSection').style.display = 'block';
         document.getElementById('loggedInSection').style.display = 'none';
       }
     }
     applyUserUI();
 
-    function activateDemoPro() {
-      document.getElementById('userPlanBadge').innerHTML = '<i data-lucide="crown" size="12"></i> EduCare PRO (Đã kích hoạt Demo)';
+    function activateProStatus() {
+      document.getElementById('userPlanBadge').innerHTML = '<i data-lucide="crown" size="12"></i> Thành viên EduCare PRO';
       lucide.createIcons();
       closeModal('proModal');
-      alert('Đã bật huy hiệu EduCare PRO Demo trên giao diện để trình diễn trước Ban giám khảo!');
-    }
-
-    function startVoiceDemo() {
-      alert('Trợ lý giọng nói đang bật! Hãy thử nói: "Giải đề", "Gia sư" hoặc "Thư viện".');
+      showToast("👑 Đã kích hoạt huy hiệu EduCare PRO!");
     }
 
     // Modals & Trợ năng
