@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>EduCare AI 360° — Trợ Lý Học Tập KNTT 10–11–12</title>
+  <title>EduCare AI — Hệ Sinh Thái Ôn Luyện KNTT 10–11–12</title>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,7 +66,7 @@
       background-color: var(--bg-page);
       color: var(--text-primary);
       line-height: 1.5;
-      padding-bottom: 86px;
+      padding-bottom: 88px;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
@@ -74,7 +74,7 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
-    /* ================= TOAST THÔNG BÁO MỀM (KHÔNG DÙNG ALERT) ================= */
+    /* ================= TOAST THÔNG BÁO MỀM ================= */
     .toast-banner {
       position: fixed;
       top: 66px;
@@ -106,20 +106,21 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* ================= TOP NAVBAR 1 DÒNG ================= */
+    /* ================= TOP NAVBAR 1 DÒNG CHUẨN MOBILE ================= */
     .top-navbar {
       position: sticky;
       top: 0;
       z-index: 1000;
       height: 56px;
-      padding: 0 12px;
-      background: rgba(15, 23, 42, 0.96);
+      padding: 0 10px;
+      background: rgba(15, 23, 42, 0.97);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       color: #ffffff;
     }
 
@@ -128,13 +129,14 @@
       align-items: center;
       gap: 7px;
       min-width: 0;
+      flex: 1 1 auto;
       cursor: pointer;
     }
 
     .brand-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
       background: linear-gradient(135deg, #3b82f6, #6366f1);
       display: flex;
       align-items: center;
@@ -143,22 +145,12 @@
     }
 
     .brand-title {
-      font-size: 0.96rem;
+      font-size: 0.92rem;
       font-weight: 800;
       white-space: nowrap;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .badge-360 {
-      font-size: 0.64rem;
-      font-weight: 700;
-      padding: 1px 5px;
-      border-radius: 5px;
-      background: rgba(99, 102, 241, 0.35);
-      border: 1px solid rgba(129, 140, 248, 0.5);
-      color: #c7d2fe;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: -0.01em;
     }
 
     .nav-controls {
@@ -176,27 +168,32 @@
       color: #f8fafc;
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 999px;
-      padding: 3px 9px 3px 4px;
+      padding: 3px 10px 3px 4px;
       font-size: 0.72rem;
       font-weight: 600;
       cursor: pointer;
-      max-width: 118px;
+      max-width: 112px;
+      height: 30px;
+    }
+
+    .btn-account-pill span.name-truncate {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      display: block;
     }
 
     .nav-avatar-mini {
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      object-fit: cover;
-      background: #3b82f6;
+      background: rgba(59, 130, 246, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 13px;
       flex-shrink: 0;
+      overflow: hidden;
     }
 
     .btn-pro-pill {
@@ -207,16 +204,17 @@
       color: #ffffff;
       border: none;
       border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 0.72rem;
+      padding: 0 10px;
+      height: 30px;
+      font-size: 0.7rem;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+      flex-shrink: 0;
     }
 
     .btn-nav-icon {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 9px;
       background: rgba(255, 255, 255, 0.09);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -225,6 +223,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     /* ================= CONTAINER & TABS ================= */
@@ -333,7 +332,7 @@
       cursor: pointer;
     }
 
-    /* ================= HERO DASHBOARD + ĐẾM NGƯỢC THI THPT ================= */
+    /* ================= HERO DASHBOARD ================= */
     .hero-dashboard {
       background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #4f46e5 100%);
       border-radius: var(--radius-lg);
@@ -542,6 +541,7 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 14px;
+      gap: 8px;
     }
 
     .panel-title {
@@ -561,6 +561,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .form-row-2 {
@@ -633,6 +634,54 @@
       display: block;
     }
 
+    /* ================= MINI QUIZ LUYỆN ĐỀ NHANH ================= */
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-option.correct {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.14);
+      color: #059669;
+    }
+
+    .quiz-option.wrong {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.12);
+      color: #dc2626;
+    }
+
+    /* ================= TÍNH ĐIỂM XÉT TUYỂN ĐẠI HỌC ================= */
+    .score-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .score-result-pill {
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
     /* ================= FLASHCARD GHI NHỚ NHANH ================= */
     .flashcard-box {
       background: linear-gradient(135deg, #f8fafc, #eff6ff);
@@ -641,13 +690,12 @@
       padding: 16px;
       text-align: center;
       cursor: pointer;
-      min-height: 120px;
+      min-height: 115px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       gap: 6px;
-      transition: transform 0.15s ease;
     }
 
     body.dark-mode .flashcard-box {
@@ -660,13 +708,35 @@
       font-weight: 700;
       color: var(--primary);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
     }
 
     .flashcard-content {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--text-primary);
+    }
+
+    /* ================= ĐẤU TRƯỜNG & NHIỆM VỤ HẰNG NGÀY ================= */
+    .quest-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      margin-bottom: 8px;
+    }
+
+    .xp-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: #fef3c7;
+      color: #b45309;
+      padding: 4px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
     }
 
     /* ================= PRO SHOWCASE ================= */
@@ -782,6 +852,10 @@
       align-items: center;
       gap: 8px;
       margin-bottom: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
     }
 
     .avatar-circle-lg {
@@ -811,11 +885,11 @@
     }
 
     .animal-btn {
-      height: 42px;
+      height: 40px;
       border-radius: 10px;
       border: 1.5px solid var(--border-color);
-      background: var(--bg-subtle);
-      font-size: 22px;
+      background: var(--bg-card);
+      font-size: 20px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -923,14 +997,14 @@
     }
 
     .font-btn {
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 8px;
       border: 1px solid var(--border-color);
       background: var(--bg-subtle);
       color: var(--text-primary);
       font-weight: 700;
       cursor: pointer;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
     }
 
     .pricing-cards {
@@ -1002,31 +1076,29 @@
 </head>
 <body>
 
-  <!-- TOAST THÔNG BÁO MỀM GỌN -->
+  <!-- TOAST THÔNG BÁO MỀM -->
   <div id="toastBanner" class="toast-banner"></div>
 
-  <!-- ================= THANH CÔNG CỤ 1 DÒNG DUY NHẤT ================= -->
+  <!-- ================= THANH CÔNG CỤ 1 DÒNG ĐÃ SỬA LỖI ĐÈ CHỮ ================= -->
   <header class="top-navbar">
     <div class="brand-group" onclick="switchTab('tab-hocbai')">
       <div class="brand-icon">
-        <i data-lucide="graduation-cap" size="17" color="#ffffff"></i>
+        <i data-lucide="graduation-cap" size="16" color="#ffffff"></i>
       </div>
-      <div class="brand-title">
-        EduCare AI <span class="badge-360">360°</span>
-      </div>
+      <div class="brand-title">EduCare AI</div>
     </div>
 
     <div class="nav-controls">
       <button class="btn-account-pill" id="headerAccountBtn" onclick="openModal('authModal')">
-        <span class="nav-avatar-mini" id="headerAvatarMini">🦊</span>
-        <span id="headerUserName">Tài khoản</span>
+        <span class="nav-avatar-mini" id="headerAvatarMini">👤</span>
+        <span class="name-truncate" id="headerUserName">Khách</span>
       </button>
       <button class="btn-pro-pill" onclick="openModal('proModal')">
-        <i data-lucide="crown" size="13"></i>
+        <i data-lucide="crown" size="12"></i>
         <span>PRO</span>
       </button>
       <button class="btn-nav-icon" onclick="openModal('settingsModal')" aria-label="Cài đặt">
-        <i data-lucide="sliders-horizontal" size="17"></i>
+        <i data-lucide="sliders-horizontal" size="16"></i>
       </button>
     </div>
   </header>
@@ -1046,7 +1118,7 @@
           </div>
         </div>
         <div class="voice-actions">
-          <span class="timer-badge" id="pomodoroTimer" onclick="togglePomodoro()" title="Bấm để bắt đầu/tạm dừng">25:00</span>
+          <span class="timer-badge" id="pomodoroTimer" onclick="togglePomodoro()">25:00</span>
           <button class="btn-mic" onclick="toggleVoiceCommand()">Nói lệnh</button>
         </div>
       </section>
@@ -1068,7 +1140,7 @@
 
         <div class="stats-grid">
           <div class="stat-box">
-            <span class="stat-num" id="statSavedCount">8</span>
+            <span class="stat-num" id="statSavedCount">0</span>
             <span class="stat-label">Bài & Đề đã lưu</span>
           </div>
           <div class="stat-box">
@@ -1090,8 +1162,8 @@
             <div class="progress-fill" id="todayProgressBar"></div>
           </div>
           <div class="quota-footer">
-            <span>Quyền lợi: <b>Trải nghiệm không giới hạn</b></span>
-            <span class="quota-link" onclick="openModal('proModal')">Gói EduCare Pro →</span>
+            <span id="accountStorageStatus">Chế độ khách: <b>Đăng nhập để lưu lịch sử</b></span>
+            <span class="quota-link" onclick="openModal('authModal')">Tài khoản →</span>
           </div>
         </div>
       </section>
@@ -1130,7 +1202,7 @@
         </div>
       </section>
 
-      <!-- KHỐI TÓM TẮT SGK ĐẦY ĐỦ MỌI MÔN (CÓ TÁCH CÔNG NGHỆ NÔNG NGHIỆP & CÔNG NGHIỆP) -->
+      <!-- KHỐI TÓM TẮT SGK ĐẦY ĐỦ 13 MÔN -->
       <section class="card-panel" id="sgkPanel">
         <div class="panel-header">
           <div class="panel-title">
@@ -1183,7 +1255,20 @@
         <div class="result-box" id="summaryResultBox"></div>
       </section>
 
-      <!-- TÍNH NĂNG MỚI: FLASHCARD GHI NHỚ NHANH -->
+      <!-- TÍNH NĂNG MỚI 1: THỬ THÁCH TRẮC NGHIỆM 60 GIÂY -->
+      <section class="card-panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="panel-title-icon"><i data-lucide="check-square" size="18"></i></div>
+            <span>Thử Thách Trắc Nghiệm 60 Giây</span>
+          </div>
+          <button class="font-btn" onclick="nextMiniQuiz()">Câu khác →</button>
+        </div>
+        <p id="miniQuizQuestion" style="font-size:0.86rem; font-weight:700; margin-bottom:6px;"></p>
+        <div id="miniQuizOptions"></div>
+      </section>
+
+      <!-- TÍNH NĂNG MỚI 2: THẺ GHI NHỚ NHANH (FLASHCARD) -->
       <section class="card-panel">
         <div class="panel-header">
           <div class="panel-title">
@@ -1195,6 +1280,69 @@
         <div class="flashcard-box" onclick="flipFlashcard()">
           <span class="flashcard-tag" id="fcSideTag">CÂU HỎI ÔN TẬP (BẤM ĐỂ LẬT)</span>
           <div class="flashcard-content" id="fcText">Công thức tính tốc độ tăng trưởng kinh tế (GDP) hàng năm là gì?</div>
+        </div>
+      </section>
+
+      <!-- TÍNH NĂNG MỚI 3: CÔNG CỤ TÍNH ĐIỂM XÉT TUYỂN ĐẠI HỌC -->
+      <section class="card-panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="panel-title-icon"><i data-lucide="calculator" size="18"></i></div>
+            <span>Tính Điểm Xét Tuyển Đại Học</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Khối xét tuyển</label>
+          <select class="form-select" id="comboSelect">
+            <option value="C00 (Văn - Sử - Địa)">Khối C00 (Ngữ văn – Lịch sử – Địa lí)</option>
+            <option value="C14 (Toán - Văn - GDKTPL)">Khối C14 (Toán – Ngữ văn – GDKTPL)</option>
+            <option value="D01 (Toán - Văn - Anh)">Khối D01 (Toán – Ngữ văn – Tiếng Anh)</option>
+            <option value="A00 (Toán - Lý - Hóa)">Khối A00 (Toán – Vật lí – Hóa học)</option>
+            <option value="B00 (Toán - Hóa - Sinh)">Khối B00 (Toán – Hóa học – Sinh học)</option>
+          </select>
+        </div>
+        <div class="score-grid-3">
+          <div>
+            <label class="form-label">Môn 1</label>
+            <input type="number" step="0.25" min="0" max="10" class="form-input" id="scoreM1" value="8.0" oninput="calcUniScore()">
+          </div>
+          <div>
+            <label class="form-label">Môn 2</label>
+            <input type="number" step="0.25" min="0" max="10" class="form-input" id="scoreM2" value="8.5" oninput="calcUniScore()">
+          </div>
+          <div>
+            <label class="form-label">Môn 3</label>
+            <input type="number" step="0.25" min="0" max="10" class="form-input" id="scoreM3" value="8.75" oninput="calcUniScore()">
+          </div>
+        </div>
+        <div class="score-result-pill">
+          <span>Tổng điểm tổ hợp 3 môn:</span>
+          <strong id="uniTotalScore" style="font-size:1.05rem;">25.25 điểm</strong>
+        </div>
+      </section>
+
+      <!-- TÍNH NĂNG MỚI 4: NHIỆM VỤ TÍCH ĐIỂM XP & DANH HIỆU -->
+      <section class="card-panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="panel-title-icon"><i data-lucide="trophy" size="18"></i></div>
+            <span>Nhiệm Vụ Hằng Ngày & Huy Hiệu</span>
+          </div>
+          <span class="xp-pill" id="userXpBadge">⭐ 350 XP</span>
+        </div>
+        <div class="quest-item">
+          <div style="font-size:0.8rem;">
+            <strong>Hoàn thành 1 câu Trắc nghiệm 60 giây</strong>
+            <p style="font-size:0.71rem; color:var(--text-muted);">Cộng ngay +50 XP vào hồ sơ học tập</p>
+          </div>
+          <button class="font-btn" onclick="claimDailyXP(50, this)">Nhận +50 XP</button>
+        </div>
+        <div class="quest-item" style="margin-bottom:0;">
+          <div style="font-size:0.8rem;">
+            <strong>Lật 3 thẻ Flashcard ôn tập kiến thức</strong>
+            <p style="font-size:0.71rem; color:var(--text-muted);">Cộng ngay +40 XP rèn trí nhớ</p>
+          </div>
+          <button class="font-btn" onclick="claimDailyXP(40, this)">Nhận +40 XP</button>
         </div>
       </section>
 
@@ -1288,13 +1436,13 @@
       </section>
     </div>
 
-    <!-- ================= VIEW 4: KẾT QUẢ & GHI CHÚ MỤC TIÊU ================= -->
+    <!-- ================= VIEW 4: KẾT QUẢ & PHÂN TÍCH NĂNG LỰC ================= -->
     <div id="tab-ketqua" class="tab-view">
       <section class="card-panel">
         <div class="panel-header">
           <div class="panel-title">
             <div class="panel-title-icon"><i data-lucide="bar-chart-3" size="18"></i></div>
-            <span>Phân Tích Năng Lực & Mục Tiêu Điểm</span>
+            <span>Phân Tích Năng Lực Học Tập</span>
           </div>
         </div>
         <div class="saved-item">
@@ -1321,7 +1469,7 @@
       </section>
     </div>
 
-    <!-- ================= VIEW 5: THƯ VIỆN / KHO ĐÃ LƯU ================= -->
+    <!-- ================= VIEW 5: THƯ VIỆN / LỊCH SỬ ĐÃ LƯU ================= -->
     <div id="tab-thuvien" class="tab-view">
       <section class="card-panel">
         <div class="panel-header">
@@ -1360,42 +1508,22 @@
     </button>
   </nav>
 
-  <!-- ================= MODAL TÀI KHOẢN + CHỌN AVATAR TỪ MÁY / CON VẬT HOẠT HÌNH ================= -->
+  <!-- ================= MODAL TÀI KHOẢN & QUẢN LÝ DANH SÁCH TÀI KHOẢN ================= -->
   <div class="overlay" id="authModal" onclick="closeModalOnBackdrop(event, 'authModal')">
     <div class="sheet-modal">
       <div class="sheet-header">
-        <h3>👤 Hồ sơ Học tập EduCare</h3>
+        <h3>👤 Tài khoản Học tập EduCare</h3>
         <button class="btn-close" onclick="closeModal('authModal')">✕</button>
       </div>
 
-      <!-- KHU VỰC CHỌN AVATAR -->
-      <div class="avatar-preview-wrap">
-        <div class="avatar-circle-lg" id="avatarPreviewBox">🦊</div>
-        <label class="font-btn" style="cursor:pointer; display:inline-flex; align-items:center; gap:5px;">
-          <i data-lucide="image-plus" size="15"></i>
-          <span>Tải ảnh đại diện từ máy</span>
-          <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event)">
-        </label>
-        <div style="width:100%;">
-          <span class="form-label" style="text-align:center; margin-top:4px;">Hoặc chọn linh vật học tập:</span>
-          <div class="animal-grid" id="animalAvatarGrid">
-            <button type="button" class="animal-btn selected" onclick="selectAnimalAvatar('🦊', this)">🦊</button>
-            <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐱', this)">🐱</button>
-            <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐶', this)">🐶</button>
-            <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐼', this)">🐼</button>
-            <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐰', this)">🐰</button>
-            <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🦉', this)">🦉</button>
-            <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🦁', this)">🦁</button>
-            <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐨', this)">🐨</button>
-            <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐧', this)">🐧</button>
-            <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐸', this)">🐸</button>
-            <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🦄', this)">🦄</button>
-            <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐯', this)">🐯</button>
+      <!-- KHI CHƯA ĐĂNG NHẬP (TÀI KHOẢN KHÁCH): KHÓA CHỈNH SỬA AVATAR -->
+      <div id="loggedOutSection">
+        <div class="saved-item" style="background:rgba(37,99,235,0.08); border-color:rgba(37,99,235,0.25);">
+          <div style="font-size:0.8rem; color:var(--text-secondary);">
+            🔒 Bạn đang dùng <b>Chế độ Khách</b>. Đăng nhập hoặc tạo tài khoản mới để mở khóa <b>Đổi Avatar cá nhân</b> và <b>Lưu lịch sử học tập</b>.
           </div>
         </div>
-      </div>
 
-      <div id="loggedOutSection">
         <div class="auth-tabs">
           <button class="auth-tab-btn active" id="tabBtnRegister" onclick="switchAuthMode('register')">Đăng ký mới</button>
           <button class="auth-tab-btn" id="tabBtnLogin" onclick="switchAuthMode('login')">Đăng nhập</button>
@@ -1427,18 +1555,63 @@
         </div>
 
         <button class="btn-primary-full" onclick="handleAuthSubmit()">
-          <span id="authSubmitText">Lưu Hồ Sơ & Tạo Tài Khoản</span>
+          <span id="authSubmitText">Tạo Tài Khoản & Mở Khóa Tính Năng</span>
         </button>
+
+        <!-- QUẢN LÝ CÁC TÀI KHOẢN ĐÃ ĐĂNG KÝ TRÊN THIẾT BỊ -->
+        <div style="margin-top:16px; border-top:1px solid var(--border-color); padding-top:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="font-size:0.82rem;">📋 Danh sách tài khoản đã đăng ký trên máy:</strong>
+            <button class="font-btn" onclick="exportAccountsCSV()">Xuất file danh sách</button>
+          </div>
+          <div id="registeredAccountsList"></div>
+        </div>
       </div>
 
+      <!-- KHI ĐÃ ĐĂNG NHẬP: MỞ KHÓA AVATAR + LỊCH SỬ RIÊNG + QUẢN LÝ TÀI KHOẢN -->
       <div id="loggedInSection" style="display:none;">
+        <div class="avatar-preview-wrap">
+          <div class="avatar-circle-lg" id="avatarPreviewBox">🦊</div>
+          <label class="font-btn" style="cursor:pointer; display:inline-flex; align-items:center; gap:5px;">
+            <i data-lucide="image-plus" size="15"></i>
+            <span>Chọn ảnh đại diện từ máy</span>
+            <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event)">
+          </label>
+          <div style="width:100%;">
+            <span class="form-label" style="text-align:center; margin-top:4px;">Hoặc chọn linh vật hoạt hình:</span>
+            <div class="animal-grid" id="animalAvatarGrid">
+              <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🦊', this)">🦊</button>
+              <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐱', this)">🐱</button>
+              <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐶', this)">🐶</button>
+              <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐼', this)">🐼</button>
+              <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐰', this)">🐰</button>
+              <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🦉', this)">🦉</button>
+              <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🦁', this)">🦁</button>
+              <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐨', this)">🐨</button>
+              <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐧', this)">🐧</button>
+              <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐸', this)">🐸</button>
+              <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🦄', this)">🦄</button>
+              <button type="button" class="animal-btn" onclick="selectAnimalAvatar('🐯', this)">🐯</button>
+            </div>
+          </div>
+        </div>
+
         <div class="saved-item" style="flex-direction:column; align-items:flex-start;">
           <strong id="profileDisplayName" style="font-size:1rem;">Học sinh EduCare</strong>
           <span id="profileDisplayMeta" style="font-size:0.8rem; color:var(--text-muted);">Lớp 12</span>
         </div>
+
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
-          <button class="btn-primary-full" onclick="saveAvatarOnly()">Cập nhật Avatar</button>
+          <button class="btn-primary-full" onclick="saveAvatarOnly()">Lưu Avatar</button>
           <button class="btn-primary-full" style="background:#dc2626;" onclick="handleLogout()">Đăng xuất</button>
+        </div>
+
+        <div style="margin-top:16px; border-top:1px solid var(--border-color); padding-top:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="font-size:0.82rem;">📋 Quản lý tài khoản đã đăng ký:</strong>
+            <button class="font-btn" onclick="exportAccountsCSV()">Xuất CSV</button>
+          </div>
+          <div id="registeredAccountsListLoggedIn"></div>
         </div>
       </div>
     </div>
@@ -1495,9 +1668,9 @@
           <div class="price-amount">0đ <span style="font-size:0.7rem;">/tháng</span></div>
           <ul class="tier-ul">
             <li>✓ Tóm tắt SGK 13 môn KNTT</li>
-            <li>✓ Sơ đồ tư duy cơ bản</li>
-            <li>✓ Luyện tập & Flashcard</li>
-            <li>✓ Lưu trữ tài liệu cá nhân</li>
+            <li>✓ Sơ đồ tư duy & Flashcard</li>
+            <li>✓ Tính điểm xét tuyển ĐH</li>
+            <li>✓ Lưu lịch sử khi có tài khoản</li>
           </ul>
         </div>
         <div class="price-tier pro">
@@ -1535,17 +1708,16 @@
   <script>
     lucide.createIcons();
 
-    // Thông báo Toast tự nhiên (thay thế hoàn toàn alert thô)
     let toastTimeout;
     function showToast(msg) {
       const toast = document.getElementById('toastBanner');
       toast.innerHTML = msg;
       toast.classList.add('show');
       clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => toast.classList.remove('show'), 2600);
+      toastTimeout = setTimeout(() => toast.classList.remove('show'), 2700);
     }
 
-    // Dữ liệu chương trình KNTT đầy đủ các môn (bao gồm Công nghệ Công nghiệp & Công nghệ Nông nghiệp)
+    // Dữ liệu chương trình KNTT đầy đủ 13 môn
     const curriculumData = {
       toan: [
         "Chương I: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
@@ -1641,22 +1813,69 @@
     }
     updateChapters();
 
-    // Flashcard ghi nhớ nhanh
+    // Mini Quiz 60 giây
+    const miniQuizzes = [
+      {
+        q: "[Địa lí 12] Vùng kinh tế nào dẫn đầu cả nước về sản lượng thủy sản khai thác và nuôi trồng?",
+        opts: ["Đồng bằng sông Hồng", "Đồng bằng sông Cửu Long", "Bắc Trung Bộ", "Đông Nam Bộ"],
+        ans: 1
+      },
+      {
+        q: "[GDKT&PL 12] Loại hình bảo hiểm nào do Nhà nước tổ chức mà người lao động và người sử dụng lao động phải tham gia?",
+        opts: ["Bảo hiểm nhân thọ", "Bảo hiểm xã hội bắt buộc", "Bảo hiểm thương mại", "Bảo hiểm du lịch"],
+        ans: 1
+      },
+      {
+        q: "[Toán 12] Hàm số y = x³ - 3x có bao nhiêu điểm cực trị?",
+        opts: ["0", "1", "2", "3"],
+        ans: 2
+      }
+    ];
+    let quizIdx = 0;
+    function renderMiniQuiz() {
+      const item = miniQuizzes[quizIdx];
+      document.getElementById('miniQuizQuestion').innerText = item.q;
+      document.getElementById('miniQuizOptions').innerHTML = item.opts.map((opt, i) => `
+        <button class="quiz-option" onclick="checkMiniQuiz(${i}, this)">${String.fromCharCode(65 + i)}. ${opt}</button>
+      `).join('');
+    }
+    function checkMiniQuiz(selectedIdx, btn) {
+      const correctIdx = miniQuizzes[quizIdx].ans;
+      const allBtns = document.querySelectorAll('#miniQuizOptions .quiz-option');
+      allBtns.forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === correctIdx) b.classList.add('correct');
+        else if (idx === selectedIdx) b.classList.add('wrong');
+      });
+      if (selectedIdx === correctIdx) showToast("🎉 Chính xác! Cộng thêm 1 câu hoàn thành.");
+      else showToast("❌ Chưa chính xác, xem đáp án màu xanh nhé!");
+    }
+    function nextMiniQuiz() {
+      quizIdx = (quizIdx + 1) % miniQuizzes.length;
+      renderMiniQuiz();
+    }
+    renderMiniQuiz();
+
+    // Tính điểm xét tuyển ĐH
+    function calcUniScore() {
+      const m1 = parseFloat(document.getElementById('scoreM1').value) || 0;
+      const m2 = parseFloat(document.getElementById('scoreM2').value) || 0;
+      const m3 = parseFloat(document.getElementById('scoreM3').value) || 0;
+      document.getElementById('uniTotalScore').innerText = (m1 + m2 + m3).toFixed(2) + " điểm";
+    }
+
+    // Flashcard
     const flashcards = [
       { q: "Công thức tính tốc độ tăng trưởng kinh tế (GDP) hàng năm là gì?", a: "Tốc độ tăng trưởng = [(GDP năm sau - GDP năm trước) / GDP năm trước] × 100%" },
       { q: "Rừng phòng hộ đầu nguồn có vai trò chủ yếu nào trong Lâm nghiệp?", a: "Điều hòa nguồn nước, chống xói mòn đất, hạn chế lũ lụt và bảo vệ môi trường sinh thái." },
-      { q: "Điều kiện để hàm số y = f(x) đồng biến trên khoảng (a; b)?", a: "f'(x) ≥ 0 với mọi x ∈ (a; b) và f'(x) = 0 chỉ tại một số hữu hạn điểm." },
-      { q: "Phát triển kinh tế khác Tăng trưởng kinh tế ở điểm cốt lõi nào?", a: "Phát triển kinh tế bao gồm cả tăng trưởng kinh tế gắn liền với chuyển dịch cơ cấu hợp lý và tiến bộ xã hội." }
+      { q: "Điều kiện để hàm số y = f(x) đồng biến trên khoảng (a; b)?", a: "f'(x) ≥ 0 với mọi x ∈ (a; b) và f'(x) = 0 chỉ tại một số hữu hạn điểm." }
     ];
-    let fcIndex = 0;
-    let fcFlipped = false;
-
+    let fcIndex = 0, fcFlipped = false;
     function flipFlashcard() {
       fcFlipped = !fcFlipped;
       document.getElementById('fcSideTag').innerText = fcFlipped ? "ĐÁP ÁN & KIẾN THỨC CỐT LÕI" : "CÂU HỎI ÔN TẬP (BẤM ĐỂ LẬT)";
       document.getElementById('fcText').innerText = fcFlipped ? flashcards[fcIndex].a : flashcards[fcIndex].q;
     }
-
     function nextFlashcard() {
       fcIndex = (fcIndex + 1) % flashcards.length;
       fcFlipped = false;
@@ -1664,9 +1883,18 @@
       document.getElementById('fcText').innerText = flashcards[fcIndex].q;
     }
 
-    // Đồng hồ Pomodoro 25:00 chạy thật
-    let pomoSeconds = 25 * 60;
-    let pomoInterval = null;
+    // Nhiệm vụ XP
+    let currentXP = 350;
+    function claimDailyXP(amount, btn) {
+      currentXP += amount;
+      document.getElementById('userXpBadge').innerText = `⭐ ${currentXP} XP`;
+      btn.disabled = true;
+      btn.innerText = "Đã nhận ✓";
+      showToast(`🏆 +${amount} XP! Tổng điểm hiện tại: ${currentXP} XP`);
+    }
+
+    // Pomodoro & Giọng nói
+    let pomoSeconds = 25 * 60, pomoInterval = null;
     function togglePomodoro() {
       const badge = document.getElementById('pomodoroTimer');
       if (pomoInterval) {
@@ -1681,22 +1909,18 @@
           clearInterval(pomoInterval);
           pomoInterval = null;
           pomoSeconds = 25 * 60;
-          showToast("🎉 Hoàn thành 25 phút học tập! Nghỉ giải lao 5 phút nhé.");
+          showToast("🎉 Hoàn thành 25 phút học tập!");
           return;
         }
         pomoSeconds--;
-        const m = String(Math.floor(pomoSeconds / 60)).padStart(2, '0');
-        const s = String(pomoSeconds % 60).padStart(2, '0');
-        badge.innerText = `${m}:${s}`;
+        badge.innerText = `${String(Math.floor(pomoSeconds / 60)).padStart(2, '0')}:${String(pomoSeconds % 60).padStart(2, '0')}`;
       }, 1000);
     }
 
-    // Điều khiển giọng nói (Web Speech API thật nếu trình duyệt hỗ trợ)
     function toggleVoiceCommand() {
       const icon = document.getElementById('voicePulseIcon');
       const status = document.getElementById('voiceStatusText');
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-
       if (!SpeechRecognition) {
         icon.classList.add('listening');
         status.innerText = "Đang nghe lệnh: thử nói 'Giải đề' hoặc 'Thư viện'...";
@@ -1706,12 +1930,10 @@
         }, 2500);
         return;
       }
-
       const recognition = new SpeechRecognition();
       recognition.lang = 'vi-VN';
       icon.classList.add('listening');
       status.innerText = "Đang lắng nghe giọng nói của bạn...";
-
       recognition.onresult = (event) => {
         const transcript = event.results[0][0].transcript.toLowerCase();
         showToast(`🎙️ Bạn vừa nói: "${transcript}"`);
@@ -1721,24 +1943,22 @@
         else if (transcript.includes('kết quả')) switchTab('tab-ketqua');
         else switchTab('tab-hocbai');
       };
-
       recognition.onend = () => {
         icon.classList.remove('listening');
         status.innerText = "Bấm đồng hồ để đếm ngược 25p học tập";
       };
-
       recognition.start();
     }
 
-    // Chuyển Tab chức năng
+    // Chuyển Tab
     function switchTab(tabId) {
       document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
       const targetView = document.getElementById(tabId);
       if (targetView) targetView.classList.add('active');
-
       document.querySelectorAll('.nav-tab').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-target') === tabId);
       });
+      if (tabId === 'tab-thuvien') renderSavedLibrary();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1748,20 +1968,56 @@
       generateSummaryDemo();
     }
 
-    // Kho tài liệu LocalStorage
-    let savedDocs = JSON.parse(localStorage.getItem('educare_saved_docs')) || [
-      { title: "Tóm tắt: Địa lí các ngành kinh tế Việt Nam (Lớp 12)", date: "Hôm nay", tag: "Địa lí 12" },
-      { title: "Sơ đồ: Lâm nghiệp & Thủy sản bền vững (Công nghệ NN)", date: "Hôm qua", tag: "Công nghệ NN 12" }
-    ];
+    // ================= HỆ THỐNG TÀI KHOẢN & LỊCH SỬ RIÊNG TỪNG USER =================
+    function getAllAccounts() {
+      return JSON.parse(localStorage.getItem('educare_all_accounts')) || [];
+    }
+
+    function saveAllAccounts(list) {
+      localStorage.setItem('educare_all_accounts', JSON.stringify(list));
+    }
+
+    function getCurrentUser() {
+      return JSON.parse(localStorage.getItem('educare_current_user'));
+    }
+
+    function getUserDocs(email) {
+      const allDocs = JSON.parse(localStorage.getItem('educare_user_docs_map')) || {};
+      return allDocs[email] || [];
+    }
+
+    function saveUserDocs(email, docs) {
+      const allDocs = JSON.parse(localStorage.getItem('educare_user_docs_map')) || {};
+      allDocs[email] = docs;
+      localStorage.setItem('educare_user_docs_map', JSON.stringify(allDocs));
+    }
 
     function renderSavedLibrary() {
       const container = document.getElementById('savedLibraryList');
-      document.getElementById('statSavedCount').innerText = savedDocs.length;
-      if (!savedDocs.length) {
-        container.innerHTML = '<p style="font-size:0.84rem; color:var(--text-muted);">Chưa có tài liệu nào được lưu.</p>';
+      const user = getCurrentUser();
+
+      if (!user) {
+        document.getElementById('statSavedCount').innerText = '0';
+        container.innerHTML = `
+          <div style="text-align:center; padding:18px 10px;">
+            <div style="font-size:2rem; margin-bottom:6px;">🔒</div>
+            <strong style="display:block; margin-bottom:4px;">Bạn đang ở chế độ Tài khoản Khách</strong>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;">
+              Tài khoản khách không lưu được lịch sử ôn tập. Hãy đăng ký hoặc đăng nhập để lưu trữ bài tóm tắt và đề đã giải riêng cho bạn.
+            </p>
+            <button class="btn-primary-full" onclick="openModal('authModal')">Đăng nhập / Đăng ký ngay</button>
+          </div>
+        `;
         return;
       }
-      container.innerHTML = savedDocs.map((item, idx) => `
+
+      const docs = getUserDocs(user.email);
+      document.getElementById('statSavedCount').innerText = docs.length;
+      if (!docs.length) {
+        container.innerHTML = '<p style="font-size:0.84rem; color:var(--text-muted);">Tài khoản của bạn chưa lưu tài liệu nào. Hãy thử tạo tóm tắt SGK hoặc giải một đề bài nhé!</p>';
+        return;
+      }
+      container.innerHTML = docs.map((item, idx) => `
         <div class="saved-item">
           <div>
             <strong>${item.title}</strong>
@@ -1773,20 +2029,29 @@
     }
 
     function addSavedDoc(title, tag) {
-      savedDocs.unshift({ title, tag, date: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) });
-      localStorage.setItem('educare_saved_docs', JSON.stringify(savedDocs));
+      const user = getCurrentUser();
+      if (!user) {
+        showToast("🔒 Bạn đang dùng tài khoản khách — Đăng nhập để lưu lịch sử!");
+        return false;
+      }
+      const docs = getUserDocs(user.email);
+      docs.unshift({ title, tag, date: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) });
+      saveUserDocs(user.email, docs);
       renderSavedLibrary();
+      return true;
     }
 
     function deleteSavedDoc(idx) {
-      savedDocs.splice(idx, 1);
-      localStorage.setItem('educare_saved_docs', JSON.stringify(savedDocs));
+      const user = getCurrentUser();
+      if (!user) return;
+      const docs = getUserDocs(user.email);
+      docs.splice(idx, 1);
+      saveUserDocs(user.email, docs);
       renderSavedLibrary();
-      showToast("🗑️ Đã xóa tài liệu khỏi kho");
+      showToast("🗑️ Đã xóa khỏi lịch sử tài khoản");
     }
-    renderSavedLibrary();
 
-    // Tạo tóm tắt & sơ đồ SGK
+    // Tóm tắt SGK & Giải đề AI
     function generateSummaryDemo() {
       const chapterText = document.getElementById('chapterSelect').value;
       const box = document.getElementById('summaryResultBox');
@@ -1794,7 +2059,7 @@
       box.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
           <strong style="color:var(--primary);">📌 Sơ đồ & Tóm tắt trọng tâm</strong>
-          <button class="font-btn" onclick="saveCurrentSummary()">+ Lưu vào kho</button>
+          <button class="font-btn" onclick="saveCurrentSummary()">+ Lưu lịch sử</button>
         </div>
         <p><b>Chuyên đề:</b> ${chapterText}</p>
         <ul style="margin:8px 0 0 18px; display:flex; flex-direction:column; gap:4px;">
@@ -1808,11 +2073,13 @@
     function saveCurrentSummary() {
       const subjectText = document.getElementById('subjectSelect').selectedOptions[0].text;
       const chapterText = document.getElementById('chapterSelect').value;
-      addSavedDoc(`Tóm tắt: ${chapterText}`, subjectText);
-      showToast("✅ Đã lưu vào Thư viện của bạn!");
+      if (addSavedDoc(`Tóm tắt: ${chapterText}`, subjectText)) {
+        showToast("✅ Đã lưu vào lịch sử tài khoản của bạn!");
+      } else {
+        openModal('authModal');
+      }
     }
 
-    // Giải đề AI
     function solveExamDemo() {
       const subj = document.getElementById('examSubject').value;
       const prompt = document.getElementById('examPromptInput').value.trim();
@@ -1820,6 +2087,11 @@
         showToast("⚠️ Vui lòng nhập nội dung câu hỏi trước khi giải");
         return;
       }
+      const user = getCurrentUser();
+      const savedNote = user
+        ? "Đã tự động lưu câu hỏi này vào lịch sử tài khoản của bạn."
+        : "<i>(Đang ở chế độ Khách — Đăng nhập để lưu lại bài giải này)</i>";
+
       const box = document.getElementById('examResultBox');
       box.classList.add('show');
       box.innerHTML = `
@@ -1827,12 +2099,13 @@
         <p style="margin-top:6px;"><b>Đề bài:</b> ${prompt}</p>
         <p style="margin-top:6px;"><b>Bước 1 (Nhận diện dạng bài):</b> Xác định dữ kiện đề bài thuộc chuyên đề trọng tâm chương trình GDPT 2018.</p>
         <p style="margin-top:4px;"><b>Bước 2 (Phân tích & Xử lý):</b> Áp dụng kiến thức chuẩn xác để loại trừ các phương án nhiễu.</p>
-        <p style="margin-top:4px;"><b>Kết luận:</b> Đã tự động lưu câu hỏi này vào lịch sử ôn luyện.</p>
+        <p style="margin-top:6px; font-size:0.78rem; color:var(--text-muted);">${savedNote}</p>
       `;
-      addSavedDoc(`Giải đề ${subj}: ${prompt.slice(0, 42)}...`, `Giải đề ${subj}`);
+      if (user) {
+        addSavedDoc(`Giải đề ${subj}: ${prompt.slice(0, 42)}...`, `Giải đề ${subj}`);
+      }
     }
 
-    // Gia sư AI Chat
     function sendTutorMsg() {
       const input = document.getElementById('tutorInput');
       const text = input.value.trim();
@@ -1846,46 +2119,61 @@
       }, 350);
     }
 
-    // ================= QUẢN LÝ TÀI KHOẢN & AVATAR =================
-    let selectedAvatar = localStorage.getItem('educare_avatar') || '🦊';
+    // ================= AVATAR (CHỈ KHI ĐĂNG NHẬP) & QUẢN LÝ TÀI KHOẢN =================
+    let tempAvatar = '🦊';
 
-    function renderAvatarElements() {
+    function renderAvatarBoxes(avatarVal) {
       const previewBox = document.getElementById('avatarPreviewBox');
       const headerMini = document.getElementById('headerAvatarMini');
-      if (selectedAvatar.startsWith('data:image')) {
-        previewBox.innerHTML = `<img src="${selectedAvatar}" alt="Avatar">`;
-        headerMini.innerHTML = `<img src="${selectedAvatar}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`;
+      if (!avatarVal) {
+        headerMini.innerText = '👤';
+        return;
+      }
+      if (avatarVal.startsWith('data:image')) {
+        if (previewBox) previewBox.innerHTML = `<img src="${avatarVal}" alt="Avatar">`;
+        headerMini.innerHTML = `<img src="${avatarVal}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`;
       } else {
-        previewBox.innerText = selectedAvatar;
-        headerMini.innerText = selectedAvatar;
+        if (previewBox) previewBox.innerText = avatarVal;
+        headerMini.innerText = avatarVal;
       }
     }
 
     function selectAnimalAvatar(emoji, btnEl) {
-      selectedAvatar = emoji;
+      if (!getCurrentUser()) return;
+      tempAvatar = emoji;
       document.querySelectorAll('.animal-btn').forEach(b => b.classList.remove('selected'));
       if (btnEl) btnEl.classList.add('selected');
-      renderAvatarElements();
+      renderAvatarBoxes(tempAvatar);
     }
 
     function handleAvatarUpload(event) {
+      if (!getCurrentUser()) return;
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function(e) {
-        selectedAvatar = e.target.result;
+        tempAvatar = e.target.result;
         document.querySelectorAll('.animal-btn').forEach(b => b.classList.remove('selected'));
-        renderAvatarElements();
-        showToast("🖼️ Đã tải ảnh đại diện lên!");
+        renderAvatarBoxes(tempAvatar);
+        showToast("🖼️ Đã chọn ảnh từ máy — bấm Lưu Avatar để áp dụng!");
       };
       reader.readAsDataURL(file);
     }
 
     function saveAvatarOnly() {
-      localStorage.setItem('educare_avatar', selectedAvatar);
-      renderAvatarElements();
-      closeModal('authModal');
-      showToast("✅ Đã cập nhật ảnh đại diện!");
+      const user = getCurrentUser();
+      if (!user) return;
+      user.avatar = tempAvatar;
+      localStorage.setItem('educare_current_user', JSON.stringify(user));
+
+      const accounts = getAllAccounts();
+      const idx = accounts.findIndex(a => a.email === user.email);
+      if (idx !== -1) {
+        accounts[idx].avatar = tempAvatar;
+        saveAllAccounts(accounts);
+      }
+      applyUserUI();
+      showToast("✅ Đã lưu ảnh đại diện mới!");
     }
 
     let authMode = 'register';
@@ -1895,45 +2183,138 @@
       document.getElementById('tabBtnLogin').classList.toggle('active', mode === 'login');
       document.getElementById('nameInputGroup').style.display = mode === 'register' ? 'block' : 'none';
       document.getElementById('gradeRegGroup').style.display = mode === 'register' ? 'block' : 'none';
-      document.getElementById('authSubmitText').innerText = mode === 'register' ? 'Lưu Hồ Sơ & Tạo Tài Khoản' : 'Đăng Nhập Ngay';
+      document.getElementById('authSubmitText').innerText = mode === 'register' ? 'Tạo Tài Khoản & Mở Khóa Tính Năng' : 'Đăng Nhập Tài Khoản';
     }
 
     function handleAuthSubmit() {
-      const email = document.getElementById('authEmail').value.trim();
-      const fullName = document.getElementById('regFullName').value.trim() || email.split('@')[0] || 'Học sinh 12';
-      const grade = document.getElementById('regGrade').value;
-      if (!email) {
-        showToast("⚠️ Vui lòng nhập Email hoặc Tên đăng nhập");
+      const email = document.getElementById('authEmail').value.trim().toLowerCase();
+      const password = document.getElementById('authPassword').value.trim();
+      if (!email || !password) {
+        showToast("⚠️ Vui lòng nhập đầy đủ Email và Mật khẩu");
         return;
       }
-      localStorage.setItem('educare_avatar', selectedAvatar);
-      const userData = { fullName, email, grade };
-      localStorage.setItem('educare_user', JSON.stringify(userData));
+
+      const accounts = getAllAccounts();
+
+      if (authMode === 'register') {
+        const fullName = document.getElementById('regFullName').value.trim() || email.split('@')[0];
+        const grade = document.getElementById('regGrade').value;
+        const exists = accounts.find(a => a.email === email);
+        if (exists) {
+          showToast("⚠️ Email này đã đăng ký! Hãy chuyển sang tab Đăng nhập.");
+          return;
+        }
+        const newAcc = {
+          fullName,
+          email,
+          password,
+          grade,
+          avatar: '🦊',
+          createdAt: new Date().toLocaleDateString('vi-VN')
+        };
+        accounts.push(newAcc);
+        saveAllAccounts(accounts);
+        localStorage.setItem('educare_current_user', JSON.stringify(newAcc));
+        applyUserUI();
+        showToast(`🎉 Đăng ký thành công! Chào ${fullName}`);
+      } else {
+        const found = accounts.find(a => a.email === email && a.password === password);
+        if (!found) {
+          showToast("❌ Sai Email hoặc Mật khẩu (hoặc tài khoản chưa đăng ký)");
+          return;
+        }
+        localStorage.setItem('educare_current_user', JSON.stringify(found));
+        applyUserUI();
+        showToast(`👋 Chào mừng ${found.fullName} quay trở lại!`);
+      }
+    }
+
+    function quickSwitchAccount(email) {
+      const accounts = getAllAccounts();
+      const found = accounts.find(a => a.email === email);
+      if (found) {
+        localStorage.setItem('educare_current_user', JSON.stringify(found));
+        applyUserUI();
+        showToast(`🔄 Đã chuyển sang tài khoản ${found.fullName}`);
+      }
+    }
+
+    function deleteRegisteredAccount(email) {
+      let accounts = getAllAccounts().filter(a => a.email !== email);
+      saveAllAccounts(accounts);
+      const curr = getCurrentUser();
+      if (curr && curr.email === email) {
+        localStorage.removeItem('educare_current_user');
+      }
       applyUserUI();
-      closeModal('authModal');
-      showToast(`👋 Chào mừng ${fullName} đến với EduCare AI!`);
+      showToast("🗑️ Đã xóa tài khoản khỏi danh sách");
+    }
+
+    function renderAccountsManager() {
+      const accounts = getAllAccounts();
+      const html = !accounts.length
+        ? '<p style="font-size:0.78rem; color:var(--text-muted);">Chưa có tài khoản nào được đăng ký trên trình duyệt này.</p>'
+        : accounts.map(acc => `
+          <div class="saved-item" style="padding:8px 10px;">
+            <div style="min-width:0;">
+              <strong style="font-size:0.82rem; display:block;">${acc.avatar && !acc.avatar.startsWith('data:') ? acc.avatar : '👤'} ${acc.fullName}</strong>
+              <span style="font-size:0.71rem; color:var(--text-muted);">${acc.email} • ${acc.grade}</span>
+            </div>
+            <div style="display:flex; gap:5px; flex-shrink:0;">
+              <button class="font-btn" onclick="quickSwitchAccount('${acc.email}')">Dùng</button>
+              <button class="font-btn" style="color:#dc2626;" onclick="deleteRegisteredAccount('${acc.email}')">Xóa</button>
+            </div>
+          </div>
+        `).join('');
+
+      document.getElementById('registeredAccountsList').innerHTML = html;
+      document.getElementById('registeredAccountsListLoggedIn').innerHTML = html;
+    }
+
+    function exportAccountsCSV() {
+      const accounts = getAllAccounts();
+      if (!accounts.length) {
+        showToast("⚠️ Chưa có tài khoản nào để xuất file");
+        return;
+      }
+      const csvRows = ["Ho ten,Email,Khoi lop,Ngay tao"];
+      accounts.forEach(a => csvRows.push(`"${a.fullName}","${a.email}","${a.grade}","${a.createdAt || ''}"`));
+      const blob = new Blob(["﻿" + csvRows.join("
+")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Danh_sach_tai_khoan_EduCare.csv";
+      a.click();
+      showToast("📥 Đã tải xuống danh sách tài khoản (.CSV)!");
     }
 
     function handleLogout() {
-      localStorage.removeItem('educare_user');
+      localStorage.removeItem('educare_current_user');
       applyUserUI();
-      closeModal('authModal');
-      showToast("Đã đăng xuất tài khoản");
+      showToast("Đã đăng xuất về chế độ Khách");
     }
 
     function applyUserUI() {
-      renderAvatarElements();
-      const savedUser = JSON.parse(localStorage.getItem('educare_user'));
-      if (savedUser) {
-        document.getElementById('headerUserName').innerText = savedUser.fullName;
-        document.getElementById('welcomeBannerTitle').innerText = `Chào ${savedUser.fullName}!`;
+      const user = getCurrentUser();
+      renderAccountsManager();
+      renderSavedLibrary();
+
+      if (user) {
+        tempAvatar = user.avatar || '🦊';
+        renderAvatarBoxes(tempAvatar);
+        document.getElementById('headerUserName').innerText = user.fullName;
+        document.getElementById('welcomeBannerTitle').innerText = `Chào ${user.fullName}!`;
+        document.getElementById('accountStorageStatus').innerHTML = `Tài khoản: <b>${user.fullName} (Đang lưu lịch sử)</b>`;
         document.getElementById('loggedOutSection').style.display = 'none';
         document.getElementById('loggedInSection').style.display = 'block';
-        document.getElementById('profileDisplayName').innerText = savedUser.fullName;
-        document.getElementById('profileDisplayMeta').innerText = `${savedUser.email} • ${savedUser.grade}`;
+        document.getElementById('profileDisplayName').innerText = user.fullName;
+        document.getElementById('profileDisplayMeta').innerText = `${user.email} • ${user.grade}`;
       } else {
-        document.getElementById('headerUserName').innerText = 'Tài khoản';
+        renderAvatarBoxes(null);
+        document.getElementById('headerUserName').innerText = 'Khách';
         document.getElementById('welcomeBannerTitle').innerText = 'Chinh phục kỳ thi THPT 2027';
+        document.getElementById('accountStorageStatus').innerHTML = `Chế độ khách: <b>Đăng nhập để lưu lịch sử</b>`;
         document.getElementById('loggedOutSection').style.display = 'block';
         document.getElementById('loggedInSection').style.display = 'none';
       }
@@ -1947,7 +2328,6 @@
       showToast("👑 Đã kích hoạt huy hiệu EduCare PRO!");
     }
 
-    // Modals & Trợ năng
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
     function closeModalOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
