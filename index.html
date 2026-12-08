@@ -183,7 +183,7 @@
       font-size: 0.72rem;
       font-weight: 600;
       cursor: pointer;
-      max-width: 112px;
+      max-width: 118px;
       height: 30px;
     }
 
@@ -470,12 +470,14 @@
       border-top: 1px solid rgba(255, 255, 255, 0.12);
       font-size: 0.72rem;
       color: #dbeafe;
+      gap: 8px;
     }
 
     .quota-link {
       color: #fde047;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     /* ================= 4 QUICK ACTIONS ================= */
@@ -902,7 +904,7 @@
 
     /* ================= CHAT GIA SƯ ================= */
     .chat-box {
-      max-height: 260px;
+      max-height: 280px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -918,7 +920,8 @@
       padding: 9px 12px;
       border-radius: 12px;
       font-size: 0.83rem;
-      max-width: 85%;
+      max-width: 88%;
+      line-height: 1.5;
     }
 
     .chat-msg.ai {
@@ -1176,60 +1179,110 @@
       box-shadow: var(--shadow-sm);
     }
 
-    /* ================= SƠ ĐỒ TƯ DUY TRỰC QUAN ================= */
-    .mindmap-canvas {
+    /* ================= SƠ ĐỒ TƯ DUY THỰC THỤ (CÂY NHÁNH AI) ================= */
+    .mindmap-scroll-wrap {
+      overflow-x: auto;
       background: var(--bg-card);
       border: 1.5px solid var(--border-color);
       border-radius: 14px;
-      padding: 14px 10px;
+      padding: 16px 14px;
       margin: 10px 0 12px;
-      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
-    .mm-root {
-      background: linear-gradient(135deg, #2563eb, #4f46e5);
-      color: #fff;
+    .mindmap-tree {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      min-width: 680px;
+    }
+    .mm-center-hub {
+      background: linear-gradient(135deg, #1d4ed8, #4f46e5);
+      color: #ffffff;
       font-weight: 800;
-      font-size: 0.84rem;
-      padding: 9px 14px;
-      border-radius: 999px;
+      font-size: 0.85rem;
+      padding: 14px 18px;
+      border-radius: 20px;
       text-align: center;
-      margin: 0 auto 12px;
-      max-width: 94%;
-      box-shadow: 0 4px 12px rgba(37,99,235,0.28);
-    }
-    .mm-branches {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
+      max-width: 195px;
+      min-width: 155px;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
       position: relative;
+      flex-shrink: 0;
     }
-    @media (max-width: 420px) {
-      .mm-branches { grid-template-columns: 1fr; }
+    .mm-branches-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-left: 3px solid #93c5fd;
+      padding-left: 16px;
     }
-    .mm-node {
-      border-radius: 12px;
-      padding: 9px 11px;
-      border-left: 4px solid #3b82f6;
-      background: var(--bg-subtle);
-      font-size: 0.77rem;
-    }
-    .mm-node.n1 { border-left-color: #2563eb; }
-    .mm-node.n2 { border-left-color: #10b981; }
-    .mm-node.n3 { border-left-color: #f59e0b; }
-    .mm-node.n4 { border-left-color: #ec4899; }
-    .mm-node-title {
-      font-weight: 800;
-      margin-bottom: 4px;
+    .mm-branch-row {
       display: flex;
       align-items: center;
-      gap: 5px;
-      color: var(--text-primary);
+      gap: 10px;
     }
-    .mm-node ul {
-      padding-left: 15px;
-      margin: 0;
+    .mm-branch-pill {
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 8px 13px;
+      border-radius: 12px;
+      min-width: 145px;
+      max-width: 175px;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
+      flex-shrink: 0;
+    }
+    .mm-leaves-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-left: 10px;
+      border-left: 2.5px solid #cbd5e1;
+    }
+    .mm-leaf-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      max-width: 280px;
+    }
+    .mm-leaf-card strong {
+      display: block;
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+    .mm-leaf-card span {
+      display: block;
       color: var(--text-secondary);
-      line-height: 1.45;
+      font-size: 0.7rem;
+      margin-top: 2px;
+    }
+    .solve-mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .solve-mode-opt {
+      cursor: pointer;
+      padding: 9px 10px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-subtle);
+      font-size: 0.77rem;
+      font-weight: 700;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .solve-mode-opt.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
     }
 
     /* ================= PHÒNG THI THẬT ĐGNL (FULL EXAM CBT OVERLAY) ================= */
@@ -1327,7 +1380,6 @@
       gap: 8px;
       flex-shrink: 0;
     }
-
   </style>
 </head>
 <body>
@@ -1388,11 +1440,11 @@
             <h2 class="hero-title" id="welcomeBannerTitle">Chinh phục kỳ thi THPT 2027</h2>
           </div>
           <div class="countdown-pill">
-            <strong id="examDaysLeft">185 ngày</strong>
-            <span>đến thi TN THPT</span>
+            <strong id="examDaysLeft">... ngày</strong>
+            <span>đến thi TN THPT 2027</span>
           </div>
         </div>
-        <p class="hero-sub">Hệ thống ôn luyện chuẩn SGK Kết nối tri thức & ĐGNL (V-ACT, H-SCA, HSA)</p>
+        <p class="hero-sub">Hệ thống ôn luyện chuẩn SGK Kết nối tri thức & ĐGNL (V-ACT, H-SCA, HSA, TSA)</p>
 
         <div class="stats-grid">
           <div class="stat-box">
@@ -1599,14 +1651,14 @@
             <strong>Hoàn thành 1 câu Trắc nghiệm 60 giây</strong>
             <p style="font-size:0.71rem; color:var(--text-muted);">Cộng ngay +50 XP vào hồ sơ học tập</p>
           </div>
-          <button type="button" class="font-btn" onclick="claimDailyXP(50, this)">Nhận +50 XP</button>
+          <button type="button" class="font-btn" id="btnQuestQuiz" onclick="claimDailyXP(50, this)">Nhận +50 XP</button>
         </div>
         <div class="quest-item" style="margin-bottom:0;">
           <div style="font-size:0.8rem;">
             <strong>Lật 3 thẻ Flashcard ôn tập kiến thức</strong>
             <p style="font-size:0.71rem; color:var(--text-muted);">Cộng ngay +40 XP rèn trí nhớ</p>
           </div>
-          <button type="button" class="font-btn" onclick="claimDailyXP(40, this)">Nhận +40 XP</button>
+          <button type="button" class="font-btn" id="btnQuestFlashcard" onclick="claimDailyXP(40, this)">Nhận +40 XP</button>
         </div>
       </section>
 
@@ -1621,7 +1673,7 @@
             <span>✓ Giải đề AI & Chấm tự luận không giới hạn</span>
           </div>
           <div class="pro-feat-item">
-            <span>✓ Luyện đề V-ACT, H-SCA, HSA chuẩn cấu trúc</span>
+            <span>✓ Luyện đề V-ACT, H-SCA, HSA, TSA chuẩn cấu trúc</span>
           </div>
           <div class="pro-feat-item">
             <span>✓ Gia sư AI phân tích lỗ hổng từng chuyên đề</span>
@@ -1669,7 +1721,7 @@
         </div>
 
         <div style="margin-top:14px;">
-          <label class="form-label">2. Kho đề tổng hợp các năm vừa rồi (2023 – 2026):</label>
+          <label class="form-label">2. Kho đề tổng hợp các năm vừa rồi (2024 – 2026):</label>
           <div id="dgnlPastPapersList"></div>
         </div>
       </section>
@@ -1710,21 +1762,6 @@
         <button type="button" class="btn-primary-full" onclick="generateDgnlLiveTest()">
           <span>🤖 AI Tạo Đề Luyện Mới & Làm Bài Ngay</span>
         </button>
-
-        <div id="dgnlLiveArena" style="display:none; margin-top:14px; border-top:1px solid var(--border-color); padding-top:14px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; background:var(--primary-light); padding:8px 12px; border-radius:10px;">
-            <strong id="dgnlTestTitle" style="font-size:0.82rem; color:var(--primary);">Đề luyện tập ĐGNL</strong>
-            <span id="dgnlTimerDisplay" style="font-size:0.8rem; font-weight:800; color:#dc2626;">⏱️ 15:00</span>
-          </div>
-
-          <div id="dgnlQuestionsContainer"></div>
-
-          <button type="button" class="btn-primary-full" style="margin-top:12px; background:linear-gradient(135deg, #059669, #10b981);" onclick="submitDgnlLiveTest()">
-            <span>✅ Nộp Bài & Xem Điểm + Giải Thích Chi Tiết</span>
-          </button>
-
-          <div class="result-box" id="dgnlScoreSummaryBox"></div>
-        </div>
       </section>
     </div>
 
@@ -1738,7 +1775,6 @@
             </div>
             <span>Giải Đề & Phân Tích Đáp Án AI</span>
           </div>
-
         </div>
 
         <div class="form-group">
@@ -1782,8 +1818,22 @@
           <textarea class="form-textarea" id="examPromptInput" placeholder="Dán câu hỏi hoặc ghi chú (Ví dụ: Giải chi tiết câu 1 đến câu 28 trong file Word/PDF đính kèm và giải thích từng đáp án)..."></textarea>
         </div>
 
+        <div class="form-group">
+          <label class="form-label">4. Chọn chế độ xuất lời giải (Chuẩn TNTHPT 2027)</label>
+          <div class="solve-mode-grid">
+            <label class="solve-mode-opt active" id="lblModeDetailed" onclick="selectSolveMode('detailed')">
+              <input type="radio" name="examSolveMode" value="detailed" checked style="display:none;">
+              <span>🔍 Giải chi tiết + Giải thích</span>
+            </label>
+            <label class="solve-mode-opt" id="lblModeShort" onclick="selectSolveMode('short')">
+              <input type="radio" name="examSolveMode" value="short" style="display:none;">
+              <span>⚡ Giải ngắn gọn tóm tắt ĐA</span>
+            </label>
+          </div>
+        </div>
+
         <button type="button" class="btn-primary-full" id="btnSolveExamMain" onclick="solveExamDemo()">
-          <span>⚡ Phân Tích & Giải Chi Tiết Từng Bước</span>
+          <span>⚡ Phân Tích & Giải Đề Chuẩn 2027</span>
         </button>
         <div class="result-box" id="examResultBox"></div>
       </section>
@@ -1799,10 +1849,11 @@
             </div>
             <span>Gia Sư AI 1-1 Thông Minh</span>
           </div>
+          <button type="button" class="font-btn" onclick="clearTutorChat()">Làm mới</button>
         </div>
         <div class="chat-box" id="tutorChatBox">
           <div class="chat-msg ai">
-            Chào bạn! Mình là Gia sư EduCare AI. Bạn cần hỗ trợ bài tập SGK Kết nối tri thức hay mẹo giải nhanh các câu tư duy logic V-ACT, H-SCA? Cứ nhắn cho mình nhé!
+            Chào bạn! Mình là Gia sư EduCare AI. Bạn cần hỗ trợ bài tập SGK Kết nối tri thức hay mẹo giải nhanh các câu tư duy logic V-ACT, H-SCA, HSA, TSA? Cứ nhắn cho mình nhé!
           </div>
         </div>
         <div style="display:flex; gap:8px;">
@@ -1822,6 +1873,7 @@
             </div>
             <span>Kho Tài Liệu & Lịch Sử Đã Lưu</span>
           </div>
+          <button type="button" class="font-btn" onclick="syncCloudStateNow()" id="btnSyncCloud">☁️ Đồng bộ</button>
         </div>
         <div id="savedLibraryList"></div>
       </section>
@@ -1852,7 +1904,6 @@
       <span>Cài App</span>
     </button>
   </nav>
-
 
   <!-- ================= PHÒNG THI ĐGNL TRỰC TUYẾN CHUẨN CẤU TRÚC THẬT ================= -->
   <div class="cbt-exam-overlay" id="cbtExamOverlay">
@@ -1936,6 +1987,13 @@
           <span id="authSubmitText">Tạo Tài Khoản & Mở Khóa Tính Năng</span>
         </button>
 
+        <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border-color);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span class="form-label" style="margin:0;">Tài khoản đã lưu trên trình duyệt:</span>
+            <button type="button" class="font-btn" onclick="exportAccountsCSV()">📥 Xuất CSV</button>
+          </div>
+          <div id="registeredAccountsList"></div>
+        </div>
       </div>
 
       <div id="loggedInSection" style="display:none;">
@@ -1974,6 +2032,13 @@
           <button type="button" class="btn-primary-full" style="background:#dc2626;" onclick="handleLogout()">Đăng xuất</button>
         </div>
 
+        <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border-color);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span class="form-label" style="margin:0;">Danh sách tài khoản trên trình duyệt:</span>
+            <button type="button" class="font-btn" onclick="exportAccountsCSV()">📥 Xuất CSV</button>
+          </div>
+          <div id="registeredAccountsListLoggedIn"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -2102,6 +2167,17 @@
       clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => toast.classList.remove('show'), 2700);
     }
+
+    /* ================= ĐẾM NGƯỢC ĐỘNG ĐẾN KỲ THI TN THPT 2027 ================= */
+    (function updateExamCountdown() {
+      const el = document.getElementById('examDaysLeft');
+      if (!el) return;
+      // Mốc dự kiến kỳ thi tốt nghiệp THPT 2027 (cuối tháng 6/2027)
+      const target = new Date('2027-06-25T07:30:00+07:00').getTime();
+      const now = Date.now();
+      const diffDays = Math.max(0, Math.ceil((target - now) / (1000 * 60 * 60 * 24)));
+      el.innerText = `${diffDays} ngày`;
+    })();
 
     /* ================= DỮ LIỆU SGK KẾT NỐI TRI THỨC ĐẦY ĐỦ TỪNG BÀI RIÊNG LẺ (LỚP 10, 11, 12) ================= */
     const curriculumByGrade = {
@@ -2923,22 +2999,22 @@
     /* ================= PHÒNG THI THẬT ĐGNL (ĐỦ TOÀN BỘ CÂU THEO BỘ ĐỀ: 120 CÂU V-ACT, 50 CÂU H-SCA, 150 CÂU HSA, 100 CÂU TSA) ================= */
     const dgnlPastDatabase = {
       vact: [
-        { title: "Đề Minh Họa V-ACT 2026 (Cấu trúc GDPT 2018)", year: "2026", info: "Đủ 120 câu • 150 phút • Thang điểm 1200", examCode: "vact", totalQ: 120, minutes: 150, maxScore: 1200 },
-        { title: "Đề Chính Thức V-ACT Đợt 1 Năm 2025", year: "2025", info: "Đủ 120 câu • Ngôn ngữ - Toán - Tư duy Khoa học", examCode: "vact", totalQ: 120, minutes: 150, maxScore: 1200 },
-        { title: "Đề Chính Thức ĐGNL ĐHQG TP.HCM Năm 2024", year: "2024", info: "Đủ 120 câu trắc nghiệm khách quan (150 phút)", examCode: "vact", totalQ: 120, minutes: 150, maxScore: 1200 }
+        { title: "Đề Minh Họa V-ACT 2027 (Cấu trúc Chuẩn TNTHPT 2027)", year: "2027", info: "Đủ 120 câu • 150 phút • Thang điểm 1200", examCode: "vact", totalQ: 120, minutes: 150, maxScore: 1200 },
+        { title: "Đề Chính Thức V-ACT Năm 2026", year: "2026", info: "Đủ 120 câu • Ngôn ngữ - Toán - Tư duy Khoa học", examCode: "vact", totalQ: 120, minutes: 150, maxScore: 1200 },
+        { title: "Đề Chính Thức ĐGNL ĐHQG TP.HCM Năm 2025", year: "2025", info: "Đủ 120 câu trắc nghiệm khách quan (150 phút)", examCode: "vact", totalQ: 120, minutes: 150, maxScore: 1200 }
       ],
       hsca: [
-        { title: "Đề Minh Họa H-SCA ĐHSP TP.HCM 2026 (Môn Địa lí)", year: "2026", info: "Đủ 50 câu chuyên biệt • 90 phút • Thang điểm 10", examCode: "hsca", totalQ: 50, minutes: 90, maxScore: 10 },
-        { title: "Đề Chính Thức H-SCA ĐHSP TP.HCM 2025 (Ngữ văn & KHXH)", year: "2025", info: "Đủ 50 câu • Đọc hiểu & Vận dụng chuyên sâu", examCode: "hsca", totalQ: 50, minutes: 90, maxScore: 10 },
-        { title: "Bộ Đề ĐGNL Chuyên Biệt H-SCA Năm 2024", year: "2024", info: "Đủ 50 câu chuẩn cấu trúc thi trên máy tính", examCode: "hsca", totalQ: 50, minutes: 90, maxScore: 10 }
+        { title: "Đề Minh Họa H-SCA ĐHSP TP.HCM 2027 (Môn Địa lí)", year: "2027", info: "Đủ 50 câu chuyên biệt • 90 phút • Thang điểm 10", examCode: "hsca", totalQ: 50, minutes: 90, maxScore: 10 },
+        { title: "Đề Chính Thức H-SCA ĐHSP TP.HCM 2026 (Ngữ văn & KHXH)", year: "2026", info: "Đủ 50 câu • Đọc hiểu & Vận dụng chuyên sâu", examCode: "hsca", totalQ: 50, minutes: 90, maxScore: 10 },
+        { title: "Bộ Đề ĐGNL Chuyên Biệt H-SCA Năm 2025", year: "2025", info: "Đủ 50 câu chuẩn cấu trúc thi trên máy tính", examCode: "hsca", totalQ: 50, minutes: 90, maxScore: 10 }
       ],
       hsa: [
-        { title: "Đề Tham Khảo HSA ĐHQG Hà Nội 2026", year: "2026", info: "Đủ 150 câu • 195 phút • Thang điểm 150", examCode: "hsa", totalQ: 150, minutes: 195, maxScore: 150 },
-        { title: "Đề Thực Chiến HSA Các Đợt Thi Năm 2025", year: "2025", info: "Đủ 150 câu • Định lượng - Định tính - Khoa học", examCode: "hsa", totalQ: 150, minutes: 195, maxScore: 150 }
+        { title: "Đề Tham Khảo HSA ĐHQG Hà Nội 2027", year: "2027", info: "Đủ 150 câu • 195 phút • Thang điểm 150", examCode: "hsa", totalQ: 150, minutes: 195, maxScore: 150 },
+        { title: "Đề Thực Chiến HSA Các Đợt Thi Năm 2026", year: "2026", info: "Đủ 150 câu • Định lượng - Định tính - Khoa học", examCode: "hsa", totalQ: 150, minutes: 195, maxScore: 150 }
       ],
       tsa: [
-        { title: "Đề Minh Họa Đánh Giá Tư Duy TSA Bách Khoa 2026", year: "2026", info: "Đủ 100 câu • 150 phút • Thang điểm 100", examCode: "tsa", totalQ: 100, minutes: 150, maxScore: 100 },
-        { title: "Tổng Hợp Đề Thi TSA Các Kíp Thi Năm 2025", year: "2025", info: "Đủ 100 câu • Tư duy Toán - Đọc hiểu - Giải quyết VĐ", examCode: "tsa", totalQ: 100, minutes: 150, maxScore: 100 }
+        { title: "Đề Minh Họa Đánh Giá Tư Duy TSA Bách Khoa 2027", year: "2027", info: "Đủ 100 câu • 150 phút • Thang điểm 100", examCode: "tsa", totalQ: 100, minutes: 150, maxScore: 100 },
+        { title: "Tổng Hợp Đề Thi TSA Các Kíp Thi Năm 2026", year: "2026", info: "Đủ 100 câu • Tư duy Toán - Đọc hiểu - Giải quyết VĐ", examCode: "tsa", totalQ: 100, minutes: 150, maxScore: 100 }
       ]
     };
 
@@ -3027,7 +3103,7 @@
             <p style="font-size:0.73rem; color:var(--text-muted);">${item.info}</p>
           </div>
           <button type="button" class="font-btn" style="background:var(--primary); color:#fff; border:none; flex-shrink:0;"
-            onclick="openFullCbtExam('${item.examCode}', '${item.title}', ${item.totalQ}, ${item.minutes}, ${item.maxScore})">
+            onclick="openFullCbtExam('${item.examCode}', '${item.title.replace(/'/g, "\\'")}', ${item.totalQ}, ${item.minutes}, ${item.maxScore})">
             Vào thi (${item.totalQ} câu)
           </button>
         </div>
@@ -3219,6 +3295,8 @@
       const total = cbtState.questions.length;
       const finalScore = ((correct / total) * cbtState.maxScore).toFixed(cbtState.maxScore === 10 ? 2 : 0);
 
+      recordPracticeQuestions(total);
+
       const banner = document.getElementById('cbtResultBanner');
       banner.style.display = 'block';
       banner.innerHTML = `
@@ -3235,6 +3313,46 @@
       addSavedDoc(`${cbtState.title} — Đạt ${finalScore}/${cbtState.maxScore}đ (${correct}/${total} câu)`, "Thi thử ĐGNL");
       showToast(`🏆 Hoàn thành bài thi: ${correct}/${total} câu đúng!`);
     }
+
+    /* ================= TIẾN ĐỘ LUYỆN TẬP & MỤC TIÊU HÔM NAY ================= */
+    function getPracticeStats() {
+      try {
+        return JSON.parse(safeStorage.getItem('educare_practice_stats')) || { totalQuestions: 175, todayDone: 5, todayTarget: 20, streakDays: 5 };
+      } catch (e) {
+        return { totalQuestions: 175, todayDone: 5, todayTarget: 20, streakDays: 5 };
+      }
+    }
+
+    function savePracticeStats(st) {
+      safeStorage.setItem('educare_practice_stats', JSON.stringify(st));
+      renderPracticeStats();
+      syncCloudStateNow(true);
+    }
+
+    function recordPracticeQuestions(count) {
+      const st = getPracticeStats();
+      st.totalQuestions = (st.totalQuestions || 175) + count;
+      st.todayDone = (st.todayDone || 0) + count;
+      savePracticeStats(st);
+    }
+
+    function renderPracticeStats() {
+      const st = getPracticeStats();
+      const qEl = document.getElementById('statQuestionCount');
+      const sEl = document.getElementById('statStreakCount');
+      const pTxt = document.getElementById('todayProgressText');
+      const pPct = document.getElementById('todayPercentText');
+      const pBar = document.getElementById('todayProgressBar');
+      if (qEl) qEl.innerText = st.totalQuestions;
+      if (sEl) sEl.innerText = `${st.streakDays || 5} ngày`;
+      const target = st.todayTarget || 20;
+      const done = st.todayDone || 0;
+      const pct = Math.min(100, Math.round((done / target) * 100));
+      if (pTxt) pTxt.innerText = `${done} / ${target}`;
+      if (pPct) pPct.innerText = `${pct}%`;
+      if (pBar) pBar.style.width = `${pct}%`;
+    }
+    renderPracticeStats();
 
     /* ================= MINI QUIZ 60 GIÂY TRANG CHỦ (30 CÂU ĐA MÔN + XÁO TRỘN KHÔNG LẶP) ================= */
     const miniQuizzes = [
@@ -3294,7 +3412,8 @@
         if (idx === correctIdx) b.classList.add('correct');
         else if (idx === selectedIdx) b.classList.add('wrong');
       });
-      if (selectedIdx === correctIdx) showToast("🎉 Chính xác! Cộng thêm 1 câu hoàn thành.");
+      recordPracticeQuestions(1);
+      if (selectedIdx === correctIdx) showToast("🎉 Chính xác! +1 câu hoàn thành.");
       else showToast("❌ Chưa chính xác, xem đáp án màu xanh nhé!");
     }
     function nextMiniQuiz() {
@@ -3335,12 +3454,19 @@
     }
 
     /* ================= NHIỆM VỤ XP ================= */
-    let currentXP = 350;
+    let currentXP = parseInt(safeStorage.getItem('educare_xp') || '350', 10) || 350;
+    (function initXpDisplay() {
+      const badge = document.getElementById('userXpBadge');
+      if (badge) badge.innerText = `⭐ ${currentXP} XP`;
+    })();
+
     function claimDailyXP(amount, btn) {
       currentXP += amount;
+      safeStorage.setItem('educare_xp', String(currentXP));
       document.getElementById('userXpBadge').innerText = `⭐ ${currentXP} XP`;
       btn.disabled = true;
       btn.innerText = "Đã nhận ✓";
+      syncCloudStateNow(true);
       showToast(`🏆 +${amount} XP! Tổng điểm hiện tại: ${currentXP} XP`);
     }
 
@@ -3360,6 +3486,7 @@
           clearInterval(pomoInterval);
           pomoInterval = null;
           pomoSeconds = 25 * 60;
+          badge.innerText = "25:00";
           showToast("🎉 Hoàn thành 25 phút học tập!");
           return;
         }
@@ -3374,11 +3501,12 @@
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition) {
         icon.classList.add('listening');
-        status.innerText = "Đang nghe lệnh: thử nói 'Luyện đánh giá năng lực'...";
+        status.innerText = "Trình duyệt chưa hỗ trợ Web Speech — chuyển sang Luyện ĐGNL...";
         setTimeout(() => {
           icon.classList.remove('listening');
           status.innerText = "Bấm đồng hồ để đếm ngược 25p học tập";
-        }, 2500);
+          switchTab('tab-dgnl');
+        }, 1200);
         return;
       }
       const recognition = new SpeechRecognition();
@@ -3505,6 +3633,7 @@
       docs.unshift({ title, tag, date: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) });
       saveUserDocs(user.email, docs);
       renderSavedLibrary();
+      syncCloudStateNow(true);
       return true;
     }
 
@@ -3515,6 +3644,7 @@
       docs.splice(idx, 1);
       saveUserDocs(user.email, docs);
       renderSavedLibrary();
+      syncCloudStateNow(true);
       showToast("🗑️ Đã xóa khỏi lịch sử tài khoản");
     }
 
@@ -3561,40 +3691,104 @@
       ];
     }
 
-    function generateSummaryDemo() {
+    function renderMindmapTreeHTML(mm) {
+      const palette = ['#2563eb', '#059669', '#d97706', '#dc2626', '#7c3aed', '#0891b2'];
+      const branches = (mm.branches || []).map((b, idx) => {
+        const col = b.color || palette[idx % palette.length];
+        const leaves = (b.nodes || []).map(n => `
+          <div class="mm-leaf-card" style="border-left: 3px solid ${col};">
+            <strong>${n.text || ''}</strong>
+            ${n.sub && n.sub.length ? `<span>• ${n.sub.join(' • ')}</span>` : ''}
+          </div>
+        `).join('');
+        return `
+          <div class="mm-branch-row">
+            <div class="mm-branch-pill" style="background:${col};">${b.title}</div>
+            <div class="mm-leaves-col" style="border-left-color:${col};">${leaves}</div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="mindmap-scroll-wrap">
+          <div class="mindmap-tree">
+            <div class="mm-center-hub">📌 ${mm.center}</div>
+            <div class="mm-branches-col">${branches}</div>
+          </div>
+        </div>
+        <p style="font-size:0.71rem; color:var(--text-muted); text-align:right; margin-top:-6px; margin-bottom:8px;">↔️ Vuốt ngang để xem toàn bộ nhánh sơ đồ tư duy</p>
+      `;
+    }
+
+    async function generateSummaryDemo() {
       const grade = document.getElementById('gradeSelect').value;
       const subjectSelect = document.getElementById('subjectSelect');
       const subjectVal = subjectSelect.value;
       const subjectName = subjectSelect.selectedOptions[0].text;
       const chapterText = document.getElementById('chapterSelect').value;
-      const branches = buildMindmapBranches(subjectVal, chapterText);
 
       const box = document.getElementById('summaryResultBox');
       box.classList.add('show');
       box.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px;">
-          <strong style="color:var(--primary);">🧠 Sơ Đồ Tư Duy & Tóm Tắt (Lớp ${grade} • ${subjectName})</strong>
-          <button type="button" class="font-btn" onclick="saveCurrentSummary()">+ Lưu lịch sử</button>
-        </div>
-
-        <div class="mindmap-canvas">
-          <div class="mm-root">📌 ${chapterText}</div>
-          <div class="mm-branches">
-            ${branches.map((b, i) => `
-              <div class="mm-node n${(i % 4) + 1}">
-                <div class="mm-node-title">${b.title}</div>
-                <ul>
-                  ${b.items.map(it => `<li>${it}</li>`).join('')}
-                </ul>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-
-        <div style="font-size:0.8rem; color:var(--text-secondary); background:var(--bg-card); padding:10px 12px; border-radius:10px; border:1px solid var(--border-color);">
-          <strong>📝 Tóm tắt cốt lõi:</strong> Để làm chủ <b>${chapterText}</b> (SGK Kết nối tri thức Lớp ${grade}), bạn cần nắm chắc 4 nhánh kiến thức trên sơ đồ: từ <i>khái niệm nền tảng → quy luật/công thức → vận dụng thực tiễn → nhận diện bẫy trắc nghiệm Đúng/Sai</i>.
+        <div style="display:flex; align-items:center; gap:8px; color:var(--primary); font-weight:700; font-size:0.84rem;">
+          <span>⏳ AI đang phân tích kiến thức Lớp ${grade} (${subjectName}) và vẽ sơ đồ tư duy theo Chuẩn TNTHPT 2027...</span>
         </div>
       `;
+
+      const fallbackBranches = buildMindmapBranches(subjectVal, chapterText).map((b, idx) => ({
+        title: b.title,
+        color: ['#2563eb', '#059669', '#d97706', '#e11d48'][idx % 4],
+        nodes: b.items.map(it => ({ text: it, sub: [] }))
+      }));
+
+      try {
+        const prompt = `Bạn là chuyên gia sư phạm và luyện thi TNTHPT 2027 (SGK Kết nối tri thức với cuộc sống).
+Hãy phân tích bài học sau thành SƠ ĐỒ TƯ DUY (Mindmap) phân cấp chặt chẽ, súc tích bằng từ khóa trọng tâm, cập nhật dữ liệu và định hướng thi TNTHPT 2027 (tuyệt đối không dùng cụm từ GDPT 2018):
+Môn: ${subjectName} - Lớp ${grade}
+Bài học: ${chapterText}
+
+Trả về DUY NHẤT JSON hợp lệ (không bọc markdown) theo mẫu:
+{
+  "center": "Tên bài học ngắn gọn",
+  "branches": [
+    {
+      "title": "Nhánh 1: Khái niệm & Bản chất",
+      "color": "#2563eb",
+      "nodes": [
+        { "text": "Từ khóa chính 1", "sub": ["Ý chi tiết A", "Ý chi tiết B"] },
+        { "text": "Từ khóa chính 2", "sub": ["Ý chi tiết C"] }
+      ]
+    }
+  ],
+  "summary": "Đoạn tóm tắt cốt lõi 2-3 câu bám sát trọng tâm thi TNTHPT 2027."
+}`;
+
+        const rawText = await callGeminiDirectOrGas(prompt, [], true, 'mindmap');
+        const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+        const parsed = JSON.parse(cleaned);
+
+        box.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px;">
+            <strong style="color:var(--primary);">🧠 Sơ Đồ Tư Duy AI (Lớp ${grade} • ${subjectName} • Chuẩn 2027)</strong>
+            <button type="button" class="font-btn" onclick="saveCurrentSummary()">+ Lưu lịch sử</button>
+          </div>
+          ${renderMindmapTreeHTML(parsed)}
+          <div style="font-size:0.8rem; color:var(--text-secondary); background:var(--bg-card); padding:10px 12px; border-radius:10px; border:1px solid var(--border-color);">
+            <strong>📝 Tóm tắt trọng tâm Chuẩn TNTHPT 2027:</strong> ${parsed.summary || ''}
+          </div>
+        `;
+      } catch (err) {
+        box.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px;">
+            <strong style="color:var(--primary);">🧠 Sơ Đồ Tư Duy (Lớp ${grade} • ${subjectName} • Chuẩn 2027)</strong>
+            <button type="button" class="font-btn" onclick="saveCurrentSummary()">+ Lưu lịch sử</button>
+          </div>
+          ${renderMindmapTreeHTML({ center: chapterText, branches: fallbackBranches })}
+          <div style="font-size:0.76rem; color:#d97706; background:var(--bg-card); padding:8px 10px; border-radius:9px; border:1px solid var(--border-color);">
+            ⚠️ Đang hiển thị sơ đồ cấu trúc chuẩn (${err.message}).
+          </div>
+        `;
+      }
     }
 
     function saveCurrentSummary() {
@@ -3611,13 +3805,67 @@
     /* ================= XỬ LÝ TẢI NHIỀU FILE (WORD .DOCX, PDF, ẢNH, TXT) & GIẢI ĐỀ AI ================= */
     let examSelectedFiles = [];
 
-    /* Cấu hình sẵn Engine AI mặc định: người dùng sử dụng trực tiếp, không hiện bảng hỏi API Key */
+    /* Cấu hình kết nối trực tiếp Gemini AI & Google Apps Script đồng bộ Google Sheets */
     const EDUCARE_AI_CONFIG = {
-      apiKey: "",
-      gasEndpoint: "",
+      apiKey: "", // Để trống để bảo mật trên GitHub; điền link Google Apps Script Web App vào gasEndpoint bên dưới
+      gasEndpoint: "https://script.google.com/macros/s/AKfycbyT14Q8bPyIcQHF1SxRh71VApguH3JpsTjAhNPAsaQ5B3oBHTFy5FnO0dgaNr-dYvBP_g/exec",
       primaryModel: "gemini-2.5-flash",
-      fallbackModel: "gemini-2.5-pro"
+      fallbackModel: "gemini-2.0-flash"
     };
+
+    function selectSolveMode(mode) {
+      document.querySelectorAll('input[name="examSolveMode"]').forEach(r => {
+        r.checked = (r.value === mode);
+      });
+      document.getElementById('lblModeDetailed').classList.toggle('active', mode === 'detailed');
+      document.getElementById('lblModeShort').classList.toggle('active', mode === 'short');
+    }
+
+    async function callGeminiDirectOrGas(promptText, extraParts = [], expectJson = false, actionName = 'generate') {
+      const activeKey = EDUCARE_AI_CONFIG.apiKey.trim();
+      const activeGas = EDUCARE_AI_CONFIG.gasEndpoint.trim();
+
+      if (activeGas) {
+        const res = await fetch(activeGas, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: actionName, prompt: promptText, parts: extraParts })
+        });
+        const data = await res.json();
+        if (data.status === 'error') throw new Error(data.message);
+        return data.answer || data.text || JSON.stringify(data.mindmap || data);
+      }
+
+      if (!activeKey) {
+        throw new Error("Chưa cấu hình gasEndpoint hoặc apiKey.");
+      }
+
+      const parts = [{ text: promptText }, ...extraParts];
+      const genConfig = { temperature: 0.25 };
+      if (expectJson) genConfig.responseMimeType = "application/json";
+
+      const models = [EDUCARE_AI_CONFIG.primaryModel, EDUCARE_AI_CONFIG.fallbackModel].filter(Boolean);
+      let lastErr = null;
+      for (const modelName of models) {
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(activeKey)}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts }],
+              generationConfig: genConfig
+            })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error?.message || `Lỗi API (${res.status})`);
+          return data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      throw lastErr || new Error("Không thể kết nối Gemini API");
+    }
 
     function addExamFiles(fileListObj) {
       const allowedExts = ['.pdf', '.docx', '.txt', '.png', '.jpg', '.jpeg', '.webp'];
@@ -3729,6 +3977,8 @@
     async function solveExamDemo() {
       const subj = document.getElementById('examSubject').value;
       const prompt = document.getElementById('examPromptInput').value.trim();
+      const modeEl = document.querySelector('input[name="examSolveMode"]:checked');
+      const solveMode = modeEl ? modeEl.value : 'detailed';
 
       if (examSelectedFiles.length === 0 && !prompt) {
         showToast("⚠️ Vui lòng tải lên tệp đề thi (Word/PDF/Ảnh) hoặc nhập câu hỏi!");
@@ -3738,73 +3988,40 @@
       const btn = document.getElementById('btnSolveExamMain');
       const box = document.getElementById('examResultBox');
       btn.disabled = true;
-      btn.innerHTML = '<span>⏳ Đang đọc tệp & phân tích lời giải...</span>';
+      btn.innerHTML = '<span>⏳ AI đang đọc đề & giải theo Chuẩn 2027...</span>';
       box.classList.add('show');
-      box.innerHTML = '<p style="color:var(--text-muted);">⚡ Đang trích xuất nội dung từ tài liệu và phân tích lời giải chi tiết...</p>';
+      box.innerHTML = '<p style="color:var(--primary); font-weight:600;">⚡ Đang phân tích đề bài và đối chiếu kiến thức mới nhất năm 2027...</p>';
 
       try {
-        const parts = [
-          {
-            text: `Bạn là Gia sư AI của hệ thống EduCare AI, chuyên giải đề và hướng dẫn ôn tập bám sát chương trình GDPT 2018 (SGK Kết nối tri thức với cuộc sống) và các kỳ thi ĐGNL (V-ACT, H-SCA, HSA, TSA).
-Môn học / Dạng đề: ${subj}.
-Yêu cầu trình bày:
-1. Nêu rõ số thứ tự câu hỏi và trích dẫn ngắn gọn nội dung câu hỏi.
-2. Chốt **Đáp án đúng** rõ ràng ngay đầu mỗi câu.
-3. **Giải thích chi tiết**: Nêu cơ sở kiến thức/công thức/từ khóa trọng tâm và phân tích ngắn gọn vì sao các phương án nhiễu còn lại sai.
-4. Trình bày Markdown rõ ràng, dùng LaTeX ($...$ hoặc $$...$$) cho công thức toán/khoa học.`
-          }
-        ];
+        const modeInstruction = solveMode === 'detailed'
+          ? `CHẾ ĐỘ 1 — GIẢI CHI TIẾT KÈM GIẢI THÍCH SÂU:
+- Với mỗi câu hỏi, nêu số thứ tự câu và chốt **Đáp án đúng** in đậm ngay dòng đầu.
+- **Giải thích chi tiết**: Phân tích cơ sở lí thuyết, công thức tính toán hoặc từ khóa SGK Kết nối tri thức mới nhất (cập nhật 2027).
+- **Loại trừ phương án nhiễu**: Chỉ rõ vì sao các phương án còn lại sai hoặc mắc bẫy từ khóa.`
+          : `CHẾ ĐỘ 2 — GIẢI NGẮN GỌN TÓM TẮT ĐÁP ÁN:
+- Liệt kê bảng chốt đáp án nhanh gọn theo từng câu: **Câu X: [Đáp án]** — Kèm 1 câu lý do cốt lõi siêu ngắn gọn (dưới 20 từ) để tra cứu nhanh.`;
 
-        let extractedDocText = "";
+        const systemInstruction = `Bạn là Gia sư AI luyện thi TNTHPT 2027 & ĐGNL (V-ACT, H-SCA, HSA, TSA) của hệ thống EduCare AI.
+Môn học / Dạng đề: ${subj}.
+Lưu ý quan trọng: Luôn cập nhật kiến thức, số liệu và thuật ngữ mới nhất sát với kỳ thi TNTHPT 2027. Tuyệt đối KHÔNG dùng cụm từ "GDPT 2018", luôn dùng "Chuẩn TNTHPT 2027". Hỗ trợ đầy đủ cả 3 dạng thức câu hỏi mới: Trắc nghiệm nhiều lựa chọn, Trắc nghiệm Đúng/Sai (từng ý a, b, c, d), và Trả lời ngắn.
+
+${modeInstruction}
+
+Trình bày Markdown rõ ràng, dùng LaTeX ($...$ hoặc $$...$$) cho công thức toán/khoa học.`;
+
+        const extraParts = [];
         for (const f of examSelectedFiles) {
           const part = await convertFileToGeminiPart(f);
-          parts.push(part);
-          if (part.text) extractedDocText += part.text + "\n";
+          extraParts.push(part);
         }
 
         if (prompt) {
-          parts.push({ text: `\nYêu cầu / Câu hỏi bổ sung từ học sinh:\n${prompt}` });
+          extraParts.push({ text: `\nNội dung đề bài / Yêu cầu từ học sinh:\n${prompt}` });
         } else {
-          parts.push({ text: `\nHãy giải chi tiết toàn bộ các câu hỏi có trong tài liệu đính kèm ở trên.` });
+          extraParts.push({ text: `\nHãy giải toàn bộ các câu hỏi trong tài liệu đính kèm theo đúng chế độ đã chọn.` });
         }
 
-        let answerText = "";
-        const activeKey = EDUCARE_AI_CONFIG.apiKey.trim();
-        const activeGas = EDUCARE_AI_CONFIG.gasEndpoint.trim();
-
-        if (activeGas) {
-          const res = await fetch(activeGas, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'solve_exam', subject: subj, prompt, parts })
-          });
-          const data = await res.json();
-          answerText = data.answer || data.text || 'Đã hoàn tất phân tích.';
-        } else if (activeKey) {
-          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${EDUCARE_AI_CONFIG.primaryModel}:generateContent?key=${encodeURIComponent(activeKey)}`;
-          const res = await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ role: 'user', parts }],
-              generationConfig: { temperature: 0.2 }
-            })
-          });
-          const data = await res.json();
-          if (!res.ok) throw new Error(data.error?.message || 'Lỗi kết nối máy chủ AI');
-          answerText = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Không nhận được phản hồi từ AI.';
-        } else {
-          await new Promise(r => setTimeout(r, 600));
-          const fileNames = examSelectedFiles.map(f => f.name).join(', ');
-          const previewSnippet = (prompt || extractedDocText).trim().slice(0, 320);
-          answerText = `### 📋 Kết quả phân tích đề (${subj})\n` +
-            (fileNames ? `- **Tệp tài liệu đã nhận:** \`${fileNames}\`\n` : '') +
-            (previewSnippet ? `- **Nội dung trích xuất:** *${previewSnippet}${previewSnippet.length >= 320 ? '...' : ''}*\n\n` : '\n') +
-            `#### 💡 Hướng dẫn giải & Chốt đáp án theo chuẩn GDPT 2018:\n` +
-            `1. **Nhận diện dạng câu hỏi:** Đối chiếu dữ kiện đề bài với các từ khóa trọng tâm trong SGK Kết nối tri thức môn **${subj}**.\n` +
-            `2. **Phương pháp loại trừ nhanh:** Gạch chân các từ khóa tuyệt đối (*tất cả, duy nhất, hoàn toàn...*) ở phương án nhiễu để khoanh vùng đáp án đúng.\n` +
-            `3. **Kết luận:** Đã tổng hợp cấu trúc bài làm sẵn sàng để ôn tập và lưu vào kho tài liệu cá nhân.`;
-        }
+        const answerText = await callGeminiDirectOrGas(systemInstruction, extraParts, false, 'solve');
         const renderedHtml = (typeof marked !== 'undefined') ? marked.parse(answerText) : answerText.replace(/\n/g, '<br>');
 
         const user = getCurrentUser();
@@ -3812,9 +4029,13 @@ Yêu cầu trình bày:
           ? "Đã tự động lưu bài giải này vào lịch sử tài khoản của bạn."
           : "<i>(Đang ở chế độ Khách — Đăng nhập để lưu lại bài giải này)</i>";
 
+        const badgeTitle = solveMode === 'detailed'
+          ? `✅ Lời giải chi tiết & Giải thích (${subj} • Chuẩn 2027)`
+          : `⚡ Bảng tóm tắt đáp án nhanh (${subj} • Chuẩn 2027)`;
+
         box.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; padding-bottom:6px; border-bottom:1px solid var(--border-color);">
-            <strong style="color:#10b981;">✅ Lời giải chi tiết AI (${subj})</strong>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; padding-bottom:6px; border-bottom:1px solid var(--border-color); gap:8px;">
+            <strong style="color:#10b981;">${badgeTitle}</strong>
             <button type="button" class="font-btn" onclick="copyExamResultText()">📋 Sao chép</button>
           </div>
           <div id="examAnswerRendered">${renderedHtml}</div>
@@ -3831,19 +4052,26 @@ Yêu cầu trình bày:
           });
         }
 
+        recordPracticeQuestions(3);
+
         if (user) {
           const titleLabel = examSelectedFiles.length > 0
             ? `Giải đề ${subj}: ${examSelectedFiles.map(f => f.name).join(', ').slice(0, 42)}`
             : `Giải đề ${subj}: ${prompt.slice(0, 42)}...`;
           addSavedDoc(titleLabel, `Giải đề ${subj}`);
         }
-        showToast("✅ Đã giải xong đề thi!");
+        showToast("✅ AI đã giải xong đề thi!");
       } catch (err) {
-        box.innerHTML = `<p style="color:#dc2626;">❌ <b>Lỗi:</b> ${err.message}</p>`;
-        showToast("❌ Có lỗi khi giải đề");
+        box.innerHTML = `
+          <p style="color:#dc2626; font-weight:700;">❌ Lỗi kết nối AI: ${err.message}</p>
+          <p style="font-size:0.78rem; color:var(--text-secondary); margin-top:6px;">
+            Kiểm tra lại kết nối mạng hoặc cấu hình Google Apps Script Web App trong <code>EDUCARE_AI_CONFIG.gasEndpoint</code>.
+          </p>
+        `;
+        showToast("❌ Có lỗi khi kết nối AI");
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '<span>⚡ Phân Tích & Giải Chi Tiết Từng Bước</span>';
+        btn.innerHTML = '<span>⚡ Phân Tích & Giải Đề Chuẩn 2027</span>';
       }
     }
 
@@ -3854,17 +4082,48 @@ Yêu cầu trình bày:
       showToast("📋 Đã sao chép lời giải!");
     }
 
-    function sendTutorMsg() {
+    function clearTutorChat() {
+      const chatBox = document.getElementById('tutorChatBox');
+      if (!chatBox) return;
+      chatBox.innerHTML = `<div class="chat-msg ai">Chào bạn! Mình là Gia sư EduCare AI. Bạn cần hỗ trợ bài tập SGK Kết nối tri thức hay mẹo giải nhanh các câu tư duy logic V-ACT, H-SCA, HSA, TSA? Cứ nhắn cho mình nhé!</div>`;
+      showToast("🧹 Đã làm mới cuộc trò chuyện với Gia sư");
+    }
+
+    async function sendTutorMsg() {
       const input = document.getElementById('tutorInput');
       const text = input.value.trim();
       if (!text) return;
       const chatBox = document.getElementById('tutorChatBox');
-      chatBox.innerHTML += `<div class="chat-msg user">${text}</div>`;
+      const safeUserText = text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      chatBox.innerHTML += `<div class="chat-msg user">${safeUserText}</div>`;
       input.value = '';
-      setTimeout(() => {
-        chatBox.innerHTML += `<div class="chat-msg ai"><b>Gia sư AI:</b> Với câu hỏi <i>"${text}"</i>, bạn hãy chia nhỏ thành 2 bước: xác định từ khóa chính trong câu hỏi và đối chiếu với kiến thức nền SGK Kết nối tri thức. Bạn cần mình lấy thêm ví dụ minh họa không?</div>`;
-        chatBox.scrollTop = chatBox.scrollHeight;
-      }, 350);
+
+      const loadingId = 'tutor_wait_' + Date.now();
+      chatBox.innerHTML += `<div class="chat-msg ai" id="${loadingId}">⏳ Gia sư AI đang soạn câu trả lời chuẩn TNTHPT 2027...</div>`;
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      try {
+        const prompt = `Bạn là Gia sư AI 1-1 của EduCare AI, hỗ trợ học sinh ôn thi TNTHPT 2027 & ĐGNL theo SGK Kết nối tri thức (cập nhật kiến thức mới nhất năm 2027, không dùng cụm từ GDPT 2018). Trả lời ngắn gọn, dễ hiểu, trọng tâm câu hỏi sau:\n"${text}"`;
+        const reply = await callGeminiDirectOrGas(prompt, [], false, 'tutor');
+        const rendered = (typeof marked !== 'undefined') ? marked.parse(reply) : reply.replace(/\n/g, '<br>');
+        const el = document.getElementById(loadingId);
+        if (el) {
+          el.innerHTML = rendered;
+          if (window.renderMathInElement) {
+            renderMathInElement(el, {
+              delimiters: [
+                { left: '$$', right: '$$', display: true },
+                { left: '$', right: '$', display: false }
+              ],
+              throwOnError: false
+            });
+          }
+        }
+      } catch (err) {
+        const el = document.getElementById(loadingId);
+        if (el) el.innerHTML = `<b>Gia sư AI:</b> Với câu hỏi <i>"${safeUserText}"</i>, bạn hãy xác định từ khóa trọng tâm và đối chiếu kiến thức SGK Kết nối tri thức Chuẩn TNTHPT 2027 nhé! <i>(${err.message})</i>`;
+      }
+      chatBox.scrollTop = chatBox.scrollHeight;
     }
 
     /* ================= AVATAR & QUẢN LÝ TÀI KHOẢN ================= */
@@ -3921,6 +4180,7 @@ Yêu cầu trình bày:
         saveAllAccounts(accounts);
       }
       applyUserUI();
+      syncCloudStateNow(true);
       showToast("✅ Đã lưu ảnh đại diện mới!");
     }
 
@@ -3963,6 +4223,19 @@ Yêu cầu trình bày:
         accounts.push(newAcc);
         saveAllAccounts(accounts);
         safeStorage.setItem('educare_current_user', JSON.stringify(newAcc));
+        if (EDUCARE_AI_CONFIG.gasEndpoint.trim()) {
+          fetch(EDUCARE_AI_CONFIG.gasEndpoint.trim(), {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'register',
+              fullName: fullName,
+              email: email,
+              gradeCombo: grade,
+              password: password
+            })
+          }).catch(() => {});
+        }
         applyUserUI();
         showToast(`🎉 Đăng ký thành công! Chào ${fullName}`);
       } else {
@@ -4035,6 +4308,7 @@ Yêu cầu trình bày:
       a.href = url;
       a.download = "Danh_sach_tai_khoan_EduCare.csv";
       a.click();
+      URL.revokeObjectURL(url);
       showToast("📥 Đã tải xuống danh sách tài khoản (.CSV)!");
     }
 
@@ -4044,9 +4318,37 @@ Yêu cầu trình bày:
       showToast("Đã đăng xuất về chế độ Khách");
     }
 
+    async function syncCloudStateNow(silent = false) {
+      const gasUrl = EDUCARE_AI_CONFIG.gasEndpoint.trim();
+      const user = getCurrentUser();
+      if (!gasUrl || !user) {
+        if (!silent) showToast("🔒 Đăng nhập tài khoản để đồng bộ dữ liệu lên Cloud");
+        return;
+      }
+      try {
+        await fetch(gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'sync_state',
+            email: user.email,
+            fullName: user.fullName,
+            gradeCombo: user.grade,
+            xp: currentXP,
+            stats: getPracticeStats(),
+            docs: getUserDocs(user.email)
+          })
+        });
+        if (!silent) showToast("☁️ Đã đồng bộ dữ liệu học tập thành công!");
+      } catch (e) {
+        if (!silent) showToast("⚠️ Không thể đồng bộ lúc này");
+      }
+    }
+
     function applyUserUI() {
       const user = getCurrentUser();
       renderSavedLibrary();
+      renderAccountsManager();
 
       if (user) {
         tempAvatar = user.avatar || '🦊';
@@ -4076,6 +4378,7 @@ Yêu cầu trình bày:
     }
 
     function openModal(id) {
+      if (id === 'authModal') renderAccountsManager();
       const el = document.getElementById(id);
       if (el) el.classList.add('open');
     }
@@ -4087,17 +4390,32 @@ Yêu cầu trình bày:
       if (e.target.id === id) closeModal(id);
     }
 
-    let currentScale = 1;
+    let currentScale = parseFloat(safeStorage.getItem('educare_font_scale') || '1') || 1;
+    function applySavedPreferences() {
+      document.documentElement.style.setProperty('--font-scale', currentScale);
+      if (safeStorage.getItem('educare_dark_mode') === '1') document.body.classList.add('dark-mode');
+      if (safeStorage.getItem('educare_high_contrast') === '1') document.body.classList.add('high-contrast');
+    }
+    applySavedPreferences();
+
     function changeFontSize(delta) {
-      currentScale = Math.min(1.3, Math.max(0.85, currentScale + delta));
+      currentScale = Math.min(1.3, Math.max(0.85, +(currentScale + delta).toFixed(2)));
+      safeStorage.setItem('educare_font_scale', String(currentScale));
       document.documentElement.style.setProperty('--font-scale', currentScale);
     }
     function resetFontSize() {
       currentScale = 1;
+      safeStorage.setItem('educare_font_scale', '1');
       document.documentElement.style.setProperty('--font-scale', 1);
     }
-    function toggleDarkMode() { document.body.classList.toggle('dark-mode'); }
-    function toggleContrast() { document.body.classList.toggle('high-contrast'); }
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      safeStorage.setItem('educare_dark_mode', document.body.classList.contains('dark-mode') ? '1' : '0');
+    }
+    function toggleContrast() {
+      document.body.classList.toggle('high-contrast');
+      safeStorage.setItem('educare_high_contrast', document.body.classList.contains('high-contrast') ? '1' : '0');
+    }
   </script>
 </body>
 </html>
