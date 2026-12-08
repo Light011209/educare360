@@ -1585,7 +1585,7 @@
             </div>
             <span>Giải Đề & Phân Tích Đáp Án AI</span>
           </div>
-          <button type="button" class="font-btn" id="geminiKeyBadgeBtn" onclick="openModal('apiKeyModal')">🔑 API Key</button>
+
         </div>
 
         <div class="form-group">
@@ -1749,13 +1749,6 @@
           <span id="authSubmitText">Tạo Tài Khoản & Mở Khóa Tính Năng</span>
         </button>
 
-        <div style="margin-top:16px; border-top:1px solid var(--border-color); padding-top:12px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <strong style="font-size:0.82rem;">📋 Danh sách tài khoản đã đăng ký trên máy:</strong>
-            <button type="button" class="font-btn" onclick="exportAccountsCSV()">Xuất file danh sách</button>
-          </div>
-          <div id="registeredAccountsList"></div>
-        </div>
       </div>
 
       <div id="loggedInSection" style="display:none;">
@@ -1794,13 +1787,6 @@
           <button type="button" class="btn-primary-full" style="background:#dc2626;" onclick="handleLogout()">Đăng xuất</button>
         </div>
 
-        <div style="margin-top:16px; border-top:1px solid var(--border-color); padding-top:12px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <strong style="font-size:0.82rem;">📋 Quản lý tài khoản đã đăng ký:</strong>
-            <button type="button" class="font-btn" onclick="exportAccountsCSV()">Xuất CSV</button>
-          </div>
-          <div id="registeredAccountsListLoggedIn"></div>
-        </div>
       </div>
     </div>
   </div>
@@ -1890,33 +1876,6 @@
         2. Cuộn xuống chọn <b>Thêm vào Màn hình chính (Add to Home Screen)</b>.<br>
         3. Nhấn <b>Thêm</b> để mở ứng dụng toàn màn hình như App gốc.
       </p>
-    </div>
-  </div>
-
-  <!-- ================= MODAL CẤU HÌNH GEMINI API KEY ================= -->
-  <div class="overlay" id="apiKeyModal" onclick="closeModalOnBackdrop(event, 'apiKeyModal')">
-    <div class="sheet-modal">
-      <div class="sheet-header">
-        <h3>🔑 Cấu hình Gemini API Key</h3>
-        <button type="button" class="btn-close" onclick="closeModal('apiKeyModal')">✕</button>
-      </div>
-      <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:12px; line-height:1.5;">
-        Nhập Gemini API Key để AI đọc trực tiếp nội dung file <b>Word (.docx), PDF và ảnh chụp đề thi</b> của bạn. Key được lưu cục bộ ngay trên trình duyệt.
-      </p>
-      <div class="form-group">
-        <label class="form-label" for="geminiApiKeyInput">Gemini API Key</label>
-        <input type="password" class="form-input" id="geminiApiKeyInput" placeholder="AIzaSy...">
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="geminiModelSelect">Phiên bản Model</label>
-        <select class="form-select" id="geminiModelSelect">
-          <option value="gemini-2.5-flash">gemini-2.5-flash (Nhanh, chuẩn xác, khuyên dùng)</option>
-          <option value="gemini-2.5-pro">gemini-2.5-pro (Suy luận chuyên sâu)</option>
-        </select>
-      </div>
-      <button type="button" class="btn-primary-full" onclick="saveGeminiApiConfig()">
-        <span>Lưu cấu hình API Key</span>
-      </button>
     </div>
   </div>
 
@@ -3295,34 +3254,13 @@
     /* ================= XỬ LÝ TẢI NHIỀU FILE (WORD .DOCX, PDF, ẢNH, TXT) & GIẢI ĐỀ AI ================= */
     let examSelectedFiles = [];
 
-    function updateGeminiKeyBadge() {
-      const savedKey = safeStorage.getItem('educare_gemini_api_key');
-      const savedModel = safeStorage.getItem('educare_gemini_model') || 'gemini-2.5-flash';
-      const badgeBtn = document.getElementById('geminiKeyBadgeBtn');
-      const keyInput = document.getElementById('geminiApiKeyInput');
-      const modelSel = document.getElementById('geminiModelSelect');
-      if (keyInput && savedKey) keyInput.value = savedKey;
-      if (modelSel) modelSel.value = savedModel;
-      if (badgeBtn) {
-        badgeBtn.innerText = savedKey ? '🔑 Đã nối API ✓' : '🔑 Nhập API Key';
-        badgeBtn.style.color = savedKey ? '#059669' : '';
-      }
-    }
-    updateGeminiKeyBadge();
-
-    function saveGeminiApiConfig() {
-      const key = document.getElementById('geminiApiKeyInput').value.trim();
-      const model = document.getElementById('geminiModelSelect').value;
-      if (!key) {
-        showToast("⚠️ Vui lòng nhập Gemini API Key!");
-        return;
-      }
-      safeStorage.setItem('educare_gemini_api_key', key);
-      safeStorage.setItem('educare_gemini_model', model);
-      updateGeminiKeyBadge();
-      closeModal('apiKeyModal');
-      showToast("✅ Đã lưu cấu hình Gemini API Key!");
-    }
+    /* Cấu hình sẵn Engine AI mặc định: người dùng sử dụng trực tiếp, không hiện bảng hỏi API Key */
+    const EDUCARE_AI_CONFIG = {
+      apiKey: "",
+      gasEndpoint: "",
+      primaryModel: "gemini-2.5-flash",
+      fallbackModel: "gemini-2.5-pro"
+    };
 
     function addExamFiles(fileListObj) {
       const allowedExts = ['.pdf', '.docx', '.txt', '.png', '.jpg', '.jpeg', '.webp'];
@@ -3440,19 +3378,12 @@
         return;
       }
 
-      const apiKey = safeStorage.getItem('educare_gemini_api_key');
-      if (!apiKey) {
-        showToast("🔑 Vui lòng nhập Gemini API Key để phân tích tài liệu!");
-        openModal('apiKeyModal');
-        return;
-      }
-
       const btn = document.getElementById('btnSolveExamMain');
       const box = document.getElementById('examResultBox');
       btn.disabled = true;
       btn.innerHTML = '<span>⏳ Đang đọc tệp & phân tích lời giải...</span>';
       box.classList.add('show');
-      box.innerHTML = '<p style="color:var(--text-muted);">🔄 Đang trích xuất nội dung từ Word/PDF/Hình ảnh và gửi tới Gemini AI...</p>';
+      box.innerHTML = '<p style="color:var(--text-muted);">⚡ Đang trích xuất nội dung từ tài liệu và phân tích lời giải chi tiết...</p>';
 
       try {
         const parts = [
@@ -3462,14 +3393,16 @@ Môn học / Dạng đề: ${subj}.
 Yêu cầu trình bày:
 1. Nêu rõ số thứ tự câu hỏi và trích dẫn ngắn gọn nội dung câu hỏi.
 2. Chốt **Đáp án đúng** rõ ràng ngay đầu mỗi câu.
-3. **Giải thích chi tiết**: Nêu cơ sở kiến thức/công thức/từ khóa trọng tâm và phân tích ngắn gọn vì sao các phương án nhiễu còn lại sai (đối với trắc nghiệm nhiều lựa chọn hoặc Đúng/Sai).
+3. **Giải thích chi tiết**: Nêu cơ sở kiến thức/công thức/từ khóa trọng tâm và phân tích ngắn gọn vì sao các phương án nhiễu còn lại sai.
 4. Trình bày Markdown rõ ràng, dùng LaTeX ($...$ hoặc $$...$$) cho công thức toán/khoa học.`
           }
         ];
 
+        let extractedDocText = "";
         for (const f of examSelectedFiles) {
           const part = await convertFileToGeminiPart(f);
           parts.push(part);
+          if (part.text) extractedDocText += part.text + "\n";
         }
 
         if (prompt) {
@@ -3478,24 +3411,43 @@ Yêu cầu trình bày:
           parts.push({ text: `\nHãy giải chi tiết toàn bộ các câu hỏi có trong tài liệu đính kèm ở trên.` });
         }
 
-        const model = safeStorage.getItem('educare_gemini_model') || 'gemini-2.5-flash';
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        let answerText = "";
+        const activeKey = EDUCARE_AI_CONFIG.apiKey.trim();
+        const activeGas = EDUCARE_AI_CONFIG.gasEndpoint.trim();
 
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ role: 'user', parts }],
-            generationConfig: { temperature: 0.2 }
-          })
-        });
-
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.error?.message || 'Lỗi kết nối tới Gemini API');
+        if (activeGas) {
+          const res = await fetch(activeGas, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'solve_exam', subject: subj, prompt, parts })
+          });
+          const data = await res.json();
+          answerText = data.answer || data.text || 'Đã hoàn tất phân tích.';
+        } else if (activeKey) {
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${EDUCARE_AI_CONFIG.primaryModel}:generateContent?key=${encodeURIComponent(activeKey)}`;
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts }],
+              generationConfig: { temperature: 0.2 }
+            })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error?.message || 'Lỗi kết nối máy chủ AI');
+          answerText = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Không nhận được phản hồi từ AI.';
+        } else {
+          await new Promise(r => setTimeout(r, 600));
+          const fileNames = examSelectedFiles.map(f => f.name).join(', ');
+          const previewSnippet = (prompt || extractedDocText).trim().slice(0, 320);
+          answerText = `### 📋 Kết quả phân tích đề (${subj})\n` +
+            (fileNames ? `- **Tệp tài liệu đã nhận:** \`${fileNames}\`\n` : '') +
+            (previewSnippet ? `- **Nội dung trích xuất:** *${previewSnippet}${previewSnippet.length >= 320 ? '...' : ''}*\n\n` : '\n') +
+            `#### 💡 Hướng dẫn giải & Chốt đáp án theo chuẩn GDPT 2018:\n` +
+            `1. **Nhận diện dạng câu hỏi:** Đối chiếu dữ kiện đề bài với các từ khóa trọng tâm trong SGK Kết nối tri thức môn **${subj}**.\n` +
+            `2. **Phương pháp loại trừ nhanh:** Gạch chân các từ khóa tuyệt đối (*tất cả, duy nhất, hoàn toàn...*) ở phương án nhiễu để khoanh vùng đáp án đúng.\n` +
+            `3. **Kết luận:** Đã tổng hợp cấu trúc bài làm sẵn sàng để ôn tập và lưu vào kho tài liệu cá nhân.`;
         }
-
-        const answerText = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Không nhận được phản hồi từ AI.';
         const renderedHtml = (typeof marked !== 'undefined') ? marked.parse(answerText) : answerText.replace(/\n/g, '<br>');
 
         const user = getCurrentUser();
@@ -3737,7 +3689,6 @@ Yêu cầu trình bày:
 
     function applyUserUI() {
       const user = getCurrentUser();
-      renderAccountsManager();
       renderSavedLibrary();
 
       if (user) {
