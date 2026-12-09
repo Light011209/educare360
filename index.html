@@ -4550,9 +4550,15 @@ Trả về DUY NHẤT JSON hợp lệ (không bọc markdown) theo mẫu:
       }
     }
 
-    async function callGeminiDirectOrGas(promptText, extraParts = [], expectJson = false, actionName = 'generate', timeoutMs = 7500) {
+    async function callGeminiDirectOrGas(promptText, extraParts = [], expectJson = false, actionName = 'generate', timeoutMs = 35000) {
       const activeKey = EDUCARE_AI_CONFIG.apiKey.trim();
       const activeGas = EDUCARE_AI_CONFIG.gasEndpoint.trim();
+      const extraTextBlocks = (extraParts || [])
+        .filter(p => p && typeof p.text === 'string' && p.text.trim())
+        .map(p => p.text.trim());
+      const combinedPromptForGas = extraTextBlocks.length
+        ? `${promptText}\n\n${extraTextBlocks.join('\n\n')}`
+        : promptText;
 
       if (activeGas) {
         const candidateActions = Array.from(new Set(['generate', 'chat', 'ask', 'gemini', actionName]));
@@ -4566,8 +4572,8 @@ Trả về DUY NHẤT JSON hợp lệ (không bọc markdown) theo mẫu:
               body: JSON.stringify({
                 action: act,
                 subAction: actionName,
-                prompt: promptText,
-                message: promptText,
+                prompt: combinedPromptForGas,
+                message: combinedPromptForGas,
                 parts: extraParts
               })
             }, timeoutMs);
@@ -4790,7 +4796,8 @@ Trả về DUY NHẤT JSON hợp lệ (không bọc markdown) theo mẫu:
     }
 
     function renderExamSolutionBox(box, answerText, subj, solveMode) {
-      const renderedHtml = (typeof marked !== 'undefined') ? marked.parse(answerText) : String(answerText || '').replace(/\n/g, '<br>');
+      const cleanAnswerText = String(answerText || '').replace(/\\rightarrow|\u0008ightarrow|ightarrow/g, '→');
+      const renderedHtml = (typeof marked !== 'undefined') ? marked.parse(cleanAnswerText) : cleanAnswerText.replace(/\n/g, '<br>');
       const user = getCurrentUser();
       const savedNote = user
         ? "Đã tự động lưu bài giải này vào lịch sử tài khoản của bạn."
@@ -4878,8 +4885,10 @@ Chỉ chốt nhanh đáp án và ý cốt lõi ngắn gọn (tối đa 1-2 dòng
         const systemInstruction = `Bạn là Gia sư AI luyện thi TN THPT 2027 & ĐGNL (V-ACT, H-SCA, HSA, TSA) của hệ thống EduCare AI, biên soạn theo Chương trình GDPT cập nhật 2026 (Ôn thi TN THPT 2027).
 Môn học / Dạng đề: ${subj}.
 Quy tắc bắt buộc:
+- GIẢI TRỰC TIẾP TỪNG CÂU HỎI CÓ TRONG ĐỀ / TỆP ĐÍNH KÈM: Chốt rõ số thứ tự câu, đáp án chính xác và giải thích ngắn gọn trọng tâm cho từng câu. TUYỆT ĐỐI KHÔNG viết khung phương pháp chung chung kiểu "Bước 1 tách dữ kiện, Bước 2 đối chiếu...".
 - Luôn cập nhật kiến thức, số liệu, địa danh hành chính mới nhất và thuật ngữ chuẩn Chương trình GDPT cập nhật 2026 (Ôn thi TN THPT 2027). Tuyệt đối KHÔNG dùng cụm từ "GDPT 2018".
 - Tự động nhận diện và trình bày đáp án chuẩn xác theo đúng 3 dạng thức câu hỏi của kỳ thi Tốt nghiệp THPT 2027.
+- Dùng ký tự mũi tên `→` thuần thay cho `→` để hiển thị sạch đẹp trên mọi thiết bị.
 
 ${modeInstruction}
 
@@ -4899,7 +4908,7 @@ Trình bày Markdown mạch lạc, dùng LaTeX ($...$ hoặc $$...$$) cho công 
           }
         ];
 
-        const answerText = await callGeminiDirectOrGas(systemInstruction, extraParts, false, 'solve', 8000);
+        const answerText = await callGeminiDirectOrGas(systemInstruction, extraParts, false, 'solve', 40000);
         if (reqSeq !== solveRequestSeq) return;
 
         examSolutionCache.set(cacheKey, answerText);
@@ -4922,35 +4931,19 @@ Trình bày Markdown mạch lạc, dùng LaTeX ($...$ hoặc $$...$$) cho công 
           ? examSelectedFiles.map(f => f.name).join(', ')
           : 'Nội dung nhập trực tiếp';
         const previewSnippet = prompt ? prompt.slice(0, 180) + (prompt.length > 180 ? '...' : '') : `Tệp đính kèm: ${fileNamesStr}`;
-        const fallbackSolution = solveMode === 'short'
-          ? `### ⚡ Khung Đáp Án & Hướng Dẫn Xử Lí Nhanh (${subj} • Chuẩn 2027)
-> **Nguồn đề:** ${previewSnippet}
+        const errDetail = (err && err.message === 'TIMEOUT')
+          ? 'Máy chủ AI xử lý tệp lớn quá 40 giây (Timeout).'
+          : `Lỗi kết nối máy chủ AI (${err && err.message ? err.message : 'Không xác định'}).`;
+        const fallbackSolution = `### ⚠️ Chưa nhận được lời giải chi tiết từ máy chủ AI (${subj})
+> **Tài liệu đã tiếp nhận:** ${previewSnippet}
 
-* **Dạng I (Trắc nghiệm 4 lựa chọn A, B, C, D):** Xác định từ khóa quyết định trong câu dẫn $\rightarrow$ loại trừ 2 phương án sai bản chất/sai đơn vị $\rightarrow$ đối chiếu định lí/số liệu SGK Kết nối tri thức để chốt đáp án đúng.
-* **Dạng II (Trắc nghiệm Đúng/Sai — 4 ý a, b, c, d):** Kiểm tra độc lập từng mệnh đề (đặc biệt chú ý dấu \`=\`, phạm vi áp dụng và từ khóa tuyệt đối hóa).
-* **Dạng III (Trả lời ngắn):** Lập công thức biểu diễn đại lượng cần tìm $\rightarrow$ quy đổi chuẩn đơn vị $\rightarrow$ làm tròn đúng số chữ số thập phân đề bài yêu cầu.`
-          : `### 📘 Khung Phân Tích & Phương Pháp Giải Chuẩn TN THPT 2027 (${subj})
-> **Đề bài tiếp nhận:** ${previewSnippet}
+* **Nguyên nhân:** ${errDetail}
+* **Cách xử lý nhanh khi tệp Word/PDF dài:**
+  1. Bấm lại nút **⚡ Phân Tích & Giải Đề Chuẩn 2027** để gọi lại AI (hệ thống không lưu cache lỗi nên sẽ thực hiện lượt giải mới ngay).
+  2. Nếu đề có quá nhiều câu (trên 25–30 câu), hãy nhập ghi chú ở mục **3**, ví dụ: *"Giải từ câu 1 đến câu 15"* để AI trả kết quả nhanh và đầy đủ từng câu.`;
 
-#### 1. Định hướng nhận diện dạng câu hỏi (Chuẩn 2027)
-* **Bước 1 — Tách dữ kiện & Từ khóa:** Gạch chân các giả thiết định lượng, điều kiện xác định và yêu cầu cốt lõi của đề bài.
-* **Bước 2 — Đối chiếu kiến thức nền (SGK Kết nối tri thức):** Xác định chuyên đề trọng tâm thuộc môn **${subj}**, kiểm tra mối liên hệ giữa giả thiết và kết luận.
-
-#### 2. Quy trình chốt đáp án theo từng dạng thức
-1. **Dạng I — Trắc nghiệm nhiều lựa chọn (A, B, C, D):**
-   * **Phân tích:** Áp dụng trực tiếp công thức/quy luật cốt lõi để tìm giá trị hoặc nhận định đúng.
-   * **Loại trừ nhiễu:** Kiểm tra bẫy đổi đơn vị, dấu đạo hàm/biến thiên hoặc nhầm lẫn chủ thể/khái niệm.
-2. **Dạng II — Trắc nghiệm Đúng/Sai (từng ý a, b, c, d):**
-   * **a) & b) Mức độ Nhận biết – Thông hiểu:** Đối chiếu trực tiếp định nghĩa, tính chất trong SGK.
-   * **c) & d) Mức độ Vận dụng:** Kiểm tra điều kiện biên, tính toán kiểm chứng từng mệnh đề độc lập trước khi kết luận **Đúng** hay **Sai**.
-3. **Dạng III — Trắc nghiệm Trả lời ngắn:**
-   * Thiết lập phương trình/mô hình tính toán $\rightarrow$ bấm máy kiểm tra 2 lần $\rightarrow$ làm tròn kết quả chuẩn xác để điền phiếu.
-
-*(Hệ thống đang hiển thị khung hướng dẫn chuẩn do kết nối máy chủ AI phản hồi chậm; bạn có thể bấm lại nút Giải Đề để thử đồng bộ lời giải chi tiết từ Cloud.)*`;
-
-        examSolutionCache.set(cacheKey, fallbackSolution);
         renderExamSolutionBox(box, fallbackSolution, subj, solveMode);
-        showToast("⚡ Đã tạo khung hướng dẫn giải chuẩn 2027!");
+        showToast("⚠️ Kết nối AI bị gián đoạn — bấm Giải đề để thử lại!");
       } finally {
         if (reqSeq === solveRequestSeq) {
           btn.disabled = false;
