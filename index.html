@@ -4117,7 +4117,7 @@ Trả về DUY NHẤT JSON hợp lệ (không bọc markdown) theo mẫu:
     /* Cấu hình kết nối trực tiếp Gemini AI & Google Apps Script đồng bộ Google Sheets */
     const EDUCARE_AI_CONFIG = {
       apiKey: "", // Để trống để bảo mật trên GitHub; điền link Google Apps Script Web App vào gasEndpoint bên dưới
-      gasEndpoint: "https://script.google.com/macros/s/AKfycbyT14Q8bPyIcQHF1SxRh71VApguH3JpsTjAhNPAsaQ5B3oBHTFy5FnO0dgaNr-dYvBP_g/exec",
+      gasEndpoint: "https://script.google.com/macros/s/AKfycbxx5jFh52nng4B1tVo_8uwdgCqnJ6oPZssy52SX9bosVq2qvm-qVbJOBpKiETzEgBxUDw/exec",
       primaryModel: "gemini-2.5-flash",
       fallbackModel: "gemini-2.0-flash"
     };
@@ -4539,6 +4539,7 @@ Trình bày Markdown rõ ràng, dùng LaTeX ($...$ hoặc $$...$$) cho công th�
           fetch(EDUCARE_AI_CONFIG.gasEndpoint.trim(), {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            redirect: 'follow',
             body: JSON.stringify({
               action: 'register',
               fullName: fullName,
@@ -4546,20 +4547,68 @@ Trình bày Markdown rõ ràng, dùng LaTeX ($...$ hoặc $$...$$) cho công th�
               gradeCombo: grade,
               password: password
             })
-          }).catch(() => {});
+          })
+          .then(res => res.json())
+          .then(data => {
+            if (data && data.status === 'error') {
+              showToast(`⚠️ Cloud: ${data.message}`);
+            }
+          })
+          .catch(() => {
+            showToast("⚠️ Đã lưu trên máy, nhưng chưa đồng bộ được lên Google Sheets.");
+          });
         }
         applyUserUI();
         showToast(`🎉 Đăng ký thành công! Chào ${fullName}`);
       } else {
         const found = accounts.find(a => a.email === email && a.password === password);
-        if (!found) {
+        if (found) {
+          safeStorage.setItem('educare_current_user', JSON.stringify(found));
+          activateUserCounters(found, false);
+          applyUserUI();
+          showToast(`👋 Chào mừng ${found.fullName} quay trở lại!`);
+          return;
+        }
+        const gasUrl = EDUCARE_AI_CONFIG.gasEndpoint.trim();
+        if (!gasUrl) {
           showToast("❌ Sai tài khoản hoặc mật khẩu (nếu chưa có hãy chọn Đăng ký mới)");
           return;
         }
-        safeStorage.setItem('educare_current_user', JSON.stringify(found));
-        activateUserCounters(found, false);
-        applyUserUI();
-        showToast(`👋 Chào mừng ${found.fullName} quay trở lại!`);
+        showToast("⏳ Đang kiểm tra tài khoản trên Cloud...");
+        fetch(gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          redirect: 'follow',
+          body: JSON.stringify({
+            action: 'login',
+            email: email,
+            password: password
+          })
+        })
+        .then(res => res.json())
+        .then(data => {
+          if (data && data.status === 'success' && data.user) {
+            const cloudUser = {
+              fullName: data.user.fullName || email.split('@')[0],
+              email: email,
+              password: password,
+              grade: data.user.gradeCombo || 'Lớp 12',
+              avatar: data.user.avatar || '🦊',
+              createdAt: data.user.createdAt || new Date().toLocaleDateString('vi-VN')
+            };
+            accounts.push(cloudUser);
+            saveAllAccounts(accounts);
+            safeStorage.setItem('educare_current_user', JSON.stringify(cloudUser));
+            activateUserCounters(cloudUser, false);
+            applyUserUI();
+            showToast(`👋 Chào mừng ${cloudUser.fullName} quay trở lại!`);
+          } else {
+            showToast("❌ Sai tài khoản hoặc mật khẩu (nếu chưa có hãy chọn Đăng ký mới)");
+          }
+        })
+        .catch(() => {
+          showToast("❌ Sai tài khoản hoặc mật khẩu (hoặc chưa kết nối được Cloud)");
+        });
       }
     }
 
