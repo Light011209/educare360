@@ -2028,7 +2028,7 @@
         <div class="saved-item" style="background:rgba(245,158,11,0.1); border-color:rgba(245,158,11,0.35);">
           <div style="font-size:0.79rem;">
             <strong>Quyền Quản Trị Viên:</strong> <span style="color:#d97706; font-weight:700;">rynpham190909@gmail.com</span>
-            <p style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">Chỉ tài khoản quản trị viên mới nhìn thấy và thao tác trên trang này.</p>
+            
           </div>
         </div>
 
@@ -2048,7 +2048,8 @@
         </div>
 
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-          <input type="text" class="form-input" id="adminSearchInput" placeholder="Tìm theo tên hoặc email..." style="flex:1; min-width:170px; padding:8px 10px; font-size:0.8rem;" oninput="renderAdminDashboard()">
+          <input type="text" class="form-input" id="adminSearchInput" placeholder="Tìm theo tên hoặc email..." style="flex:1; min-width:160px; padding:8px 10px; font-size:0.8rem;" oninput="renderAdminDashboard()">
+          <button type="button" class="font-btn" id="btnSyncCloudAccounts" onclick="fetchCloudAccountsForAdmin()">🔄 Đồng bộ Cloud</button>
           <button type="button" class="font-btn" onclick="exportAccountsCSV()">📥 Xuất CSV</button>
         </div>
 
@@ -3591,12 +3592,14 @@
       });
       recordPracticeQuestions(1);
       incrementDailyTaskProgress('quiz', 1);
-      if (selectedIdx === correctIdx) showToast("🎉 Chính xác! Tự chuyển câu tiếp theo...");
-      else showToast("❌ Chưa chính xác — tự chuyển câu sau 1,5 giây...");
+      const isCorrect = (selectedIdx === correctIdx);
+      const delayMs = isCorrect ? 1000 : 2000;
+      if (isCorrect) showToast("🎉 Chính xác! Tự chuyển câu sau 1 giây...");
+      else showToast("❌ Chưa chính xác — tự chuyển câu sau 2 giây...");
 
       autoNextQuizTimer = setTimeout(() => {
         nextMiniQuiz();
-      }, 1500);
+      }, delayMs);
     }
     function nextMiniQuiz() {
       clearTimeout(autoNextQuizTimer);
@@ -3630,13 +3633,13 @@
     function flipFlashcard() {
       clearTimeout(autoNextFlashcardTimer);
       fcFlipped = !fcFlipped;
-      document.getElementById('fcSideTag').innerText = fcFlipped ? "ĐÁP ÁN (TỰ CHUYỂN THẺ SAU 2,5 GIÂY...)" : "CÂU HỎI ÔN TẬP (BẤM ĐỂ LẬT)";
+      document.getElementById('fcSideTag').innerText = fcFlipped ? "ĐÁP ÁN (TỰ CHUYỂN THẺ SAU 1 GIÂY...)" : "CÂU HỎI ÔN TẬP (BẤM ĐỂ LẬT)";
       document.getElementById('fcText').innerText = fcFlipped ? flashcards[fcIndex].a : flashcards[fcIndex].q;
       if (fcFlipped) {
         incrementDailyTaskProgress('flashcard', 1);
         autoNextFlashcardTimer = setTimeout(() => {
           nextFlashcard();
-        }, 2500);
+        }, 1000);
       }
     }
     function nextFlashcard() {
@@ -3842,7 +3845,7 @@
       });
       if (tabId === 'tab-thuvien') renderSavedLibrary();
       if (tabId === 'tab-taikhoan') applyUserUI();
-      if (tabId === 'tab-admin') renderAdminDashboard();
+      if (tabId === 'tab-admin') { renderAdminDashboard(); fetchCloudAccountsForAdmin(true); }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -4582,6 +4585,63 @@ Trình bày Markdown rõ ràng, dùng LaTeX ($...$ hoặc $$...$$) cho công th�
       showToast("🗑️ Đã xóa tài khoản khỏi danh sách");
     }
 
+    let cloudAccountsCache = [];
+    let isFetchingCloudAccounts = false;
+
+    async function fetchCloudAccountsForAdmin(silent = false) {
+      if (!isCurrentUserAdmin()) return;
+      const gasUrl = EDUCARE_AI_CONFIG.gasEndpoint.trim();
+      if (!gasUrl) {
+        if (!silent) showToast("⚠️ Chưa cấu hình link Google Apps Script");
+        return;
+      }
+      if (isFetchingCloudAccounts) return;
+      isFetchingCloudAccounts = true;
+      const syncBtn = document.getElementById('btnSyncCloudAccounts');
+      if (syncBtn) syncBtn.innerText = '⏳ Đang tải...';
+      try {
+        const res = await fetch(gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'list_users',
+            adminEmail: ADMIN_EMAIL
+          })
+        });
+        const data = await res.json();
+        if (data && Array.isArray(data.users)) {
+          cloudAccountsCache = data.users.map(u => ({
+            fullName: u.fullName || u.name || (u.email ? u.email.split('@')[0] : 'Học sinh'),
+            email: (u.email || '').trim().toLowerCase(),
+            password: u.password || '',
+            grade: u.gradeCombo || u.grade || 'Lớp 12',
+            avatar: u.avatar || '🦊',
+            createdAt: u.createdAt || u.timestamp || 'Trên Cloud',
+            xp: u.xp || 0,
+            source: 'cloud'
+          })).filter(u => u.email);
+          // Hợp nhất vào danh sách cục bộ để quản lý, đăng nhập nhanh & xuất CSV đầy đủ
+          const localAccs = getAllAccounts();
+          const mergedMap = new Map();
+          localAccs.forEach(a => mergedMap.set(a.email.toLowerCase(), a));
+          cloudAccountsCache.forEach(ca => {
+            const existing = mergedMap.get(ca.email);
+            mergedMap.set(ca.email, existing ? { ...existing, ...ca, password: ca.password || existing.password } : ca);
+          });
+          saveAllAccounts(Array.from(mergedMap.values()));
+          renderAdminDashboard();
+          if (!silent) showToast(`☁️ Đã đồng bộ ${cloudAccountsCache.length} tài khoản từ Google Sheets!`);
+        } else if (!silent) {
+          showToast("ℹ️ Chưa nhận được danh sách từ Sheets (kiểm tra action 'list_users' trong Apps Script)");
+        }
+      } catch (e) {
+        if (!silent) showToast("⚠️ Không thể tải danh sách từ Cloud lúc này");
+      } finally {
+        isFetchingCloudAccounts = false;
+        if (syncBtn) syncBtn.innerText = '🔄 Đồng bộ Cloud';
+      }
+    }
+
     function renderAdminDashboard() {
       if (!isCurrentUserAdmin()) return;
       const accounts = getAllAccounts();
@@ -4634,6 +4694,19 @@ Trình bày Markdown rõ ràng, dùng LaTeX ($...$ hoặc $$...$$) cho công th�
     function adminDeleteAccount(email) {
       if (!isCurrentUserAdmin()) return;
       deleteRegisteredAccount(email);
+      cloudAccountsCache = cloudAccountsCache.filter(a => a.email !== email.toLowerCase());
+      const gasUrl = EDUCARE_AI_CONFIG.gasEndpoint.trim();
+      if (gasUrl) {
+        fetch(gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'delete_user',
+            adminEmail: ADMIN_EMAIL,
+            email: email
+          })
+        }).catch(() => {});
+      }
       renderAdminDashboard();
     }
 
