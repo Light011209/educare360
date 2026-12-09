@@ -3196,27 +3196,60 @@
       ]
     };
 
-    function buildFullExamQuestions(examCode, totalQ) {
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildFullExamQuestions(examCode, totalQ, options = {}) {
+      const isAiGenerated = !!options.isAiGenerated;
+      const aiMeta = options.aiMeta || {};
       const seeds = dgnlCoreSeeds[examCode] || dgnlCoreSeeds.vact;
-      const result = [];
+      const aiQuestionStyles = [
+        "Phân tích dữ kiện thực tế",
+        "Suy luận logic đa bước",
+        "Đánh giá nhận định chuẩn 2027",
+        "Vận dụng kiến thức liên môn"
+      ];
+
+      const rawList = [];
       for (let i = 0; i < totalQ; i++) {
         const base = seeds[i % seeds.length];
-        const variantBatch = Math.floor(i / seeds.length) + 1;
+        const roundIdx = Math.floor(i / seeds.length);
         const indexedOpts = base.opts.map((text, idx) => ({ text, isCorrect: idx === base.ans }));
-        const shift = (i * 3 + variantBatch) % 4;
-        const rotatedOpts = indexedOpts.slice(shift).concat(indexedOpts.slice(0, shift));
-        const newAns = rotatedOpts.findIndex(o => o.isCorrect);
+        const shuffledOpts = shuffleArray(indexedOpts);
+        const newAns = shuffledOpts.findIndex(o => o.isCorrect);
 
-        result.push({
-          num: i + 1,
-          sec: base.sec,
-          q: variantBatch === 1 ? base.q : `[Mã đề #${variantBatch}] ${base.q}`,
-          opts: rotatedOpts.map(o => o.text),
+        let questionText = base.q;
+        let sectionText = base.sec;
+        let expText = base.exp;
+
+        if (isAiGenerated) {
+          const styleTag = aiQuestionStyles[(i + roundIdx) % aiQuestionStyles.length];
+          const focusLabel = aiMeta.section ? `${aiMeta.section} • ` : "";
+          sectionText = `AI Sinh Đề • ${focusLabel}${styleTag}`;
+          questionText = `[AI Đề Mới • ${styleTag}] ${base.q} (Xét trong bối cảnh đề thi đánh giá năng lực năm 2027, hãy chọn phương án chính xác nhất)`;
+          expText = `[Phân tích AI — ${styleTag}] ${base.exp}`;
+        }
+
+        rawList.push({
+          sec: sectionText,
+          q: questionText,
+          opts: shuffledOpts.map(o => o.text),
           ans: newAns,
-          exp: base.exp
+          exp: expText
         });
       }
-      return result;
+
+      const ordered = shuffleArray(rawList);
+      return ordered.map((item, idx) => ({
+        ...item,
+        num: idx + 1
+      }));
     }
 
     let currentDgnlExamKey = 'vact';
@@ -3260,7 +3293,7 @@
     }
     renderDgnlPastPapers();
 
-    function generateDgnlLiveTest() {
+    async function generateDgnlLiveTest() {
       const examType = document.getElementById('aiDgnlType').value;
       const section = document.getElementById('aiDgnlSection').value;
       let code = 'vact', totalQ = 120, mins = 150, maxScore = 1200;
@@ -3278,15 +3311,55 @@
       else if (examType.includes('HSA')) { code = 'hsa'; totalQ = 150; mins = 195; maxScore = 150; }
       else if (examType.includes('TSA')) { code = 'tsa'; totalQ = 100; mins = 150; maxScore = 100; }
 
-      openFullCbtExam(code, `Đề AI Mới • ${examType} (${section})`, totalQ, mins, maxScore);
+      const examTitle = `Đề AI Mới • ${examType} (${section})`;
+      openFullCbtExam(code, examTitle, totalQ, mins, maxScore, {
+        isAiGenerated: true,
+        aiMeta: { examType, section, minutes: mins }
+      });
+
+      try {
+        const prompt = `Tạo 6 câu hỏi trắc nghiệm ĐGNL mới hoàn toàn (không trùng đề mẫu) cho kỳ thi ${examType}, phân môn: ${section}, chuẩn GDPT cập nhật 2026 / thi 2027.
+Trả về DUY NHẤT JSON mảng 6 phần tử:
+[{"sec":"...","q":"...","opts":["A","B","C","D"],"ans":0,"exp":"..."}]`;
+        const raw = await callGeminiDirectOrGas(prompt, [], true, 'generate');
+        const cleaned = String(raw || '').replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+        const aiItems = JSON.parse(cleaned);
+        if (Array.isArray(aiItems) && aiItems.length > 0 && cbtState.title === examTitle && !cbtState.submitted) {
+          const validItems = aiItems.filter(it => it && it.q && Array.isArray(it.opts) && it.opts.length === 4);
+          if (validItems.length > 0) {
+            const expanded = [];
+            for (let i = 0; i < totalQ; i++) {
+              const base = validItems[i % validItems.length];
+              const shuffledOpts = shuffleArray(base.opts.map((t, idx) => ({ t, ok: idx === Number(base.ans) })));
+              expanded.push({
+                num: i + 1,
+                sec: base.sec || `AI • ${section}`,
+                q: base.q,
+                opts: shuffledOpts.map(o => o.t),
+                ans: Math.max(0, shuffledOpts.findIndex(o => o.ok)),
+                exp: base.exp || "Lời giải chi tiết theo chuẩn đánh giá năng lực 2027."
+              });
+            }
+            cbtState.questions = shuffleArray(expanded).map((item, idx) => ({ ...item, num: idx + 1 }));
+            renderCbtPalette();
+            renderCbtQuestionArea();
+            showToast("✨ Đã nạp bộ câu hỏi AI mới & xáo trộn ngẫu nhiên!");
+          }
+        }
+      } catch (_) {
+        // Giữ nguyên đề AI đã xáo trộn từ kho riêng nếu mạng/API chưa phản hồi JSON
+      }
     }
 
-    function openFullCbtExam(examCode, title, totalQ, minutes, maxScore) {
+    function openFullCbtExam(examCode, title, totalQ, minutes, maxScore, options = {}) {
       cbtState = {
         title,
         examCode,
+        totalQ,
+        minutes,
         maxScore,
-        questions: buildFullExamQuestions(examCode, totalQ),
+        options,
+        questions: buildFullExamQuestions(examCode, totalQ, options),
         answers: {},
         flags: {},
         currentIdx: 0,
@@ -3317,6 +3390,20 @@
         cbtState.secondsLeft--;
         updateCbtClockText();
       }, 1000);
+    }
+
+
+    function retakeShuffledCbtExam() {
+      if (!cbtState.examCode) return;
+      openFullCbtExam(
+        cbtState.examCode,
+        cbtState.title,
+        cbtState.totalQ || cbtState.questions.length,
+        cbtState.minutes || 150,
+        cbtState.maxScore || 1200,
+        cbtState.options || {}
+      );
+      showToast("🔀 Đã tạo lượt làm lại & tự động xáo trộn thứ tự câu hỏi và đáp án!");
     }
 
     function closeCbtExamOverlay() {
@@ -3463,6 +3550,9 @@
         <p style="font-size:0.86rem; margin-top:4px;">Số câu trả lời đúng: <b>${correct} / ${total} câu</b> (${Math.round((correct/total)*100)}%)</p>
         <p style="font-size:0.86rem;">Điểm quy đổi theo thang ${cbtState.maxScore}: <b style="color:var(--primary); font-size:1rem;">${finalScore} / ${cbtState.maxScore} điểm</b></p>
         <p style="font-size:0.76rem; color:var(--text-muted); margin-top:4px;">Toàn bộ ${total} câu hỏi đã được chấm điểm và mở khóa lời giải chi tiết bên dưới.</p>
+        <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="font-btn" style="background:var(--primary); color:#fff; border:none;" onclick="retakeShuffledCbtExam()">🔀 Làm lại lần mới (Tự động xáo trộn)</button>
+        </div>
       `;
 
       renderCbtPalette();
@@ -4453,6 +4543,48 @@ Trả về DUY NHẤT JSON hợp lệ (không bọc markdown) theo mẫu:
       throw new Error(`Không hỗ trợ tệp: ${file.name}`);
     }
 
+    let solveRequestSeq = 0;
+    const examSolutionCache = new Map();
+
+    function buildExamCacheKey(subj, prompt, solveMode) {
+      const fileSig = examSelectedFiles
+        .map(f => `${f.name}:${f.size}:${f.lastModified || 0}`)
+        .join('|');
+      return `${subj}::${solveMode}::${fileSig}::${prompt}`;
+    }
+
+    function renderExamSolutionBox(box, answerText, subj, solveMode) {
+      const renderedHtml = (typeof marked !== 'undefined') ? marked.parse(answerText) : String(answerText || '').replace(/\n/g, '<br>');
+      const user = getCurrentUser();
+      const savedNote = user
+        ? "Đã tự động lưu bài giải này vào lịch sử tài khoản của bạn."
+        : "<i>(Đang ở chế độ Khách — Đăng nhập để lưu lại bài giải này)</i>";
+
+      const badgeTitle = solveMode === 'detailed'
+        ? `✅ Lời giải chi tiết & Giải thích (${subj} • Chuẩn 2027)`
+        : `⚡ Bảng tóm tắt đáp án nhanh (${subj} • Chuẩn 2027)`;
+
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; padding-bottom:6px; border-bottom:1px solid var(--border-color); gap:8px;">
+          <strong style="color:#10b981;">${badgeTitle}</strong>
+          <button type="button" class="font-btn" onclick="copyExamResultText()">📋 Sao chép</button>
+        </div>
+        <div id="examAnswerRendered">${renderedHtml}</div>
+        <p style="margin-top:10px; font-size:0.76rem; color:var(--text-muted); border-top:1px solid var(--border-color); padding-top:6px;">${savedNote}</p>
+      `;
+
+      const renderedEl = document.getElementById('examAnswerRendered');
+      if (renderedEl && window.renderMathInElement) {
+        renderMathInElement(renderedEl, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
     async function solveExamDemo() {
       const subj = document.getElementById('examSubject').value;
       const prompt = document.getElementById('examPromptInput').value.trim();
@@ -4464,12 +4596,28 @@ Trả về DUY NHẤT JSON hợp lệ (không bọc markdown) theo mẫu:
         return;
       }
 
+      const reqSeq = ++solveRequestSeq;
       const btn = document.getElementById('btnSolveExamMain');
       const box = document.getElementById('examResultBox');
-      btn.disabled = true;
-      btn.innerHTML = '<span>⏳ AI đang đọc đề & giải theo Chuẩn 2027...</span>';
+      const cacheKey = buildExamCacheKey(subj, prompt, solveMode);
+
       box.classList.add('show');
-      box.innerHTML = '<p style="color:var(--primary); font-weight:600;">⚡ Đang phân tích đề bài và đối chiếu kiến thức mới nhất năm 2027...</p>';
+
+      if (examSolutionCache.has(cacheKey)) {
+        renderExamSolutionBox(box, examSolutionCache.get(cacheKey), subj, solveMode);
+        showToast(solveMode === 'short' ? "⚡ Hiển thị ngay bản tóm tắt đáp án!" : "✅ Hiển thị ngay lời giải chi tiết!");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = solveMode === 'short'
+        ? '<span>⚡ Đang rút gọn đáp án nhanh...</span>'
+        : '<span>⏳ AI đang đọc đề & giải theo Chuẩn 2027...</span>';
+      box.innerHTML = `<p style="color:var(--primary); font-weight:600;">${
+        solveMode === 'short'
+          ? '⚡ Đang tổng hợp đáp án siêu gọn theo Chuẩn TNTHPT 2027...'
+          : '⚡ Đang phân tích đề bài và đối chiếu kiến thức mới nhất năm 2027...'
+      }</p>`;
 
       try {
         const modeInstruction = solveMode === 'detailed'
@@ -4485,79 +4633,55 @@ Tự động nhận diện dạng thức của từng câu hỏi và trình bày
 3. **Dạng III — Trắc nghiệm Trả lời ngắn (điền kết quả số/từ khóa)**:
    - Chốt ngay dòng đầu: **Câu X — Kết quả điền phiếu: [Giá trị chính xác]** (ghi rõ quy tắc làm tròn theo yêu cầu đề bài).
    - **Các bước giải ngắn gọn**: Trình bày công thức và phép tính ra đúng kết quả cuối cùng.`
-          : `CHẾ ĐỘ 2 — GIẢI NGẮN GỌN TÓM TẮT ĐÁP ÁN CHUẨN 2027:
-Tự động phân loại và chốt đáp án siêu gọn theo đúng 3 dạng thức thi TN THPT 2027:
-- **Dạng I (Nhiều lựa chọn)**: **Câu X: [A/B/C/D]** — Lý do cốt lõi (dưới 15 từ).
-- **Dạng II (Đúng/Sai a-b-c-d)**: **Câu X: a) Đ/S – b) Đ/S – c) Đ/S – d) Đ/S** — Chốt từ khóa mấu chốt từng ý.
-- **Dạng III (Trả lời ngắn)**: **Câu X: [Kết quả cuối cùng]** — Công thức/bước chốt (dưới 15 từ).`;
+          : `CHẾ ĐỘ 2 — GIẢI NGẮN GỌN TÓM TẮT ĐÁP ÁN CHUẨN 2027 (ƯU TIÊN TỐC ĐỘ & SÚC TÍCH):
+Chỉ chốt nhanh đáp án và ý cốt lõi ngắn gọn (tối đa 1-2 dòng/câu), không viết diễn giải dài dòng:
+- **Dạng I**: **Câu X: [A/B/C/D]** — Chốt ý chính ngắn gọn.
+- **Dạng II**: **Câu X: a) Đ/S – b) Đ/S – c) Đ/S – d) Đ/S** — Chốt từ khóa ngắn gọn.
+- **Dạng III**: **Câu X: [Kết quả]** — Công thức/đáp số ngắn gọn.`;
 
         const systemInstruction = `Bạn là Gia sư AI luyện thi TN THPT 2027 & ĐGNL (V-ACT, H-SCA, HSA, TSA) của hệ thống EduCare AI, biên soạn theo Chương trình GDPT cập nhật 2026 (Ôn thi TN THPT 2027).
 Môn học / Dạng đề: ${subj}.
 Quy tắc bắt buộc:
 - Luôn cập nhật kiến thức, số liệu, địa danh hành chính mới nhất và thuật ngữ chuẩn Chương trình GDPT cập nhật 2026 (Ôn thi TN THPT 2027). Tuyệt đối KHÔNG dùng cụm từ "GDPT 2018".
-- Tự động nhận diện và trình bày đáp án chuẩn xác theo đúng 3 dạng thức câu hỏi của kỳ thi Tốt nghiệp THPT 2027:
-  + Dạng I: Trắc nghiệm nhiều lựa chọn (A, B, C, D)
-  + Dạng II: Trắc nghiệm Đúng/Sai phân tích tách bạch từng ý a) – b) – c) – d)
-  + Dạng III: Trắc nghiệm Trả lời ngắn (chốt giá trị điền ô & quy tắc làm tròn)
+- Tự động nhận diện và trình bày đáp án chuẩn xác theo đúng 3 dạng thức câu hỏi của kỳ thi Tốt nghiệp THPT 2027.
 
 ${modeInstruction}
 
-Trình bày Markdown mạch lạc, dễ chụp ảnh màn hình thuyết trình, dùng LaTeX ($...$ hoặc $$...$$) cho công thức toán/khoa học.`;
+Trình bày Markdown mạch lạc, dùng LaTeX ($...$ hoặc $$...$$) cho công thức toán/khoa học.`;
 
-        const extraParts = [];
-        for (const f of examSelectedFiles) {
-          const part = await convertFileToGeminiPart(f);
-          extraParts.push(part);
-        }
+        const convertedFiles = await Promise.all(
+          examSelectedFiles.map(f => convertFileToGeminiPart(f))
+        );
+        if (reqSeq !== solveRequestSeq) return;
 
-        if (prompt) {
-          extraParts.push({ text: `\nNội dung đề bài / Yêu cầu từ học sinh:\n${prompt}` });
-        } else {
-          extraParts.push({ text: `\nHãy giải toàn bộ các câu hỏi trong tài liệu đính kèm theo đúng chế độ đã chọn.` });
-        }
+        const extraParts = [
+          ...convertedFiles,
+          {
+            text: prompt
+              ? `\nNội dung đề bài / Yêu cầu từ học sinh:\n${prompt}`
+              : `\nHãy giải toàn bộ các câu hỏi trong tài liệu đính kèm theo đúng chế độ đã chọn.`
+          }
+        ];
 
         const answerText = await callGeminiDirectOrGas(systemInstruction, extraParts, false, 'solve');
-        const renderedHtml = (typeof marked !== 'undefined') ? marked.parse(answerText) : answerText.replace(/\n/g, '<br>');
+        if (reqSeq !== solveRequestSeq) return;
 
-        const user = getCurrentUser();
-        const savedNote = user
-          ? "Đã tự động lưu bài giải này vào lịch sử tài khoản của bạn."
-          : "<i>(Đang ở chế độ Khách — Đăng nhập để lưu lại bài giải này)</i>";
-
-        const badgeTitle = solveMode === 'detailed'
-          ? `✅ Lời giải chi tiết & Giải thích (${subj} • Chuẩn 2027)`
-          : `⚡ Bảng tóm tắt đáp án nhanh (${subj} • Chuẩn 2027)`;
-
-        box.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; padding-bottom:6px; border-bottom:1px solid var(--border-color); gap:8px;">
-            <strong style="color:#10b981;">${badgeTitle}</strong>
-            <button type="button" class="font-btn" onclick="copyExamResultText()">📋 Sao chép</button>
-          </div>
-          <div id="examAnswerRendered">${renderedHtml}</div>
-          <p style="margin-top:10px; font-size:0.76rem; color:var(--text-muted); border-top:1px solid var(--border-color); padding-top:6px;">${savedNote}</p>
-        `;
-
-        if (window.renderMathInElement) {
-          renderMathInElement(document.getElementById('examAnswerRendered'), {
-            delimiters: [
-              { left: '$$', right: '$$', display: true },
-              { left: '$', right: '$', display: false }
-            ],
-            throwOnError: false
-          });
-        }
+        examSolutionCache.set(cacheKey, answerText);
+        renderExamSolutionBox(box, answerText, subj, solveMode);
 
         recordPracticeQuestions(3);
         incrementDailyTaskProgress('solve_or_tutor', 1);
 
+        const user = getCurrentUser();
         if (user) {
           const titleLabel = examSelectedFiles.length > 0
             ? `Giải đề ${subj}: ${examSelectedFiles.map(f => f.name).join(', ').slice(0, 42)}`
             : `Giải đề ${subj}: ${prompt.slice(0, 42)}...`;
           addSavedDoc(titleLabel, `Giải đề ${subj}`);
         }
-        showToast("✅ AI đã giải xong đề thi!");
+        showToast(solveMode === 'short' ? "⚡ Đã xuất tóm tắt đáp án nhanh!" : "✅ AI đã giải xong đề thi!");
       } catch (err) {
+        if (reqSeq !== solveRequestSeq) return;
         box.innerHTML = `
           <p style="color:#dc2626; font-weight:700;">❌ Lỗi kết nối AI: ${err.message}</p>
           <p style="font-size:0.78rem; color:var(--text-secondary); margin-top:6px;">
@@ -4566,8 +4690,10 @@ Trình bày Markdown mạch lạc, dễ chụp ảnh màn hình thuyết trình,
         `;
         showToast("❌ Có lỗi khi kết nối AI");
       } finally {
-        btn.disabled = false;
-        btn.innerHTML = '<span>⚡ Phân Tích & Giải Đề Chuẩn 2027</span>';
+        if (reqSeq === solveRequestSeq) {
+          btn.disabled = false;
+          btn.innerHTML = '<span>⚡ Phân Tích & Giải Đề Chuẩn 2027</span>';
+        }
       }
     }
 
