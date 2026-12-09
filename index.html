@@ -20,7 +20,7 @@
       --border: #e2e8f0;
       --radius-lg: 16px;
       --radius-md: 12px;
-      --header-h: 58px;
+      --header-h: 96px;
       --bottom-nav-h: 64px;
     }
 
@@ -35,12 +35,12 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg-body);
       color: var(--text-main);
-      padding-top: calc(var(--header-h) + 12px);
-      padding-bottom: calc(var(--bottom-nav-h) + 20px);
+      padding-top: calc(var(--header-h) + 14px);
+      padding-bottom: calc(var(--bottom-nav-h) + 22px);
       min-height: 100vh;
     }
 
-    /* ================= TOP HEADER ================= */
+    /* ================= TOP HEADER 2 DÒNG THẨM MĨ ================= */
     .top-header {
       position: fixed;
       top: 0;
@@ -50,12 +50,20 @@
       background: var(--bg-header);
       color: #ffffff;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 12px;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8px 14px;
       gap: 8px;
       z-index: 1000;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.25);
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.28);
+    }
+
+    /* Dòng 1: Thương hiệu EduCare AI */
+    .header-row-1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
     }
 
     .brand {
@@ -63,33 +71,44 @@
       align-items: center;
       gap: 8px;
       font-weight: 700;
-      font-size: 16px;
+      font-size: 16.5px;
+      letter-spacing: 0.2px;
       white-space: nowrap;
-      flex-shrink: 0;
     }
 
     .brand-icon {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 8px;
       background: linear-gradient(135deg, #3b82f6, #2563eb);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
+      font-size: 15px;
+      flex-shrink: 0;
     }
 
-    .header-actions {
+    /* Dòng 2: Tất cả các công cụ & thông tin user */
+    .header-row-2 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .header-tools-left {
       display: flex;
       align-items: center;
       gap: 6px;
       min-width: 0;
-      overflow-x: auto;
-      scrollbar-width: none;
     }
 
-    .header-actions::-webkit-scrollbar {
-      display: none;
+    .header-tools-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .pill-user {
@@ -98,13 +117,13 @@
       gap: 5px;
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 4px 10px;
+      padding: 5px 10px;
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 600;
       color: #f8fafc;
       white-space: nowrap;
-      max-width: 115px;
+      max-width: 135px;
       overflow: hidden;
       text-overflow: ellipsis;
     }
@@ -115,7 +134,7 @@
       gap: 4px;
       background: linear-gradient(135deg, #f59e0b, #d97706);
       color: #ffffff;
-      padding: 4px 9px;
+      padding: 5px 10px;
       border-radius: 999px;
       font-size: 11.5px;
       font-weight: 800;
@@ -127,37 +146,44 @@
     .btn-install-top {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       background: #2563eb;
-      hover: #1d4ed8;
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
-      transition: background 0.2s, transform 0.1s;
+      transition: background 0.15s, transform 0.1s;
     }
 
     .btn-install-top:active {
+      background: #1d4ed8;
       transform: scale(0.96);
     }
 
     .btn-header-icon {
       width: 32px;
       height: 32px;
-      border-radius: 9px;
+      border-radius: 10px;
       background: rgba(255, 255, 255, 0.12);
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.15);
       color: #ffffff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
+      font-size: 15px;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-header-icon:active {
+      background: rgba(255, 255, 255, 0.22);
+      transform: scale(0.95);
     }
 
     /* ================= CONTAINER & CARDS ================= */
@@ -283,7 +309,7 @@
 
     /* ================= ADMIN-ONLY BROWSER ACCOUNTS ================= */
     #admin-accounts-panel {
-      display: none; /* Mặc định ẩn hoàn toàn với mọi user thường */
+      display: none;
     }
 
     .admin-header {
@@ -369,7 +395,7 @@
       background: #fef2f2;
     }
 
-    /* ================= BOTTOM NAVIGATION (FIXED ALIGNMENT) ================= */
+    /* ================= BOTTOM NAVIGATION (FIXED ALIGNMENT & CLICKABLE) ================= */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -396,10 +422,12 @@
       justify-content: center;
       gap: 3px;
       height: 100%;
+      width: 100%;
       min-width: 0;
       padding: 2px;
       color: var(--text-muted);
       cursor: pointer;
+      touch-action: manipulation;
       transition: color 0.15s ease;
     }
 
@@ -415,6 +443,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      pointer-events: none;
     }
 
     .nav-label {
@@ -425,9 +454,10 @@
       text-overflow: ellipsis;
       max-width: 100%;
       display: block;
+      pointer-events: none;
     }
 
-    /* ================= MODAL HƯỚNG DẪN CÀI APP (iOS / ANDROID) ================= */
+    /* ================= MODAL HƯỚNG DẪN CÀI APP & CÀI ĐẶT ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -479,30 +509,36 @@
 </head>
 <body>
 
-  <!-- ================= TOP HEADER ================= -->
+  <!-- ================= TOP HEADER (2 DÒNG) ================= -->
   <header class="top-header">
-    <div class="brand">
-      <div class="brand-icon">🎓</div>
-      <span>EduCare AI</span>
+    <!-- Dòng 1: EduCare AI -->
+    <div class="header-row-1">
+      <div class="brand">
+        <div class="brand-icon">🎓</div>
+        <span>EduCare AI</span>
+      </div>
     </div>
 
-    <div class="header-actions">
-      <div class="pill-user" id="header-user-pill">
-        <span id="header-avatar">🦊</span>
-        <span id="header-username">Tuấn Anh</span>
+    <!-- Dòng 2: Tất cả các công cụ -->
+    <div class="header-row-2">
+      <div class="header-tools-left">
+        <div class="pill-user" id="header-user-pill">
+          <span id="header-avatar">🦊</span>
+          <span id="header-username">Tuấn Anh</span>
+        </div>
+        <span class="pill-pro" id="header-pro-badge">👑 PRO</span>
       </div>
 
-      <span class="pill-pro" id="header-pro-badge">👑 PRO</span>
+      <div class="header-tools-right">
+        <button type="button" class="btn-install-top" id="btn-install-app" title="Cài đặt ứng dụng về màn hình chính">
+          <span>📲</span>
+          <span>Cài app</span>
+        </button>
 
-      <!-- Nút Cài App gọn gàng trên thanh công cụ đầu trang -->
-      <button type="button" class="btn-install-top" id="btn-install-app" title="Cài đặt ứng dụng về màn hình chính">
-        <span>📲</span>
-        <span>Cài app</span>
-      </button>
-
-      <button type="button" class="btn-header-icon" id="btn-top-settings" title="Cài đặt">
-        ⚙️
-      </button>
+        <button type="button" class="btn-header-icon" id="btn-top-settings" title="Cài đặt">
+          ⚙️
+        </button>
+      </div>
     </div>
   </header>
 
@@ -545,7 +581,7 @@
       <!-- Chọn Avatar -->
       <div class="card">
         <input type="file" id="avatar-file-input" accept="image/*" hidden />
-        <button type="button" class="btn-upload-avatar" onclick="document.getElementById('avatar-file-input').click()">
+        <button type="button" class="btn-upload-avatar" id="btn-trigger-upload">
           <span>🖼️</span>
           <span>Chọn ảnh đại diện từ máy</span>
         </button>
@@ -594,7 +630,7 @@
   </main>
 
   <!-- ================= BOTTOM NAVIGATION (5 MỤC THẲNG HÀNG 1 DÒNG) ================= -->
-  <nav class="bottom-nav" aria-label="Điều hướng chính">
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Điều hướng chính">
     <button type="button" class="nav-btn" data-target="tab-hocbai">
       <span class="nav-icon">📖</span>
       <span class="nav-label">Học bài</span>
@@ -632,164 +668,239 @@
     </div>
   </div>
 
+  <!-- ================= MODAL CÀI ĐẶT NHANH ================= -->
+  <div class="modal-backdrop" id="settings-modal">
+    <div class="modal-box">
+      <div class="modal-title">⚙️ Cài đặt ứng dụng</div>
+      <div class="modal-text">
+        Phiên bản EduCare AI Pro • Tài khoản: <strong id="settings-email-display">rynpham190909@gmail.com</strong>
+      </div>
+      <button type="button" class="modal-close" id="close-settings-modal">Đóng</button>
+    </div>
+  </div>
+
   <script>
-    // ================= CẤU HÌNH ADMIN DUY NHẤT =================
-    const ADMIN_EMAIL = "rynpham190909@gmail.com";
+    document.addEventListener("DOMContentLoaded", function () {
+      // ================= CẤU HÌNH ADMIN DUY NHẤT =================
+      const ADMIN_EMAIL = "rynpham190909@gmail.com";
 
-    // Dữ liệu mẫu người dùng hiện tại (thay bằng dữ liệu auth thực tế của bạn từ localStorage / Firebase / Google)
-    let currentUser = JSON.parse(localStorage.getItem("educare_current_user")) || {
-      name: "Tuấn Anh",
-      email: "rynpham190909@gmail.com",
-      grade: "Lớp 12",
-      track: "KHXH",
-      avatar: "🦊",
-      isPro: true
-    };
-
-    // Danh sách tài khoản lưu trên trình duyệt
-    let savedAccounts = JSON.parse(localStorage.getItem("educare_saved_accounts")) || [
-      {
+      let currentUser = {
         name: "Tuấn Anh",
         email: "rynpham190909@gmail.com",
         grade: "Lớp 12",
         track: "KHXH",
-        avatar: "🦊"
+        avatar: "🦊",
+        isPro: true
+      };
+
+      try {
+        const storedUser = localStorage.getItem("educare_current_user");
+        if (storedUser) currentUser = JSON.parse(storedUser);
+      } catch (e) {}
+
+      let savedAccounts = [
+        {
+          name: "Tuấn Anh",
+          email: "rynpham190909@gmail.com",
+          grade: "Lớp 12",
+          track: "KHXH",
+          avatar: "🦊"
+        }
+      ];
+
+      try {
+        const storedAccs = localStorage.getItem("educare_saved_accounts");
+        if (storedAccs) savedAccounts = JSON.parse(storedAccs);
+      } catch (e) {}
+
+      // ================= KIỂM TRA QUYỀN ADMIN =================
+      function isAdminUser(user) {
+        if (!user || !user.email) return false;
+        return user.email.trim().toLowerCase() === ADMIN_EMAIL.toLowerCase();
       }
-    ];
 
-    // ================= KIỂM TRA QUYỀN ADMIN =================
-    function isAdminUser(user) {
-      if (!user || !user.email) return false;
-      return user.email.trim().toLowerCase() === ADMIN_EMAIL.toLowerCase();
-    }
+      function renderProfile() {
+        document.getElementById("header-avatar").textContent = currentUser.avatar || "🦊";
+        document.getElementById("header-username").textContent = currentUser.name || "Học sinh";
+        document.getElementById("profile-name").textContent = currentUser.name || "Học sinh";
+        document.getElementById("profile-meta").textContent =
+          currentUser.email + " • " + (currentUser.grade || "Lớp 12") + " • " + (currentUser.track || "KHXH");
+        document.getElementById("settings-email-display").textContent = currentUser.email || "";
 
-    function renderProfile() {
-      document.getElementById("header-avatar").textContent = currentUser.avatar || "🦊";
-      document.getElementById("header-username").textContent = currentUser.name || "Học sinh";
-      document.getElementById("profile-name").textContent = currentUser.name || "Học sinh";
-      document.getElementById("profile-meta").textContent =
-        `${currentUser.email} • ${currentUser.grade || "Lớp 12"} • ${currentUser.track || "KHXH"}`;
+        const adminPanel = document.getElementById("admin-accounts-panel");
+        const listEl = document.getElementById("browser-accounts-list");
 
-      const adminPanel = document.getElementById("admin-accounts-panel");
-      if (isAdminUser(currentUser)) {
-        adminPanel.style.display = "block";
-        renderAdminAccountList();
-      } else {
-        // Xóa sạch DOM và ẩn hoàn toàn đối với tất cả email khác
-        adminPanel.style.display = "none";
-        document.getElementById("browser-accounts-list").innerHTML = "";
+        if (isAdminUser(currentUser)) {
+          adminPanel.style.display = "block";
+          renderAdminAccountList();
+        } else {
+          adminPanel.style.display = "none";
+          listEl.innerHTML = "";
+        }
       }
-    }
 
-    function renderAdminAccountList() {
-      if (!isAdminUser(currentUser)) return;
-      const listEl = document.getElementById("browser-accounts-list");
-      listEl.innerHTML = "";
+      function renderAdminAccountList() {
+        if (!isAdminUser(currentUser)) return;
+        const listEl = document.getElementById("browser-accounts-list");
+        listEl.innerHTML = "";
 
-      savedAccounts.forEach((acc, index) => {
-        const item = document.createElement("div");
-        item.className = "account-item";
-        item.innerHTML = `
-          <div class="account-item-info">
-            <div class="account-item-name">${acc.avatar || "👤"} ${acc.name}</div>
-            <div class="account-item-email">${acc.email} • ${acc.grade} • ${acc.track}</div>
-          </div>
-          <div class="account-item-actions">
-            <button type="button" class="btn-mini" onclick="switchAccount(${index})">Dùng</button>
-            <button type="button" class="btn-mini delete" onclick="deleteAccount(${index})">Xóa</button>
-          </div>
-        `;
-        listEl.appendChild(item);
+        savedAccounts.forEach(function (acc, index) {
+          const item = document.createElement("div");
+          item.className = "account-item";
+
+          const infoDiv = document.createElement("div");
+          infoDiv.className = "account-item-info";
+          infoDiv.innerHTML =
+            '<div class="account-item-name">' + (acc.avatar || "👤") + " " + acc.name + "</div>" +
+            '<div class="account-item-email">' + acc.email + " • " + acc.grade + " • " + acc.track + "</div>";
+
+          const actionsDiv = document.createElement("div");
+          actionsDiv.className = "account-item-actions";
+
+          const useBtn = document.createElement("button");
+          useBtn.type = "button";
+          useBtn.className = "btn-mini";
+          useBtn.textContent = "Dùng";
+          useBtn.addEventListener("click", function () {
+            currentUser = Object.assign({}, currentUser, savedAccounts[index]);
+            try { localStorage.setItem("educare_current_user", JSON.stringify(currentUser)); } catch (e) {}
+            renderProfile();
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-mini delete";
+          delBtn.textContent = "Xóa";
+          delBtn.addEventListener("click", function () {
+            savedAccounts.splice(index, 1);
+            try { localStorage.setItem("educare_saved_accounts", JSON.stringify(savedAccounts)); } catch (e) {}
+            renderAdminAccountList();
+          });
+
+          actionsDiv.appendChild(useBtn);
+          actionsDiv.appendChild(delBtn);
+          item.appendChild(infoDiv);
+          item.appendChild(actionsDiv);
+          listEl.appendChild(item);
+        });
+      }
+
+      // Xuất CSV (chỉ hoạt động khi đúng email admin)
+      document.getElementById("btn-export-csv").addEventListener("click", function () {
+        if (!isAdminUser(currentUser)) return;
+        const headers = ["Ten", "Email", "Lop", "Khoi"];
+        const rows = savedAccounts.map(function (a) {
+          return [a.name, a.email, a.grade, a.track];
+        });
+        const csvLines = [headers].concat(rows).map(function (e) {
+          return e.join(",");
+        }).join("\n");
+
+        const blob = new Blob(["\uFEFF" + csvLines], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "educare_accounts.csv";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
       });
-    }
 
-    function switchAccount(index) {
-      if (!isAdminUser(currentUser)) return;
-      const selected = savedAccounts[index];
-      if (!selected) return;
-      currentUser = { ...currentUser, ...selected };
-      localStorage.setItem("educare_current_user", JSON.stringify(currentUser));
+      // ================= CHỌN & LƯU AVATAR =================
+      let selectedEmoji = currentUser.avatar || "🦊";
+
+      document.getElementById("btn-trigger-upload").addEventListener("click", function () {
+        document.getElementById("avatar-file-input").click();
+      });
+
+      document.querySelectorAll(".mascot-item").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".mascot-item").forEach(function (b) {
+            b.classList.remove("selected");
+          });
+          btn.classList.add("selected");
+          selectedEmoji = btn.getAttribute("data-emoji");
+        });
+      });
+
+      document.getElementById("btn-save-avatar").addEventListener("click", function () {
+        currentUser.avatar = selectedEmoji;
+        try { localStorage.setItem("educare_current_user", JSON.stringify(currentUser)); } catch (e) {}
+        renderProfile();
+        alert("Đã lưu Avatar thành công!");
+      });
+
+      document.getElementById("btn-logout").addEventListener("click", function () {
+        if (confirm("Bạn có chắc chắn muốn đăng xuất?")) {
+          try { localStorage.removeItem("educare_current_user"); } catch (e) {}
+          alert("Đã đăng xuất!");
+        }
+      });
+
+      // ================= CHUYỂN TAB THANH DƯỚI (SỬA LỖI BẤM KHÔNG NHẬN) =================
+      function switchTab(targetId) {
+        document.querySelectorAll(".nav-btn").forEach(function (btn) {
+          if (btn.getAttribute("data-target") === targetId) {
+            btn.classList.add("active");
+          } else {
+            btn.classList.remove("active");
+          }
+        });
+
+        document.querySelectorAll(".tab-panel").forEach(function (panel) {
+          if (panel.id === targetId) {
+            panel.classList.add("active");
+          } else {
+            panel.classList.remove("active");
+          }
+        });
+      }
+
+      document.querySelectorAll(".nav-btn").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          const targetId = this.getAttribute("data-target");
+          if (targetId) switchTab(targetId);
+        });
+      });
+
+      // ================= CÀI APP & CÀI ĐẶT TRÊN HEADER =================
+      let deferredPrompt = null;
+      const installBtn = document.getElementById("btn-install-app");
+      const installModal = document.getElementById("install-modal");
+      const settingsModal = document.getElementById("settings-modal");
+
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+      });
+
+      installBtn.addEventListener("click", async function () {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+        } else {
+          installModal.classList.add("show");
+        }
+      });
+
+      document.getElementById("close-install-modal").addEventListener("click", function () {
+        installModal.classList.remove("show");
+      });
+
+      document.getElementById("btn-top-settings").addEventListener("click", function () {
+        settingsModal.classList.add("show");
+      });
+
+      document.getElementById("close-settings-modal").addEventListener("click", function () {
+        settingsModal.classList.remove("show");
+      });
+
+      // Khởi chạy
       renderProfile();
-    }
-
-    function deleteAccount(index) {
-      if (!isAdminUser(currentUser)) return;
-      savedAccounts.splice(index, 1);
-      localStorage.setItem("educare_saved_accounts", JSON.stringify(savedAccounts));
-      renderAdminAccountList();
-    }
-
-    // Xuất CSV (chỉ hoạt động khi đúng email admin)
-    document.getElementById("btn-export-csv").addEventListener("click", () => {
-      if (!isAdminUser(currentUser)) return;
-      const headers = ["Ten", "Email", "Lop", "Khoi"];
-      const rows = savedAccounts.map(a => [a.name, a.email, a.grade, a.track]);
-      const csvContent = "data:text/csv;charset=utf-8,﻿"
-        + [headers, ...rows].map(e => e.join(",")).join("
-");
-
-      const link = document.createElement("a");
-      link.setAttribute("href", encodeURI(csvContent));
-      link.setAttribute("download", "educare_accounts.csv");
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
     });
-
-    // ================= CHỌN & LƯU AVATAR =================
-    let selectedEmoji = currentUser.avatar || "🦊";
-    document.querySelectorAll(".mascot-item").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".mascot-item").forEach(b => b.classList.remove("selected"));
-        btn.classList.add("selected");
-        selectedEmoji = btn.dataset.emoji;
-      });
-    });
-
-    document.getElementById("btn-save-avatar").addEventListener("click", () => {
-      currentUser.avatar = selectedEmoji;
-      localStorage.setItem("educare_current_user", JSON.stringify(currentUser));
-      renderProfile();
-      alert("Đã lưu Avatar thành công!");
-    });
-
-    // ================= CHUYỂN TAB THANH DƯỚI =================
-    document.querySelectorAll(".nav-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        const target = document.getElementById(btn.dataset.target);
-        if (target) target.classList.add("active");
-      });
-    });
-
-    // ================= CÀI APP TRÊN THANH CÔNG CỤ ĐẦU TRANG =================
-    let deferredPrompt = null;
-    const installBtn = document.getElementById("btn-install-app");
-    const installModal = document.getElementById("install-modal");
-
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-    });
-
-    installBtn.addEventListener("click", async () => {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-      } else {
-        installModal.classList.add("show");
-      }
-    });
-
-    document.getElementById("close-install-modal").addEventListener("click", () => {
-      installModal.classList.remove("show");
-    });
-
-    // Khởi chạy
-    renderProfile();
   </script>
 </body>
 </html>
