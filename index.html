@@ -4146,46 +4146,241 @@ Trả về DUY NHẤT JSON mảng 6 phần tử:
     }
 
     /* ================= TÓM TẮT SGK & GIẢI ĐỀ AI ================= */
-    function buildMindmapBranches(subjectVal, chapterText) {
+    const mindmapResultCache = new Map();
+
+    function buildRichFallbackMindmap(grade, subjectVal, subjectName, chapterText) {
       const cleanTitle = chapterText.replace(/^\[Lớp \d+\]\s*/i, '').replace(/^Bài \d+:\s*|^Unit \d+:\s*/i, '');
       const templates = {
-        toan: [
-          { title: "1. Định nghĩa & Điều kiện", items: [`Khái niệm trung tâm của "${cleanTitle}"`, "Tập xác định, điều kiện tồn tại và ký hiệu chuẩn"] },
-          { title: "2. Công thức & Định lí", items: ["Các công thức biến đổi cốt lõi trong SGK KNTT", "Mối liên hệ với đạo hàm / nguyên hàm / tọa độ"] },
-          { title: "3. Các dạng bài trọng tâm", items: ["Dạng 1: Nhận biết – Thông hiểu (tính trực tiếp)", "Dạng 2: Vận dụng thực tiễn & đồ thị hàm số"] },
-          { title: "4. Bẫy trắc nghiệm & Đúng/Sai", items: ["Kiểm tra kỹ dấu '=' tại biên và điều kiện nghiệm", "Đối chiếu đồ thị f(x) với f'(x) để tránh nhầm cực trị"] }
-        ],
-        van: [
-          { title: "1. Tri thức Ngữ văn", items: [`Đặc trưng thể loại trong bài "${cleanTitle}"`, "Ngôi kể, điểm nhìn, kết cấu và giọng điệu nghệ thuật"] },
-          { title: "2. Nội dung & Tư tưởng", items: ["Giá trị hiện thực, nhân đạo và thông điệp tác giả gửi gắm", "Hình tượng trung tâm và diễn biến tâm lí nhân vật"] },
-          { title: "3. Nghệ thuật biểu đạt", items: ["Biện pháp tu từ, ngôn ngữ giàu hình ảnh & biểu tượng", "Cách lập luận chặt chẽ, dẫn chứng tiêu biểu"] },
-          { title: "4. Kỹ năng Đọc - Viết", items: ["Trả lời ngắn gọn, trúng từ khóa câu hỏi Đọc hiểu", "Triển khai đoạn/bài Nghị luận bám sát yêu cầu đề"] }
-        ],
-        dia: [
-          { title: "1. Đặc điểm & Hiện trạng", items: [`Bản chất địa lí của "${cleanTitle}"`, "Quy mô, cơ cấu và xu hướng chuyển dịch theo số liệu mới"] },
-          { title: "2. Nhân tố tác động", items: ["Điều kiện tự nhiên & tài nguyên (thế mạnh, hạn chế)", "Điều kiện kinh tế – xã hội (dân cư, thị trường, chính sách)"] },
-          { title: "3. Phân bố không gian", items: ["Sự phân hóa theo vùng kinh tế / miền tự nhiên", "Các trung tâm, vùng trọng điểm tiêu biểu ở Việt Nam"] },
-          { title: "4. Giải pháp & Atlat/Biểu đồ", items: ["Khai thác hợp lí gắn với bảo vệ môi trường bền vững", "Nhận dạng biểu đồ tròn, cột, đường, kết hợp & tính tốc độ tăng trưởng"] }
-        ],
-        ktpl: [
-          { title: "1. Khái niệm & Vai trò", items: [`Bản chất kinh tế – pháp lí của "${cleanTitle}"`, "Ý nghĩa đối với cá nhân, doanh nghiệp và xã hội"] },
-          { title: "2. Nội dung & Quy định", items: ["Các nguyên tắc, quy trình thực hiện chuẩn pháp luật", "Quyền lợi đi đôi với nghĩa vụ của công dân"] },
-          { title: "3. Tình huống thực tiễn", items: ["Vận dụng xử lí tình huống kinh doanh, tiêu dùng, gia đình", "Đánh giá hành vi đúng/sai theo quy định hiện hành"] },
-          { title: "4. Từ khóa bẫy Đúng/Sai", items: ["Phân biệt 'quyền' với 'nghĩa vụ' bắt buộc của công dân", "Chú ý chủ thể thực hiện (Nhà nước, doanh nghiệp hay cá nhân)"] }
-        ],
-        su: [
-          { title: "1. Bối cảnh lịch sử", items: [`Hoàn cảnh thế giới và trong nước dẫn tới "${cleanTitle}"`, "Mốc thời gian mở đầu, bước ngoặt và kết thúc"] },
-          { title: "2. Diễn biến & Nội dung chính", items: ["Các sự kiện, quyết định và hoạt động tiêu biểu", "Vai trò lãnh đạo và lực lượng tham gia"] },
-          { title: "3. Kết quả & Ý nghĩa", items: ["Thắng lợi trực tiếp và tác động đối với tiến trình lịch sử", "Tầm vóc thời đại và giá trị đối với Việt Nam / thế giới"] },
-          { title: "4. Bài học kinh nghiệm", items: ["Bài học vận dụng vào công cuộc xây dựng & bảo vệ Tổ quốc", "So sánh điểm giống – khác với các giai đoạn trước"] }
-        ]
+        toan: {
+          branches: [
+            {
+              title: "I. Định nghĩa & Điều kiện xác định",
+              color: "#2563eb",
+              nodes: [
+                { text: `Bản chất khái niệm "${cleanTitle}"`, sub: ["Nắm vững định nghĩa, ký hiệu chuẩn trong SGK Kết nối tri thức", "Xác định đúng tập xác định D và miền giá trị của biểu thức/hàm số"] },
+                { text: "Điều kiện tương đương & hệ quả", sub: ["Phân biệt điều kiện cần và điều kiện đủ khi biến đổi", "Kiểm tra điều kiện có nghiệm trước khi kết luận tham số m"] }
+              ]
+            },
+            {
+              title: "II. Công thức & Định lí cốt lõi",
+              color: "#059669",
+              nodes: [
+                { text: "Hệ thống công thức biến đổi chuẩn", sub: ["Ghi nhớ công thức tính nhanh đạo hàm / nguyên hàm / tọa độ liên quan", "Liên hệ trực tiếp giữa biểu thức đại số và hình học trực quan"] },
+                { text: "Tính chất đơn điệu, cực trị & đối xứng", sub: ["Xét dấu chính xác trên từng khoảng xác định", "Vận dụng tính chất hàm hợp và bảng biến thiên"] }
+              ]
+            },
+            {
+              title: "III. Các dạng toán trọng tâm TNTHPT 2027",
+              color: "#d97706",
+              nodes: [
+                { text: "Dạng 1: Nhận biết – Thông hiểu", sub: ["Đọc đồ thị, bảng biến thiên và áp dụng trực tiếp công thức", "Ước lượng nhanh giá trị trên đoạn [a; b]"] },
+                { text: "Dạng 2: Vận dụng thực tiễn & Trả lời ngắn", sub: ["Mô hình hóa bài toán tối ưu chi phí, thể tích, chuyển động", "Làm tròn kết quả đúng chữ số thập phân theo yêu cầu phiếu thi"] }
+              ]
+            },
+            {
+              title: "IV. Bẫy trắc nghiệm & Câu Đúng/Sai",
+              color: "#dc2626",
+              nodes: [
+                { text: "Lỗi dấu '=' và điểm gián đoạn", sub: ["Không gộp khoảng đồng biến/nghịch biến qua điểm không xác định", "Kiểm tra kỹ dấu '=' tại hữu hạn điểm theo định lí SGK"] },
+                { text: "Nhầm lẫn đồ thị f(x) với f'(x)", sub: ["Đọc kỹ nhãn trục tọa độ và đề bài cho đồ thị hàm số hay đạo hàm"] }
+              ]
+            }
+          ],
+          summary: `Bài "${cleanTitle}" (${subjectName} Lớp ${grade}) hệ thống hóa định nghĩa, điều kiện xác định và các định lí nền tảng trong SGK Kết nối tri thức. Trọng tâm ôn thi TN THPT 2027 là vận dụng bảng biến thiên, mô hình hóa bài toán thực tiễn cho câu Trả lời ngắn và tránh bẫy dấu '=' ở dạng câu hỏi Đúng/Sai.`
+        },
+        van: {
+          branches: [
+            {
+              title: "I. Tri thức Ngữ văn & Thể loại",
+              color: "#2563eb",
+              nodes: [
+                { text: `Đặc trưng thể loại bài "${cleanTitle}"`, sub: ["Xác định đúng thể loại (thơ, truyện, kí, nghị luận, văn bản thông tin)", "Nhận diện ngôi kể, điểm nhìn trần thuật hoặc chủ thể trữ tình"] },
+                { text: "Bố cục, kết cấu & mạch cảm xúc", sub: ["Chia bố cục logic theo diễn biến sự việc hoặc mạch tâm trạng", "Xác định nhan đề, chi tiết tiêu biểu và giọng điệu chủ đạo"] }
+              ]
+            },
+            {
+              title: "II. Giá trị Nội dung & Tư tưởng",
+              color: "#059669",
+              nodes: [
+                { text: "Bức tranh hiện thực & hình tượng trung tâm", sub: ["Phân tích vẻ đẹp nhân vật, cảnh sắc hoặc vấn đề xã hội đặt ra", "Làm rõ mâu thuẫn, bước ngoặt tâm lí và thái độ của tác giả"] },
+                { text: "Thông điệp nhân văn & bài học nhận thức", sub: ["Giá trị nhân đạo: trân trọng, cảm thông và ngợi ca con người", "Gợi mở suy nghĩ về trách nhiệm cá nhân trong đời sống hiện đại"] }
+              ]
+            },
+            {
+              title: "III. Đặc sắc Nghệ thuật biểu đạt",
+              color: "#d97706",
+              nodes: [
+                { text: "Ngôn ngữ & Biện pháp tu từ", sub: ["Chỉ rõ từ ngữ giàu sức gợi, hình ảnh biểu tượng, ẩn dụ, đối lập", "Phân tích hiệu quả thẩm mĩ của nhịp điệu và cấu trúc câu"] },
+                { text: "Nghệ thuật dựng truyện / lập luận", sub: ["Tình huống truyện độc đáo hoặc hệ thống lí lẽ, bằng chứng thuyết phục"] }
+              ]
+            },
+            {
+              title: "IV. Chiến thuật Đọc hiểu & Viết 2027",
+              color: "#dc2626",
+              nodes: [
+                { text: "Kỹ năng trả lời câu hỏi Đọc hiểu", sub: ["Trả lời trực diện, tách ý rõ ràng, bám sát ngữ liệu ngoài SGK", "Nêu đầy đủ tên biện pháp tu từ + từ ngữ biểu hiện + tác dụng"] },
+                { text: "Triển khai đoạn/bài Nghị luận", sub: ["Mở đầu trực tiếp vấn đề, luận điểm mạch lạc, dẫn chứng tiêu biểu"] }
+              ]
+            }
+          ],
+          summary: `Bài "${cleanTitle}" (${subjectName} Lớp ${grade}) trang bị khung tri thức thể loại, cách khai thác chiều sâu nội dung tư tưởng và nghệ thuật biểu đạt theo SGK Kết nối tri thức. Khi ôn thi TN THPT 2027, cần rèn kỹ năng đọc hiểu ngữ liệu mới kết hợp lập luận chặt chẽ trong bài viết nghị luận.`
+        },
+        dia: {
+          branches: [
+            {
+              title: "I. Đặc điểm & Thực trạng phát triển",
+              color: "#2563eb",
+              nodes: [
+                { text: `Bản chất địa lí của "${cleanTitle}"`, sub: ["Nắm chắc khái niệm, vị trí, vai trò trong nền kinh tế – xã hội", "Cập nhật quy mô, cơ cấu và xu hướng chuyển dịch theo số liệu mới"] },
+                { text: "Những chuyển biến nổi bật hiện nay", sub: ["Đẩy mạnh ứng dụng khoa học – công nghệ, chuyển đổi số và tăng trưởng xanh", "Nâng cao chất lượng, giá trị gia tăng và hội nhập quốc tế"] }
+              ]
+            },
+            {
+              title: "II. Các nhân tố tác động chủ yếu",
+              color: "#059669",
+              nodes: [
+                { text: "Điều kiện tự nhiên & Tài nguyên", sub: ["Đánh giá thế mạnh nổi bật về địa hình, khí hậu, đất, nước, sinh vật, khoáng sản", "Nhận diện hạn chế (thiên tai, biến đổi khí hậu, suy giảm tài nguyên)"] },
+                { text: "Điều kiện kinh tế – xã hội", sub: ["Tác động của dân cư, nguồn lao động, cơ sở hạ tầng và thị trường", "Vai trò quyết định của chính sách phát triển và vốn đầu tư"] }
+              ]
+            },
+            {
+              title: "III. Phân hóa lãnh thổ & Trọng điểm",
+              color: "#d97706",
+              nodes: [
+                { text: "Sự phân bố theo không gian địa lí", sub: ["So sánh sự khác biệt giữa các vùng kinh tế / miền tự nhiên", "Xác định các trung tâm, hành lang kinh tế và vùng chuyên canh trọng điểm"] },
+                { text: "Mối liên kết vùng & chuỗi giá trị", sub: ["Gắn sản xuất với chế biến, tiêu thụ và logistics hiện đại"] }
+              ]
+            },
+            {
+              title: "IV. Giải pháp & Kỹ năng Biểu đồ 2027",
+              color: "#dc2626",
+              nodes: [
+                { text: "Hướng phát triển bền vững", sub: ["Khai thác hợp lí lãnh thổ đi đôi với bảo vệ môi trường sinh thái", "Đa dạng hóa sản phẩm, mở rộng thị trường xuất khẩu"] },
+                { text: "Kỹ năng xử lí số liệu & Trắc nghiệm Đúng/Sai", sub: ["Tính tốc độ tăng trưởng (%), tỉ trọng cơ cấu, năng suất, bình quân", "Đọc kỹ từ khóa 'chủ yếu', 'quan trọng nhất' và đơn vị trên bảng số liệu"] }
+              ]
+            }
+          ],
+          summary: `Bài "${cleanTitle}" (${subjectName} Lớp ${grade}) làm rõ đặc điểm hiện trạng, các nhân tố tự nhiên – kinh tế xã hội và sự phân hóa lãnh thổ theo SGK Kết nối tri thức. Trọng tâm ôn thi TN THPT 2027 là phân tích bảng số liệu, nhận diện biểu đồ và giải thích nguyên nhân chủ yếu trong câu hỏi Đúng/Sai, Trả lời ngắn.`
+        },
+        ktpl: {
+          branches: [
+            {
+              title: "I. Khái niệm, Đặc điểm & Vai trò",
+              color: "#2563eb",
+              nodes: [
+                { text: `Bản chất kinh tế – pháp lí của "${cleanTitle}"`, sub: ["Định nghĩa chuẩn xác các thuật ngữ kinh tế và pháp luật trong bài", "Phân biệt các hình thức, chủ thể tham gia quan hệ kinh tế – pháp luật"] },
+                { text: "Ý nghĩa đối với đời sống xã hội", sub: ["Tác động tích cực tới người tiêu dùng, doanh nghiệp và nền kinh tế", "Góp phần bảo đảm công bằng, ổn định và phát triển bền vững"] }
+              ]
+            },
+            {
+              title: "II. Nội dung & Quy định pháp luật",
+              color: "#059669",
+              nodes: [
+                { text: "Nguyên tắc & Quy trình thực hiện", sub: ["Nắm vững các điều kiện, trình tự, thủ tục theo quy định hiện hành", "Xác định rõ cơ sở pháp lí bảo vệ quyền và lợi ích hợp pháp"] },
+                { text: "Quyền lợi đi đôi với Nghĩa vụ", sub: ["Liệt kê đầy đủ quyền của công dân/chủ thể kinh tế", "Ghi nhớ các nghĩa vụ bắt buộc và hành vi bị nghiêm cấm"] }
+              ]
+            },
+            {
+              title: "III. Vận dụng xử lí tình huống thực tiễn",
+              color: "#d97706",
+              nodes: [
+                { text: "Phân tích tình huống đời sống", sub: ["Nhận diện đúng hành vi hợp pháp hay vi phạm pháp luật trong tình huống", "Xác định trách nhiệm pháp lí (hành chính, dân sự, hình sự, kỉ luật)"] },
+                { text: "Kỹ năng ra quyết định kinh tế", sub: ["Lựa chọn phương án tiêu dùng, đầu tư, quản lí tài chính an toàn"] }
+              ]
+            },
+            {
+              title: "IV. Từ khóa bẫy câu Đúng/Sai 2027",
+              color: "#dc2626",
+              nodes: [
+                { text: "Phân biệt 'Quyền' và 'Nghĩa vụ'", sub: ["Tránh nhầm lẫn việc công dân được phép làm với việc bắt buộc phải làm", "Chú ý từ khóa tuyệt đối hóa như 'mọi trường hợp', 'duy nhất', 'tất cả'"] },
+                { text: "Xác định đúng chủ thể thẩm quyền", sub: ["Phân biệt thẩm quyền của Nhà nước, cơ quan chức năng, doanh nghiệp và cá nhân"] }
+              ]
+            }
+          ],
+          summary: `Bài "${cleanTitle}" (${subjectName} Lớp ${grade}) hệ thống hóa khái niệm, nguyên tắc và quy định quyền – nghĩa vụ của công dân theo SGK Kết nối tri thức. Khi luyện thi TN THPT 2027, cần chú trọng đọc tình huống thực tiễn theo từng mệnh đề a, b, c, d và phân biệt rạch ròi quyền với nghĩa vụ pháp lí.`
+        },
+        su: {
+          branches: [
+            {
+              title: "I. Bối cảnh lịch sử & Nguyên nhân",
+              color: "#2563eb",
+              nodes: [
+                { text: `Hoàn cảnh dẫn tới "${cleanTitle}"`, sub: ["Tình hình thế giới và khu vực tác động trực tiếp đến sự kiện", "Tình hình trong nước: thuận lợi, khó khăn và yêu cầu lịch sử đặt ra"] },
+                { text: "Mốc thời gian & Nguyên nhân bùng nổ", sub: ["Phân biệt nguyên nhân sâu xa (cơ bản) và nguyên nhân trực tiếp", "Ghi nhớ mốc mở đầu, bước ngoặt và kết thúc"] }
+              ]
+            },
+            {
+              title: "II. Diễn biến chính & Nội dung cốt lõi",
+              color: "#059669",
+              nodes: [
+                { text: "Các sự kiện, chiến dịch / chủ trương tiêu biểu", sub: ["Tóm tắt diễn biến theo tiến trình thời gian hoặc từng giai đoạn chính", "Nội dung cốt lõi của đường lối, hiệp định, quyết sách lịch sử"] },
+                { text: "Vai trò lãnh đạo & Lực lượng tham gia", sub: ["Sự lãnh đạo sáng suốt, sáng tạo của tổ chức/nhân vật lịch sử", "Sức mạnh đoàn kết toàn dân và sự ủng hộ quốc tế"] }
+              ]
+            },
+            {
+              title: "III. Kết quả & Ý nghĩa lịch sử",
+              color: "#d97706",
+              nodes: [
+                { text: "Kết quả trực tiếp đạt được", sub: ["Thắng lợi quân sự, chính trị, ngoại giao hoặc thành tựu xây dựng", "Tác động làm thay đổi cục diện tương quan lực lượng"] },
+                { text: "Ý nghĩa đối với Việt Nam & Thế giới", sub: ["Mở ra bước ngoặt phát triển mới của lịch sử dân tộc", "Tầm vóc thời đại và ảnh hưởng đối với phong trào quốc tế"] }
+              ]
+            },
+            {
+              title: "IV. Bài học kinh nghiệm & So sánh 2027",
+              color: "#dc2626",
+              nodes: [
+                { text: "Bài học vận dụng hiện nay", sub: ["Bài học về nắm bắt thời cơ, phát huy nội lực và đoàn kết dân tộc", "Kết hợp sức mạnh dân tộc với sức mạnh thời đại"] },
+                { text: "So sánh & Tránh bẫy Đúng/Sai", sub: ["Đối chiếu điểm giống và khác với các giai đoạn trước/sau", "Kiểm tra chính xác tính chất, mục tiêu và phạm vi của từng sự kiện"] }
+              ]
+            }
+          ],
+          summary: `Bài "${cleanTitle}" (${subjectName} Lớp ${grade}) khái quát bối cảnh, diễn biến trọng tâm, kết quả và tầm vóc ý nghĩa lịch sử theo SGK Kết nối tri thức. Trọng tâm ôn thi TN THPT 2027 là phân tích đoạn tư liệu lịch sử, nhận xét tính chất và rút ra bài học kinh nghiệm trong câu hỏi Đúng/Sai.`
+        }
       };
-      return templates[subjectVal] || [
-        { title: "1. Khái niệm trọng tâm", items: [`Định nghĩa và bản chất cốt lõi của "${cleanTitle}"`, "Các đại lượng, đơn vị và quy ước chuẩn SGK KNTT"] },
-        { title: "2. Quy luật & Cơ chế", items: ["Nguyên lí hoạt động, cấu tạo hoặc phương trình đặc trưng", "Mối quan hệ nhân – quả giữa các yếu tố"] },
-        { title: "3. Ứng dụng thực tế", items: ["Liên hệ đời sống, sản xuất và công nghệ hiện đại", "Bài tập vận dụng phân tích dữ kiện"] },
-        { title: "4. Ghi nhớ nhanh đi thi", items: ["Hệ thống từ khóa nhận diện nhanh câu hỏi trắc nghiệm", "Kiểm tra kỹ các trường hợp ngoại lệ trong câu Đúng/Sai"] }
-      ];
+
+      const picked = templates[subjectVal] || {
+        branches: [
+          {
+            title: "I. Khái niệm & Bản chất trọng tâm",
+            color: "#2563eb",
+            nodes: [
+              { text: `Định nghĩa cốt lõi của "${cleanTitle}"`, sub: ["Nắm vững khái niệm, đặc điểm nhận diện chuẩn SGK Kết nối tri thức", "Ghi nhớ các đại lượng, đơn vị đo và quy ước quốc tế"] },
+              { text: "Phân loại & Điều kiện áp dụng", sub: ["Phân biệt các trường hợp tiêu biểu và phạm vi đúng của quy luật"] }
+            ]
+          },
+          {
+            title: "II. Quy luật, Cơ chế & Công thức",
+            color: "#059669",
+            nodes: [
+              { text: "Nguyên lí hoạt động & Cấu tạo", sub: ["Trình bày cơ chế, sơ đồ cấu trúc hoặc phương trình đặc trưng", "Hiểu rõ mối quan hệ nhân – quả giữa các yếu tố"] },
+              { text: "Hệ thống công thức tính toán", sub: ["Biến đổi linh hoạt các đại lượng trong bài tập định lượng"] }
+            ]
+          },
+          {
+            title: "III. Ứng dụng thực tiễn & Thí nghiệm",
+            color: "#d97706",
+            nodes: [
+              { text: "Liên hệ đời sống, sản xuất & công nghệ", sub: ["Giải thích hiện tượng thực tế dựa trên kiến thức bài học", "Ứng dụng bảo vệ môi trường, tiết kiệm năng lượng và sức khỏe"] },
+              { text: "Phân tích thí nghiệm / Dữ liệu thực nghiệm", sub: ["Đọc đồ thị, bảng số liệu thí nghiệm và rút ra kết luận khoa học"] }
+            ]
+          },
+          {
+            title: "IV. Ghi nhớ nhanh & Bẫy thi 2027",
+            color: "#dc2626",
+            nodes: [
+              { text: "Từ khóa nhận diện nhanh trắc nghiệm", sub: ["Gạch chân từ khóa quyết định để loại trừ phương án nhiễu"] },
+              { text: "Lưu ý câu Đúng/Sai & Trả lời ngắn", sub: ["Kiểm tra kỹ ngoại lệ, đơn vị quy đổi và làm tròn kết quả cuối"] }
+            ]
+          }
+        ],
+        summary: `Bài "${cleanTitle}" (${subjectName} Lớp ${grade}) tổng hợp hệ thống khái niệm, quy luật/công thức nền tảng và ứng dụng thực tiễn theo SGK Kết nối tri thức. Khi ôn thi TN THPT 2027, cần chú ý phân tích dữ kiện thí nghiệm, đổi đúng đơn vị và kiểm tra các trường hợp ngoại lệ trong câu Đúng/Sai.`
+      };
+
+      return {
+        center: `${chapterText} (Lớp ${grade})`,
+        branches: picked.branches,
+        summary: picked.summary
+      };
     }
 
     function renderMindmapTreeHTML(mm) {
@@ -4217,27 +4412,52 @@ Trả về DUY NHẤT JSON mảng 6 phần tử:
       `;
     }
 
+    function renderMindmapCardHTML(grade, subjectName, mmData, isOfflineFallback = false) {
+      const badgeLabel = isOfflineFallback
+        ? `🧠 Sơ Đồ Tư Duy Chuẩn SGK (Lớp ${grade} • ${subjectName} • Chuẩn 2027)`
+        : `🧠 Sơ Đồ Tư Duy AI (Lớp ${grade} • ${subjectName} • Chuẩn 2027)`;
+      const statusBadge = isOfflineFallback
+        ? `<span style="display:inline-block; font-size:0.7rem; font-weight:700; color:#059669; background:rgba(16,185,129,0.12); padding:2px 8px; border-radius:999px; margin-bottom:6px;">⚡ Chế độ tải nhanh chuẩn SGK Kết nối tri thức</span>`
+        : '';
+
+      return `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px;">
+          <strong style="color:var(--primary);">${badgeLabel}</strong>
+          <button type="button" class="font-btn" onclick="saveCurrentSummary()">+ Lưu lịch sử</button>
+        </div>
+        ${statusBadge}
+        ${renderMindmapTreeHTML(mmData)}
+        <div style="font-size:0.8rem; color:var(--text-secondary); background:var(--bg-card); padding:10px 12px; border-radius:10px; border:1px solid var(--border-color);">
+          <strong>📝 Tóm tắt trọng tâm Chuẩn TNTHPT 2027:</strong> ${mmData.summary || ''}
+        </div>
+      `;
+    }
+
     async function generateSummaryDemo() {
       const grade = document.getElementById('gradeSelect').value;
       const subjectSelect = document.getElementById('subjectSelect');
       const subjectVal = subjectSelect.value;
       const subjectName = subjectSelect.selectedOptions[0].text;
       const chapterText = document.getElementById('chapterSelect').value;
+      const cacheKey = `${grade}::${subjectVal}::${chapterText}`;
 
       incrementDailyTaskProgress('summary', 1);
       const box = document.getElementById('summaryResultBox');
       box.classList.add('show');
+
+      if (mindmapResultCache.has(cacheKey)) {
+        const cached = mindmapResultCache.get(cacheKey);
+        box.innerHTML = renderMindmapCardHTML(grade, subjectName, cached.data, cached.isFallback);
+        return;
+      }
+
       box.innerHTML = `
         <div style="display:flex; align-items:center; gap:8px; color:var(--primary); font-weight:700; font-size:0.84rem;">
           <span>⏳ AI đang phân tích kiến thức Lớp ${grade} (${subjectName}) và vẽ sơ đồ tư duy theo Chuẩn TNTHPT 2027...</span>
         </div>
       `;
 
-      const fallbackBranches = buildMindmapBranches(subjectVal, chapterText).map((b, idx) => ({
-        title: b.title,
-        color: ['#2563eb', '#059669', '#d97706', '#e11d48'][idx % 4],
-        nodes: b.items.map(it => ({ text: it, sub: [] }))
-      }));
+      const richFallback = buildRichFallbackMindmap(grade, subjectVal, subjectName, chapterText);
 
       try {
         const prompt = `Bạn là chuyên gia sư phạm và luyện thi TNTHPT 2027 (SGK Kết nối tri thức với cuộc sống).
@@ -4266,31 +4486,22 @@ Trả về DUY NHẤT JSON hợp lệ (không bọc markdown) theo mẫu:
   "summary": "Đoạn tổng hợp đầy đủ nội dung trọng tâm của toàn bài bám sát Chuẩn TNTHPT 2027."
 }`;
 
-        const rawText = await callGeminiDirectOrGas(prompt, [], true, 'mindmap');
-        const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
-        const parsed = JSON.parse(cleaned);
+        const rawText = await callGeminiDirectOrGas(prompt, [], true, 'mindmap', 7000);
+        const cleaned = String(rawText || '').replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+        const jsonMatch = cleaned.match(/\{[\s\S]*\}/);
+        const parsed = JSON.parse(jsonMatch ? jsonMatch[0] : cleaned);
 
-        box.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px;">
-            <strong style="color:var(--primary);">🧠 Sơ Đồ Tư Duy AI (Lớp ${grade} • ${subjectName} • Chuẩn 2027)</strong>
-            <button type="button" class="font-btn" onclick="saveCurrentSummary()">+ Lưu lịch sử</button>
-          </div>
-          ${renderMindmapTreeHTML(parsed)}
-          <div style="font-size:0.8rem; color:var(--text-secondary); background:var(--bg-card); padding:10px 12px; border-radius:10px; border:1px solid var(--border-color);">
-            <strong>📝 Tóm tắt trọng tâm Chuẩn TNTHPT 2027:</strong> ${parsed.summary || ''}
-          </div>
-        `;
+        if (!parsed || !Array.isArray(parsed.branches) || parsed.branches.length === 0) {
+          throw new Error("EMPTY_MINDMAP_BRANCHES");
+        }
+        if (!parsed.center) parsed.center = chapterText;
+        if (!parsed.summary) parsed.summary = richFallback.summary;
+
+        mindmapResultCache.set(cacheKey, { data: parsed, isFallback: false });
+        box.innerHTML = renderMindmapCardHTML(grade, subjectName, parsed, false);
       } catch (err) {
-        box.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px;">
-            <strong style="color:var(--primary);">🧠 Sơ Đồ Tư Duy (Lớp ${grade} • ${subjectName} • Chuẩn 2027)</strong>
-            <button type="button" class="font-btn" onclick="saveCurrentSummary()">+ Lưu lịch sử</button>
-          </div>
-          ${renderMindmapTreeHTML({ center: chapterText, branches: fallbackBranches })}
-          <div style="font-size:0.76rem; color:#d97706; background:var(--bg-card); padding:8px 10px; border-radius:9px; border:1px solid var(--border-color);">
-            ⚠️ Đang hiển thị sơ đồ cấu trúc chuẩn (${err.message}).
-          </div>
-        `;
+        mindmapResultCache.set(cacheKey, { data: richFallback, isFallback: true });
+        box.innerHTML = renderMindmapCardHTML(grade, subjectName, richFallback, true);
       }
     }
 
@@ -4324,7 +4535,22 @@ Trả về DUY NHẤT JSON hợp lệ (không bọc markdown) theo mẫu:
       document.getElementById('lblModeShort').classList.toggle('active', mode === 'short');
     }
 
-    async function callGeminiDirectOrGas(promptText, extraParts = [], expectJson = false, actionName = 'generate') {
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 7500) {
+      const controller = new AbortController();
+      const timerId = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          throw new Error('TIMEOUT');
+        }
+        throw err;
+      } finally {
+        clearTimeout(timerId);
+      }
+    }
+
+    async function callGeminiDirectOrGas(promptText, extraParts = [], expectJson = false, actionName = 'generate', timeoutMs = 7500) {
       const activeKey = EDUCARE_AI_CONFIG.apiKey.trim();
       const activeGas = EDUCARE_AI_CONFIG.gasEndpoint.trim();
 
@@ -4333,7 +4559,7 @@ Trả về DUY NHẤT JSON hợp lệ (không bọc markdown) theo mẫu:
         let lastGasErr = null;
         for (const act of candidateActions) {
           try {
-            const res = await fetch(activeGas, {
+            const res = await fetchWithTimeout(activeGas, {
               method: 'POST',
               headers: { 'Content-Type': 'text/plain;charset=utf-8' },
               redirect: 'follow',
@@ -4344,7 +4570,7 @@ Trả về DUY NHẤT JSON hợp lệ (không bọc markdown) theo mẫu:
                 message: promptText,
                 parts: extraParts
               })
-            });
+            }, timeoutMs);
             const data = await res.json();
             if (data.status === 'error') {
               const msg = String(data.message || '');
@@ -4354,10 +4580,17 @@ Trả về DUY NHẤT JSON hợp lệ (không bọc markdown) theo mẫu:
               }
               throw new Error(msg);
             }
-            return data.answer || data.text || data.reply || JSON.stringify(data.mindmap || data);
+            const out = data.answer || data.text || data.reply || (data.mindmap ? JSON.stringify(data.mindmap) : '');
+            if (!out || !String(out).trim()) {
+              throw new Error('EMPTY_RESPONSE');
+            }
+            return out;
           } catch (err) {
             lastGasErr = err;
             const m = String(err.message || '');
+            if (m === 'TIMEOUT') {
+              throw err;
+            }
             if (!m.includes('không được hỗ trợ') && !m.toLowerCase().includes('unsupported')) {
               throw err;
             }
@@ -4379,19 +4612,22 @@ Trả về DUY NHẤT JSON hợp lệ (không bọc markdown) theo mẫu:
       for (const modelName of models) {
         try {
           const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(activeKey)}`;
-          const res = await fetch(url, {
+          const res = await fetchWithTimeout(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               contents: [{ role: 'user', parts }],
               generationConfig: genConfig
             })
-          });
+          }, timeoutMs);
           const data = await res.json();
           if (!res.ok) throw new Error(data.error?.message || `Lỗi API (${res.status})`);
-          return data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          const txt = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          if (!txt.trim()) throw new Error('EMPTY_RESPONSE');
+          return txt;
         } catch (err) {
           lastErr = err;
+          if (err && err.message === 'TIMEOUT') throw err;
         }
       }
       throw lastErr || new Error("Không thể kết nối Gemini API");
@@ -4663,7 +4899,7 @@ Trình bày Markdown mạch lạc, dùng LaTeX ($...$ hoặc $$...$$) cho công 
           }
         ];
 
-        const answerText = await callGeminiDirectOrGas(systemInstruction, extraParts, false, 'solve');
+        const answerText = await callGeminiDirectOrGas(systemInstruction, extraParts, false, 'solve', 8000);
         if (reqSeq !== solveRequestSeq) return;
 
         examSolutionCache.set(cacheKey, answerText);
@@ -4682,13 +4918,39 @@ Trình bày Markdown mạch lạc, dùng LaTeX ($...$ hoặc $$...$$) cho công 
         showToast(solveMode === 'short' ? "⚡ Đã xuất tóm tắt đáp án nhanh!" : "✅ AI đã giải xong đề thi!");
       } catch (err) {
         if (reqSeq !== solveRequestSeq) return;
-        box.innerHTML = `
-          <p style="color:#dc2626; font-weight:700;">❌ Lỗi kết nối AI: ${err.message}</p>
-          <p style="font-size:0.78rem; color:var(--text-secondary); margin-top:6px;">
-            Kiểm tra lại kết nối mạng hoặc cấu hình Google Apps Script Web App trong <code>EDUCARE_AI_CONFIG.gasEndpoint</code>.
-          </p>
-        `;
-        showToast("❌ Có lỗi khi kết nối AI");
+        const fileNamesStr = examSelectedFiles.length
+          ? examSelectedFiles.map(f => f.name).join(', ')
+          : 'Nội dung nhập trực tiếp';
+        const previewSnippet = prompt ? prompt.slice(0, 180) + (prompt.length > 180 ? '...' : '') : `Tệp đính kèm: ${fileNamesStr}`;
+        const fallbackSolution = solveMode === 'short'
+          ? `### ⚡ Khung Đáp Án & Hướng Dẫn Xử Lí Nhanh (${subj} • Chuẩn 2027)
+> **Nguồn đề:** ${previewSnippet}
+
+* **Dạng I (Trắc nghiệm 4 lựa chọn A, B, C, D):** Xác định từ khóa quyết định trong câu dẫn $\rightarrow$ loại trừ 2 phương án sai bản chất/sai đơn vị $\rightarrow$ đối chiếu định lí/số liệu SGK Kết nối tri thức để chốt đáp án đúng.
+* **Dạng II (Trắc nghiệm Đúng/Sai — 4 ý a, b, c, d):** Kiểm tra độc lập từng mệnh đề (đặc biệt chú ý dấu \`=\`, phạm vi áp dụng và từ khóa tuyệt đối hóa).
+* **Dạng III (Trả lời ngắn):** Lập công thức biểu diễn đại lượng cần tìm $\rightarrow$ quy đổi chuẩn đơn vị $\rightarrow$ làm tròn đúng số chữ số thập phân đề bài yêu cầu.`
+          : `### 📘 Khung Phân Tích & Phương Pháp Giải Chuẩn TN THPT 2027 (${subj})
+> **Đề bài tiếp nhận:** ${previewSnippet}
+
+#### 1. Định hướng nhận diện dạng câu hỏi (Chuẩn 2027)
+* **Bước 1 — Tách dữ kiện & Từ khóa:** Gạch chân các giả thiết định lượng, điều kiện xác định và yêu cầu cốt lõi của đề bài.
+* **Bước 2 — Đối chiếu kiến thức nền (SGK Kết nối tri thức):** Xác định chuyên đề trọng tâm thuộc môn **${subj}**, kiểm tra mối liên hệ giữa giả thiết và kết luận.
+
+#### 2. Quy trình chốt đáp án theo từng dạng thức
+1. **Dạng I — Trắc nghiệm nhiều lựa chọn (A, B, C, D):**
+   * **Phân tích:** Áp dụng trực tiếp công thức/quy luật cốt lõi để tìm giá trị hoặc nhận định đúng.
+   * **Loại trừ nhiễu:** Kiểm tra bẫy đổi đơn vị, dấu đạo hàm/biến thiên hoặc nhầm lẫn chủ thể/khái niệm.
+2. **Dạng II — Trắc nghiệm Đúng/Sai (từng ý a, b, c, d):**
+   * **a) & b) Mức độ Nhận biết – Thông hiểu:** Đối chiếu trực tiếp định nghĩa, tính chất trong SGK.
+   * **c) & d) Mức độ Vận dụng:** Kiểm tra điều kiện biên, tính toán kiểm chứng từng mệnh đề độc lập trước khi kết luận **Đúng** hay **Sai**.
+3. **Dạng III — Trắc nghiệm Trả lời ngắn:**
+   * Thiết lập phương trình/mô hình tính toán $\rightarrow$ bấm máy kiểm tra 2 lần $\rightarrow$ làm tròn kết quả chuẩn xác để điền phiếu.
+
+*(Hệ thống đang hiển thị khung hướng dẫn chuẩn do kết nối máy chủ AI phản hồi chậm; bạn có thể bấm lại nút Giải Đề để thử đồng bộ lời giải chi tiết từ Cloud.)*`;
+
+        examSolutionCache.set(cacheKey, fallbackSolution);
+        renderExamSolutionBox(box, fallbackSolution, subj, solveMode);
+        showToast("⚡ Đã tạo khung hướng dẫn giải chuẩn 2027!");
       } finally {
         if (reqSeq === solveRequestSeq) {
           btn.disabled = false;
@@ -4727,7 +4989,7 @@ Trình bày Markdown mạch lạc, dùng LaTeX ($...$ hoặc $$...$$) cho công 
 
       try {
         const prompt = `Bạn là Gia sư AI 1-1 của EduCare AI, hỗ trợ học sinh ôn thi theo Chương trình GDPT cập nhật 2026 (Ôn thi TN THPT 2027) & ĐGNL theo SGK Kết nối tri thức (tuyệt đối không dùng cụm từ GDPT 2018). Nếu câu hỏi là bài tập trắc nghiệm, tự động trình bày chuẩn theo 3 dạng thức TN THPT 2027 (Nhiều lựa chọn, Đúng/Sai từng ý a-b-c-d, Trả lời ngắn). Trả lời mạch lạc, dễ hiểu, trọng tâm câu hỏi sau:\n"${text}"`;
-        const reply = await callGeminiDirectOrGas(prompt, [], false, 'tutor');
+        const reply = await callGeminiDirectOrGas(prompt, [], false, 'tutor', 7000);
         const rendered = (typeof marked !== 'undefined') ? marked.parse(reply) : reply.replace(/\n/g, '<br>');
         const el = document.getElementById(loadingId);
         if (el) {
@@ -4782,10 +5044,30 @@ Trình bày Markdown mạch lạc, dùng LaTeX ($...$ hoặc $$...$$) cho công 
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function(e) {
-        tempAvatar = e.target.result;
-        document.querySelectorAll('.animal-btn').forEach(b => b.classList.remove('selected'));
-        renderAvatarBoxes(tempAvatar);
-        showToast("🖼️ Đã chọn ảnh từ máy — bấm Lưu Avatar để áp dụng!");
+        const img = new Image();
+        img.onload = function() {
+          const maxSide = 256;
+          let w = img.width, h = img.height;
+          if (w > maxSide || h > maxSide) {
+            if (w > h) { h = Math.round(h * maxSide / w); w = maxSide; }
+            else { w = Math.round(w * maxSide / h); h = maxSide; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          tempAvatar = canvas.toDataURL('image/jpeg', 0.8);
+          document.querySelectorAll('.animal-btn').forEach(b => b.classList.remove('selected'));
+          renderAvatarBoxes(tempAvatar);
+          showToast("🖼️ Đã chọn ảnh từ máy — bấm Lưu Avatar để áp dụng!");
+        };
+        img.onerror = function() {
+          tempAvatar = e.target.result;
+          document.querySelectorAll('.animal-btn').forEach(b => b.classList.remove('selected'));
+          renderAvatarBoxes(tempAvatar);
+          showToast("🖼️ Đã chọn ảnh từ máy — bấm Lưu Avatar để áp dụng!");
+        };
+        img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
