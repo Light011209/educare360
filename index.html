@@ -1271,20 +1271,25 @@
       background: var(--bg-subtle);
       border: 1px solid var(--border-color);
       border-radius: 9px;
-      padding: 6px 10px;
-      font-size: 0.74rem;
-      max-width: 280px;
+      padding: 7px 11px;
+      font-size: 0.75rem;
+      max-width: 340px;
     }
     .mm-leaf-card strong {
       display: block;
       color: var(--text-primary);
       font-weight: 700;
+      margin-bottom: 3px;
     }
-    .mm-leaf-card span {
-      display: block;
+    .mm-leaf-card ul {
+      margin: 0;
+      padding-left: 15px;
       color: var(--text-secondary);
-      font-size: 0.7rem;
-      margin-top: 2px;
+      font-size: 0.71rem;
+      line-height: 1.45;
+    }
+    .mm-leaf-card ul li {
+      margin-bottom: 2px;
     }
     .solve-mode-grid {
       display: grid;
@@ -4090,7 +4095,7 @@
         const leaves = (b.nodes || []).map(n => `
           <div class="mm-leaf-card" style="border-left: 3px solid ${col};">
             <strong>${n.text || ''}</strong>
-            ${n.sub && n.sub.length ? `<span>• ${n.sub.join(' • ')}</span>` : ''}
+            ${n.sub && n.sub.length ? `<ul>${n.sub.map(s => `<li>${s}</li>`).join('')}</ul>` : ''}
           </div>
         `).join('');
         return `
@@ -4136,24 +4141,29 @@
 
       try {
         const prompt = `Bạn là chuyên gia sư phạm và luyện thi TNTHPT 2027 (SGK Kết nối tri thức với cuộc sống).
-Hãy phân tích bài học sau thành SƠ ĐỒ TƯ DUY (Mindmap) phân cấp chặt chẽ, súc tích bằng từ khóa trọng tâm, cập nhật dữ liệu và định hướng thi TNTHPT 2027 (tuyệt đối không dùng cụm từ GDPT 2018):
+Hãy phân tích bài học sau thành SƠ ĐỒ TƯ DUY (Mindmap) CHI TIẾT, ĐẦY ĐỦ NỘI DUNG TỪNG MỤC LỚN VÀ MỤC NHỎ của bài học theo đúng chuẩn SGK Kết nối tri thức và định hướng thi TNTHPT 2027 (tuyệt đối không dùng cụm từ GDPT 2018):
 Môn: ${subjectName} - Lớp ${grade}
 Bài học: ${chapterText}
 
+Yêu cầu cấu trúc sơ đồ tư duy:
+- Chia thành 4 đến 6 nhánh lớn tương ứng đầy đủ tất cả các phần kiến thức trọng tâm của bài (từ Khái niệm/Bối cảnh, Đặc điểm/Nội dung cốt lõi/Công thức, Phân loại/Diễn biến/Ứng dụng, đến Lưu ý giải nhanh & Bẫy trắc nghiệm Đúng/Sai).
+- Mỗi nhánh lớn có từ 2 đến 4 ý chính (nodes), và mỗi ý chính có từ 2 đến 4 ý triển khai cụ thể, đầy đủ số liệu/công thức/dẫn chứng (sub).
+- Thêm phần "summary" tổng hợp kiến thức cốt lõi (4-5 câu mạch lạc) để học sinh nắm trọn toàn bài.
+
 Trả về DUY NHẤT JSON hợp lệ (không bọc markdown) theo mẫu:
 {
-  "center": "Tên bài học ngắn gọn",
+  "center": "Tên bài học đầy đủ",
   "branches": [
     {
-      "title": "Nhánh 1: Khái niệm & Bản chất",
+      "title": "I. Tên phần kiến thức 1",
       "color": "#2563eb",
       "nodes": [
-        { "text": "Từ khóa chính 1", "sub": ["Ý chi tiết A", "Ý chi tiết B"] },
-        { "text": "Từ khóa chính 2", "sub": ["Ý chi tiết C"] }
+        { "text": "Luận điểm / Mục nhỏ 1", "sub": ["Nội dung chi tiết 1", "Nội dung chi tiết 2", "Ví dụ / Công thức cụ thể"] },
+        { "text": "Luận điểm / Mục nhỏ 2", "sub": ["Nội dung chi tiết A", "Nội dung chi tiết B"] }
       ]
     }
   ],
-  "summary": "Đoạn tóm tắt cốt lõi 2-3 câu bám sát trọng tâm thi TNTHPT 2027."
+  "summary": "Đoạn tổng hợp đầy đủ nội dung trọng tâm của toàn bài bám sát Chuẩn TNTHPT 2027."
 }`;
 
         const rawText = await callGeminiDirectOrGas(prompt, [], true, 'mindmap');
@@ -4375,14 +4385,53 @@ Trả về DUY NHẤT JSON hợp lệ (không bọc markdown) theo mẫu:
           text: `\n--- NỘI DUNG FILE TEXT (${file.name}) ---\n${txt}\n--- HẾT FILE TEXT ---\n`
         };
       }
-      if (file.type === 'application/pdf' || file.type.startsWith('image/')) {
+      if (file.type.startsWith('image/')) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const maxDim = 1400;
+              let w = img.width, h = img.height;
+              if (w > maxDim || h > maxDim) {
+                if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+                else { w = Math.round(w * maxDim / h); h = maxDim; }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+              resolve({
+                inlineData: {
+                  mimeType: 'image/jpeg',
+                  data: compressedDataUrl.split(',')[1]
+                }
+              });
+            };
+            img.onerror = () => {
+              resolve({
+                inlineData: {
+                  mimeType: file.type || 'image/jpeg',
+                  data: reader.result.split(',')[1]
+                }
+              });
+            };
+            img.src = reader.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+      if (file.type === 'application/pdf') {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
           reader.onload = () => {
             const base64Data = reader.result.split(',')[1];
             resolve({
               inlineData: {
-                mimeType: file.type || (lower.endsWith('.pdf') ? 'application/pdf' : 'image/jpeg'),
+                mimeType: 'application/pdf',
                 data: base64Data
               }
             });
