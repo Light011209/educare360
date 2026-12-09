@@ -1674,31 +1674,22 @@
         </div>
       </section>
 
-      <!-- NHIỆM VỤ TÍCH ĐIỂM XP -->
+      <!-- NHIỆM VỤ TÍCH ĐIỂM XP (TỰ ĐỘNG RESET MỖI NGÀY + BỘ ĐẾM) -->
       <section class="card-panel">
-        <div class="panel-header">
+        <div class="panel-header" style="margin-bottom:8px;">
           <div class="panel-title">
             <div class="panel-title-icon">
               <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
             </div>
-            <span>Nhiệm Vụ Hằng Ngày & Huy Hiệu</span>
+            <span>Nhiệm Vụ Hằng Ngày</span>
           </div>
           <span class="xp-pill" id="userXpBadge">⭐ 350 XP</span>
         </div>
-        <div class="quest-item">
-          <div style="font-size:0.8rem;">
-            <strong>Hoàn thành 1 câu Trắc nghiệm 60 giây</strong>
-            <p style="font-size:0.71rem; color:var(--text-muted);">Cộng ngay +50 XP vào hồ sơ học tập</p>
-          </div>
-          <button type="button" class="font-btn" id="btnQuestQuiz" onclick="claimDailyXP(50, this)">Nhận +50 XP</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-subtle); border:1px solid var(--border-color); border-radius:10px; padding:8px 11px; margin-bottom:10px; font-size:0.76rem;">
+          <span>📋 Tiến độ hôm nay: <b id="dailyQuestCounter" style="color:var(--primary);">0/6 nhiệm vụ</b></span>
+          <span style="color:var(--text-muted); font-size:0.7rem;">🔄 Làm mới 00:00 mỗi ngày</span>
         </div>
-        <div class="quest-item" style="margin-bottom:0;">
-          <div style="font-size:0.8rem;">
-            <strong>Lật 3 thẻ Flashcard ôn tập kiến thức</strong>
-            <p style="font-size:0.71rem; color:var(--text-muted);">Cộng ngay +40 XP rèn trí nhớ</p>
-          </div>
-          <button type="button" class="font-btn" id="btnQuestFlashcard" onclick="claimDailyXP(40, this)">Nhận +40 XP</button>
-        </div>
+        <div id="dailyQuestsContainer"></div>
       </section>
 
       <!-- KHU VỰC GÓI PRO -->
@@ -1972,13 +1963,6 @@
           <span id="authSubmitText">Tạo Tài Khoản & Mở Khóa Tính Năng</span>
         </button>
 
-        <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border-color);">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <span class="form-label" style="margin:0;">Tài khoản đã lưu trên trình duyệt:</span>
-            <button type="button" class="font-btn" onclick="exportAccountsCSV()">📥 Xuất CSV</button>
-          </div>
-          <div id="registeredAccountsList"></div>
-        </div>
       </div>
 
       <div id="loggedInSection" style="display:none;">
@@ -2017,15 +2001,58 @@
           <button type="button" class="btn-primary-full" style="background:#dc2626;" onclick="handleLogout()">Đăng xuất</button>
         </div>
 
-        <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border-color);">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <span class="form-label" style="margin:0;">Danh sách tài khoản trên trình duyệt:</span>
-            <button type="button" class="font-btn" onclick="exportAccountsCSV()">📥 Xuất CSV</button>
-          </div>
-          <div id="registeredAccountsListLoggedIn"></div>
+        <!-- NÚT MỞ TRANG QUẢN TRỊ RIÊNG (CHỈ HIỂN THỊ KHI ĐĂNG NHẬP rynpham190909@gmail.com) -->
+        <div id="adminEntryBanner" style="display:none; margin-top:14px;">
+          <button type="button" class="btn-gold-full" onclick="switchTab('tab-admin')">
+            <span>🛡️ Mở Trang Quản Trị Hệ Thống (Admin) →</span>
+          </button>
         </div>
       </div>
 
+      </section>
+    </div>
+
+    <!-- ================= VIEW 6: TRANG QUẢN TRỊ ADMIN RIÊNG (CHỈ rynpham190909@gmail.com) ================= -->
+    <div id="tab-admin" class="tab-view">
+      <section class="card-panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="panel-title-icon" style="background:#fef3c7; color:#d97706;">
+              <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <span>🛡️ Quản Trị Hệ Thống EduCare</span>
+          </div>
+          <button type="button" class="font-btn" onclick="switchTab('tab-taikhoan')">← Tài khoản</button>
+        </div>
+
+        <div class="saved-item" style="background:rgba(245,158,11,0.1); border-color:rgba(245,158,11,0.35);">
+          <div style="font-size:0.79rem;">
+            <strong>Quyền Quản Trị Viên:</strong> <span style="color:#d97706; font-weight:700;">rynpham190909@gmail.com</span>
+            <p style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">Chỉ tài khoản quản trị viên mới nhìn thấy và thao tác trên trang này.</p>
+          </div>
+        </div>
+
+        <div class="stats-grid" style="margin:12px 0;">
+          <div class="stat-box" style="background:var(--bg-subtle); border-color:var(--border-color);">
+            <span class="stat-num" id="adminTotalAccounts" style="color:var(--primary);">0</span>
+            <span class="stat-label" style="color:var(--text-muted);">Tổng tài khoản</span>
+          </div>
+          <div class="stat-box" style="background:var(--bg-subtle); border-color:var(--border-color);">
+            <span class="stat-num" id="adminTotalDocs" style="color:#059669;">0</span>
+            <span class="stat-label" style="color:var(--text-muted);">Tài liệu đã lưu</span>
+          </div>
+          <div class="stat-box" style="background:var(--bg-subtle); border-color:var(--border-color);">
+            <span class="stat-num" style="color:#d97706;">PRO</span>
+            <span class="stat-label" style="color:var(--text-muted);">Trạng thái Web</span>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+          <input type="text" class="form-input" id="adminSearchInput" placeholder="Tìm theo tên hoặc email..." style="flex:1; min-width:170px; padding:8px 10px; font-size:0.8rem;" oninput="renderAdminDashboard()">
+          <button type="button" class="font-btn" onclick="exportAccountsCSV()">📥 Xuất CSV</button>
+        </div>
+
+        <div id="adminAccountsListContainer"></div>
       </section>
     </div>
 
@@ -3552,7 +3579,9 @@
         <button type="button" class="quiz-option" onclick="checkMiniQuiz(${i}, this)">${String.fromCharCode(65 + i)}. ${opt}</button>
       `).join('');
     }
+    let autoNextQuizTimer = null;
     function checkMiniQuiz(selectedIdx, btn) {
+      clearTimeout(autoNextQuizTimer);
       const correctIdx = miniQuizzes[quizDeck[quizIdx]].ans;
       const allBtns = document.querySelectorAll('#miniQuizOptions .quiz-option');
       allBtns.forEach((b, idx) => {
@@ -3561,10 +3590,16 @@
         else if (idx === selectedIdx) b.classList.add('wrong');
       });
       recordPracticeQuestions(1);
-      if (selectedIdx === correctIdx) showToast("🎉 Chính xác! +1 câu hoàn thành.");
-      else showToast("❌ Chưa chính xác, xem đáp án màu xanh nhé!");
+      incrementDailyTaskProgress('quiz', 1);
+      if (selectedIdx === correctIdx) showToast("🎉 Chính xác! Tự chuyển câu tiếp theo...");
+      else showToast("❌ Chưa chính xác — tự chuyển câu sau 1,5 giây...");
+
+      autoNextQuizTimer = setTimeout(() => {
+        nextMiniQuiz();
+      }, 1500);
     }
     function nextMiniQuiz() {
+      clearTimeout(autoNextQuizTimer);
       quizIdx++;
       if (quizIdx >= quizDeck.length) {
         refillQuizDeck();
@@ -3582,41 +3617,149 @@
       document.getElementById('uniTotalScore').innerText = (m1 + m2 + m3).toFixed(2) + " điểm";
     }
 
-    /* ================= FLASHCARD ================= */
+    /* ================= FLASHCARD (TỰ CHUYỂN THẺ SAU KHI ĐÃ XEM ĐÁP ÁN) ================= */
     const flashcards = [
       { q: "Công thức tính tốc độ tăng trưởng kinh tế (GDP) hàng năm là gì?", a: "Tốc độ tăng trưởng = [(GDP năm sau - GDP năm trước) / GDP năm trước] × 100%" },
       { q: "Rừng phòng hộ đầu nguồn có vai trò chủ yếu nào trong Lâm nghiệp?", a: "Điều hòa nguồn nước, chống xói mòn đất, hạn chế lũ lụt và bảo vệ môi trường sinh thái." },
-      { q: "Điều kiện để hàm số y = f(x) đồng biến trên khoảng (a; b)?", a: "f'(x) ≥ 0 với mọi x ∈ (a; b) và f'(x) = 0 chỉ tại một số hữu hạn điểm." }
+      { q: "Điều kiện để hàm số y = f(x) đồng biến trên khoảng (a; b)?", a: "f'(x) ≥ 0 với mọi x ∈ (a; b) và f'(x) = 0 chỉ tại một số hữu hạn điểm." },
+      { q: "[Lịch sử 12] Ba trụ cột của Cộng đồng ASEAN thành lập năm 2015 gồm những gì?", a: "Cộng đồng Chính trị - An ninh (APSC), Cộng đồng Kinh tế (AEC) và Cộng đồng Văn hóa - Xã hội (ASCC)." },
+      { q: "[Địa lí 12] Biện pháp hàng đầu bảo vệ đất nông nghiệp ở vùng đồng bằng nước ta?", a: "Thâm canh, nâng cao hiệu quả sử dụng đất, chống bạc màu, nhiễm mặn và nhiễm phèn." },
+      { q: "[GDKT&PL 12] Phân biệt tăng trưởng kinh tế và phát triển kinh tế?", a: "Phát triển kinh tế bao gồm tăng trưởng kinh tế gắn với chuyển dịch cơ cấu kinh tế hợp lí và tiến bộ xã hội." }
     ];
-    let fcIndex = 0, fcFlipped = false;
+    let fcIndex = 0, fcFlipped = false, autoNextFlashcardTimer = null;
     function flipFlashcard() {
+      clearTimeout(autoNextFlashcardTimer);
       fcFlipped = !fcFlipped;
-      document.getElementById('fcSideTag').innerText = fcFlipped ? "ĐÁP ÁN & KIẾN THỨC CỐT LÕI" : "CÂU HỎI ÔN TẬP (BẤM ĐỂ LẬT)";
+      document.getElementById('fcSideTag').innerText = fcFlipped ? "ĐÁP ÁN (TỰ CHUYỂN THẺ SAU 2,5 GIÂY...)" : "CÂU HỎI ÔN TẬP (BẤM ĐỂ LẬT)";
       document.getElementById('fcText').innerText = fcFlipped ? flashcards[fcIndex].a : flashcards[fcIndex].q;
+      if (fcFlipped) {
+        incrementDailyTaskProgress('flashcard', 1);
+        autoNextFlashcardTimer = setTimeout(() => {
+          nextFlashcard();
+        }, 2500);
+      }
     }
     function nextFlashcard() {
+      clearTimeout(autoNextFlashcardTimer);
       fcIndex = (fcIndex + 1) % flashcards.length;
       fcFlipped = false;
       document.getElementById('fcSideTag').innerText = "CÂU HỎI ÔN TẬP (BẤM ĐỂ LẬT)";
       document.getElementById('fcText').innerText = flashcards[fcIndex].q;
     }
 
-    /* ================= NHIỆM VỤ XP ================= */
+    /* ================= HỆ THỐNG NHIỆM VỤ HẰNG NGÀY (6 NHIỆM VỤ + TỰ RESET MỖI NGÀY + BỘ ĐẾM) ================= */
+    const DAILY_QUEST_CATALOG = [
+      { id: 'q_quiz_1', type: 'quiz', target: 1, xp: 40, title: 'Khởi động: Làm 1 câu Trắc nghiệm 60 giây', desc: 'Tự động mở khóa khi bạn trả lời 1 câu hỏi' },
+      { id: 'q_quiz_5', type: 'quiz', target: 5, xp: 80, title: 'Bứt tốc: Hoàn thành 5 câu Trắc nghiệm 60 giây', desc: 'Rèn phản xạ nhanh theo Chuẩn TNTHPT 2027' },
+      { id: 'q_fc_3', type: 'flashcard', target: 3, xp: 50, title: 'Trí nhớ siêu tốc: Lật xem 3 thẻ Flashcard', desc: 'Bấm lật thẻ để xem đáp án và ghi nhớ' },
+      { id: 'q_sgk_1', type: 'summary', target: 1, xp: 60, title: 'Hệ thống hóa: Tạo 1 Sơ đồ tư duy SGK KNTT', desc: 'Chọn bài học SGK bất kỳ và bấm Tạo Sơ Đồ' },
+      { id: 'q_ai_1', type: 'solve_or_tutor', target: 1, xp: 70, title: 'Thực chiến AI: Giải 1 đề thi hoặc hỏi Gia sư AI', desc: 'Sử dụng mục Giải đề AI hoặc Hỏi Gia sư 1-1' },
+      { id: 'q_checkin', type: 'checkin', target: 1, xp: 30, title: 'Điểm danh chuyên cần mỗi ngày', desc: 'Nhận thưởng đăng nhập học tập hằng ngày' }
+    ];
+
     let currentXP = parseInt(safeStorage.getItem('educare_xp') || '350', 10) || 350;
-    (function initXpDisplay() {
+    function updateXpBadgeUI() {
       const badge = document.getElementById('userXpBadge');
       if (badge) badge.innerText = `⭐ ${currentXP} XP`;
-    })();
-
-    function claimDailyXP(amount, btn) {
-      currentXP += amount;
-      safeStorage.setItem('educare_xp', String(currentXP));
-      document.getElementById('userXpBadge').innerText = `⭐ ${currentXP} XP`;
-      btn.disabled = true;
-      btn.innerText = "Đã nhận ✓";
-      syncCloudStateNow(true);
-      showToast(`🏆 +${amount} XP! Tổng điểm hiện tại: ${currentXP} XP`);
     }
+    updateXpBadgeUI();
+
+    function getTodayDateKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function getDailyQuestState() {
+      const todayKey = getTodayDateKey();
+      let state = null;
+      try {
+        state = JSON.parse(safeStorage.getItem('educare_daily_quests_v2'));
+      } catch (e) {}
+
+      if (!state || state.date !== todayKey) {
+        state = {
+          date: todayKey,
+          progress: { quiz: 0, flashcard: 0, summary: 0, solve_or_tutor: 0, checkin: 1 },
+          claimed: {}
+        };
+        safeStorage.setItem('educare_daily_quests_v2', JSON.stringify(state));
+      }
+      return state;
+    }
+
+    function saveDailyQuestState(state) {
+      safeStorage.setItem('educare_daily_quests_v2', JSON.stringify(state));
+      renderDailyQuests();
+    }
+
+    function incrementDailyTaskProgress(type, amount = 1) {
+      const state = getDailyQuestState();
+      state.progress[type] = (state.progress[type] || 0) + amount;
+      saveDailyQuestState(state);
+    }
+
+    function claimDailyQuestById(questId) {
+      const quest = DAILY_QUEST_CATALOG.find(q => q.id === questId);
+      if (!quest) return;
+      const state = getDailyQuestState();
+      if (state.claimed[questId]) return;
+
+      const curVal = state.progress[quest.type] || 0;
+      if (curVal < quest.target) {
+        showToast(`⏳ Tiến độ hiện tại ${curVal}/${quest.target} — hãy hoàn thành để nhận thưởng!`);
+        return;
+      }
+
+      state.claimed[questId] = true;
+      saveDailyQuestState(state);
+
+      currentXP += quest.xp;
+      safeStorage.setItem('educare_xp', String(currentXP));
+      updateXpBadgeUI();
+      syncCloudStateNow(true);
+      showToast(`🏆 +${quest.xp} XP! Tổng điểm hiện tại: ${currentXP} XP`);
+    }
+
+    function renderDailyQuests() {
+      const container = document.getElementById('dailyQuestsContainer');
+      const counterEl = document.getElementById('dailyQuestCounter');
+      if (!container) return;
+
+      const state = getDailyQuestState();
+      let completedCount = 0;
+
+      container.innerHTML = DAILY_QUEST_CATALOG.map((q, index) => {
+        const cur = Math.min(q.target, state.progress[q.type] || 0);
+        const isDone = cur >= q.target;
+        const isClaimed = !!state.claimed[q.id];
+        if (isClaimed) completedCount++;
+
+        const isLast = index === DAILY_QUEST_CATALOG.length - 1;
+        let btnHtml = '';
+        if (isClaimed) {
+          btnHtml = `<button type="button" class="font-btn" disabled style="opacity:0.7; color:#059669; border-color:#10b981;">Đã nhận ✓</button>`;
+        } else if (isDone) {
+          btnHtml = `<button type="button" class="font-btn" style="background:linear-gradient(135deg,#f59e0b,#d97706); color:#fff; border:none;" onclick="claimDailyQuestById('${q.id}')">Nhận +${q.xp} XP</button>`;
+        } else {
+          btnHtml = `<button type="button" class="font-btn" onclick="claimDailyQuestById('${q.id}')">${cur}/${q.target}</button>`;
+        }
+
+        return `
+          <div class="quest-item" style="${isLast ? 'margin-bottom:0;' : ''}">
+            <div style="font-size:0.8rem; min-width:0;">
+              <strong>${q.title}</strong>
+              <p style="font-size:0.71rem; color:var(--text-muted);">${q.desc} • <b style="color:#d97706;">+${q.xp} XP</b></p>
+            </div>
+            ${btnHtml}
+          </div>
+        `;
+      }).join('');
+
+      if (counterEl) {
+        counterEl.innerText = `${completedCount}/${DAILY_QUEST_CATALOG.length} nhiệm vụ`;
+      }
+    }
+    renderDailyQuests();
 
     /* ================= POMODORO & GIỌNG NÓI ================= */
     let pomoSeconds = 25 * 60, pomoInterval = null;
@@ -3678,19 +3821,28 @@
       recognition.start();
     }
 
-    /* ================= CHUYỂN TAB & CÔNG CỤ NHANH ================= */
+    /* ================= CHUYỂN TAB & PHÂN QUYỀN ADMIN ================= */
+    const ADMIN_EMAIL = 'rynpham190909@gmail.com';
+    function isCurrentUserAdmin() {
+      const u = getCurrentUser();
+      return !!(u && u.email && u.email.toLowerCase() === ADMIN_EMAIL);
+    }
+
     function switchTab(tabId) {
+      if (tabId === 'tab-admin' && !isCurrentUserAdmin()) {
+        showToast("🔒 Khu vực này chỉ dành riêng cho tài khoản Quản trị viên!");
+        tabId = 'tab-taikhoan';
+      }
       document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
       const targetView = document.getElementById(tabId);
       if (targetView) targetView.classList.add('active');
       document.querySelectorAll('.nav-tab').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-target') === tabId);
+        const target = btn.getAttribute('data-target');
+        btn.classList.toggle('active', target === tabId || (tabId === 'tab-admin' && target === 'tab-taikhoan'));
       });
       if (tabId === 'tab-thuvien') renderSavedLibrary();
-      if (tabId === 'tab-taikhoan') {
-        renderAccountsManager();
-        applyUserUI();
-      }
+      if (tabId === 'tab-taikhoan') applyUserUI();
+      if (tabId === 'tab-admin') renderAdminDashboard();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -3880,6 +4032,7 @@
       const subjectName = subjectSelect.selectedOptions[0].text;
       const chapterText = document.getElementById('chapterSelect').value;
 
+      incrementDailyTaskProgress('summary', 1);
       const box = document.getElementById('summaryResultBox');
       box.classList.add('show');
       box.innerHTML = `
@@ -4206,6 +4359,7 @@ Trình bày Markdown rõ ràng, dùng LaTeX ($...$ hoặc $$...$$) cho công th�
         }
 
         recordPracticeQuestions(3);
+        incrementDailyTaskProgress('solve_or_tutor', 1);
 
         if (user) {
           const titleLabel = examSelectedFiles.length > 0
@@ -4251,6 +4405,7 @@ Trình bày Markdown rõ ràng, dùng LaTeX ($...$ hoặc $$...$$) cho công th�
       chatBox.innerHTML += `<div class="chat-msg user">${safeUserText}</div>`;
       input.value = '';
 
+      incrementDailyTaskProgress('solve_or_tutor', 1);
       const loadingId = 'tutor_wait_' + Date.now();
       chatBox.innerHTML += `<div class="chat-msg ai" id="${loadingId}">⏳ Gia sư AI đang soạn câu trả lời chuẩn TNTHPT 2027...</div>`;
       chatBox.scrollTop = chatBox.scrollHeight;
@@ -4427,27 +4582,59 @@ Trình bày Markdown rõ ràng, dùng LaTeX ($...$ hoặc $$...$$) cho công th�
       showToast("🗑️ Đã xóa tài khoản khỏi danh sách");
     }
 
-    function renderAccountsManager() {
+    function renderAdminDashboard() {
+      if (!isCurrentUserAdmin()) return;
       const accounts = getAllAccounts();
-      const html = !accounts.length
-        ? '<p style="font-size:0.78rem; color:var(--text-muted);">Chưa có tài khoản nào được đăng ký trên trình duyệt này.</p>'
-        : accounts.map(acc => `
-          <div class="saved-item" style="padding:8px 10px;">
+      const keyword = (document.getElementById('adminSearchInput')?.value || '').trim().toLowerCase();
+      const filtered = keyword
+        ? accounts.filter(a => (a.fullName || '').toLowerCase().includes(keyword) || (a.email || '').toLowerCase().includes(keyword))
+        : accounts;
+
+      let totalDocsCount = 0;
+      try {
+        const allDocs = JSON.parse(safeStorage.getItem('educare_user_docs_map')) || {};
+        Object.values(allDocs).forEach(arr => { if (Array.isArray(arr)) totalDocsCount += arr.length; });
+      } catch (e) {}
+
+      const accStatEl = document.getElementById('adminTotalAccounts');
+      const docStatEl = document.getElementById('adminTotalDocs');
+      if (accStatEl) accStatEl.innerText = accounts.length;
+      if (docStatEl) docStatEl.innerText = totalDocsCount;
+
+      const container = document.getElementById('adminAccountsListContainer');
+      if (!container) return;
+
+      if (!filtered.length) {
+        container.innerHTML = '<p style="font-size:0.8rem; color:var(--text-muted); text-align:center; padding:12px 0;">Không tìm thấy tài khoản phù hợp.</p>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(acc => {
+        const isSelfAdmin = acc.email.toLowerCase() === ADMIN_EMAIL;
+        const userDocsCount = getUserDocs(acc.email).length;
+        return `
+          <div class="saved-item" style="padding:10px 12px;">
             <div style="min-width:0;">
-              <strong style="font-size:0.82rem; display:block;">${acc.avatar && !acc.avatar.startsWith('data:') ? acc.avatar : '👤'} ${acc.fullName}</strong>
-              <span style="font-size:0.71rem; color:var(--text-muted);">${acc.email} • ${acc.grade}</span>
+              <strong style="font-size:0.84rem; display:block;">
+                ${acc.avatar && !acc.avatar.startsWith('data:') ? acc.avatar : '👤'} ${acc.fullName}
+                ${isSelfAdmin ? '<span style="font-size:0.65rem; background:#fef3c7; color:#b45309; padding:1px 6px; border-radius:4px; margin-left:4px;">ADMIN</span>' : ''}
+              </strong>
+              <span style="font-size:0.72rem; color:var(--text-muted); display:block;">${acc.email} • ${acc.grade}</span>
+              <span style="font-size:0.69rem; color:var(--primary);">Tạo ngày: ${acc.createdAt || 'Hôm nay'} • Đã lưu: ${userDocsCount} tài liệu</span>
             </div>
             <div style="display:flex; gap:5px; flex-shrink:0;">
-              <button type="button" class="font-btn" onclick="quickSwitchAccount('${acc.email}')">Dùng</button>
-              <button type="button" class="font-btn" style="color:#dc2626;" onclick="deleteRegisteredAccount('${acc.email}')">Xóa</button>
+              <button type="button" class="font-btn" onclick="quickSwitchAccount('${acc.email}')">Đăng nhập</button>
+              ${!isSelfAdmin ? `<button type="button" class="font-btn" style="color:#dc2626;" onclick="adminDeleteAccount('${acc.email}')">Xóa</button>` : ''}
             </div>
           </div>
-        `).join('');
+        `;
+      }).join('');
+    }
 
-      const list1 = document.getElementById('registeredAccountsList');
-      const list2 = document.getElementById('registeredAccountsListLoggedIn');
-      if (list1) list1.innerHTML = html;
-      if (list2) list2.innerHTML = html;
+    function adminDeleteAccount(email) {
+      if (!isCurrentUserAdmin()) return;
+      deleteRegisteredAccount(email);
+      renderAdminDashboard();
     }
 
     function exportAccountsCSV() {
@@ -4509,7 +4696,7 @@ Trình bày Markdown rõ ràng, dùng LaTeX ($...$ hoặc $$...$$) cho công th�
         renderPracticeStats();
       }
       renderSavedLibrary();
-      renderAccountsManager();
+      const adminBanner = document.getElementById('adminEntryBanner');
 
       if (user) {
         tempAvatar = user.avatar || '🦊';
@@ -4521,6 +4708,12 @@ Trình bày Markdown rõ ràng, dùng LaTeX ($...$ hoặc $$...$$) cho công th�
         document.getElementById('loggedInSection').style.display = 'block';
         document.getElementById('profileDisplayName').innerText = user.fullName;
         document.getElementById('profileDisplayMeta').innerText = `${user.email} • ${user.grade}`;
+        if (adminBanner) {
+          adminBanner.style.display = isCurrentUserAdmin() ? 'block' : 'none';
+        }
+        if (isCurrentUserAdmin()) {
+          renderAdminDashboard();
+        }
       } else {
         renderAvatarBoxes(null);
         document.getElementById('headerUserName').innerText = 'Khách';
@@ -4528,6 +4721,7 @@ Trình bày Markdown rõ ràng, dùng LaTeX ($...$ hoặc $$...$$) cho công th�
         document.getElementById('accountStorageStatus').innerHTML = `Chế độ khách: <b>Đăng nhập để lưu lịch sử</b>`;
         document.getElementById('loggedOutSection').style.display = 'block';
         document.getElementById('loggedInSection').style.display = 'none';
+        if (adminBanner) adminBanner.style.display = 'none';
       }
     }
     applyUserUI();
@@ -4539,7 +4733,6 @@ Trình bày Markdown rõ ràng, dùng LaTeX ($...$ hoặc $$...$$) cho công th�
     }
 
     function openModal(id) {
-      if (id === 'authModal') renderAccountsManager();
       const el = document.getElementById(id);
       if (el) el.classList.add('open');
     }
