@@ -3722,13 +3722,13 @@
     function flipFlashcard() {
       clearTimeout(autoNextFlashcardTimer);
       fcFlipped = !fcFlipped;
-      document.getElementById('fcSideTag').innerText = fcFlipped ? "ĐÁP ÁN (TỰ CHUYỂN THẺ SAU 1 GIÂY...)" : "CÂU HỎI ÔN TẬP (BẤM ĐỂ LẬT)";
+      document.getElementById('fcSideTag').innerText = fcFlipped ? "ĐÁP ÁN (TỰ CHUYỂN THẺ SAU 5 GIÂY...)" : "CÂU HỎI ÔN TẬP (BẤM ĐỂ LẬT)";
       document.getElementById('fcText').innerText = fcFlipped ? flashcards[fcIndex].a : flashcards[fcIndex].q;
       if (fcFlipped) {
         incrementDailyTaskProgress('flashcard', 1);
         autoNextFlashcardTimer = setTimeout(() => {
           nextFlashcard();
-        }, 1000);
+        }, 5000);
       }
     }
     function nextFlashcard() {
