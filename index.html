@@ -4,17 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>EduCare AI — Hệ Sinh Thái Ôn Luyện KNTT & ĐGNL 2027</title>
-  <!-- Icon hiển thị trên tab trình duyệt -->
-<link rel="icon" type="image/png" sizes="32x32" href="./icon.png">
-<link rel="shortcut icon" href="./icon.png">
-
-<!-- Icon hiển thị khi "Thêm vào Màn hình chính" trên iPhone / iPad -->
-<link rel="apple-touch-icon" sizes="180x180" href="./icon.png">
-
-<!-- Cấu hình hiển thị như App thật trên điện thoại -->
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="EduCare AI">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -1793,9 +1782,15 @@
             <select class="form-select" id="aiDgnlSection">
               <option value="Tổng hợp Tư duy Logic & Phân tích số liệu">Logic & Phân tích số liệu</option>
               <option value="Sử dụng ngôn ngữ (Tiếng Việt & Tiếng Anh)">Ngôn ngữ (Việt - Anh)</option>
-              <option value="Chuyên biệt Địa lí & Khoa học Xã hội">Chuyên biệt Địa lí - KHXH</option>
-              <option value="Toán học & Tư duy định lượng">Toán & Tư duy định lượng</option>
-              <option value="Giải quyết vấn đề Khoa học Tự nhiên">Khoa học Tự nhiên</option>
+              <option value="Chuyên biệt Toán học">Chuyên biệt Toán học</option>
+              <option value="Chuyên biệt Ngữ văn">Chuyên biệt Ngữ văn</option>
+              <option value="Chuyên biệt Tiếng Anh">Chuyên biệt Tiếng Anh</option>
+              <option value="Chuyên biệt Vật lí">Chuyên biệt Vật lí</option>
+              <option value="Chuyên biệt Hóa học">Chuyên biệt Hóa học</option>
+              <option value="Chuyên biệt Sinh học">Chuyên biệt Sinh học</option>
+              <option value="Chuyên biệt Lịch sử">Chuyên biệt Lịch sử</option>
+              <option value="Chuyên biệt Địa lí">Chuyên biệt Địa lí</option>
+              <option value="Chuyên biệt GD Kinh tế & Pháp luật">Chuyên biệt GDKT & Pháp luật</option>
             </select>
           </div>
         </div>
@@ -1957,12 +1952,28 @@
 
         <div class="form-group" id="gradeRegGroup">
           <label class="form-label" for="regGrade">Khối lớp & Tổ hợp</label>
-          <select class="form-select" id="regGrade">
+          <select class="form-select" id="regGrade" onchange="presetSubjectsByGrade(this.value)">
             <option value="Lớp 12 • KHXH">Lớp 12 — Tổ hợp Khoa học Xã hội</option>
             <option value="Lớp 12 • KHTN">Lớp 12 — Tổ hợp Khoa học Tự nhiên</option>
             <option value="Lớp 11">Lớp 11</option>
             <option value="Lớp 10">Lớp 10</option>
           </select>
+        </div>
+
+        <div class="form-group" id="subjectsRegGroup">
+          <label class="form-label">Các môn học ôn thi (lọc câu hỏi Trắc nghiệm 60s):</label>
+          <div id="regSubjectsChecklist" style="display:grid; grid-template-columns:repeat(2, 1fr); gap:6px; font-size:0.78rem;">
+            <label class="saved-item" style="margin:0; padding:6px 8px; cursor:pointer; justify-content:flex-start; gap:6px;"><input type="checkbox" value="Toán" checked> Toán học</label>
+            <label class="saved-item" style="margin:0; padding:6px 8px; cursor:pointer; justify-content:flex-start; gap:6px;"><input type="checkbox" value="Ngữ văn" checked> Ngữ văn</label>
+            <label class="saved-item" style="margin:0; padding:6px 8px; cursor:pointer; justify-content:flex-start; gap:6px;"><input type="checkbox" value="Tiếng Anh"> Tiếng Anh</label>
+            <label class="saved-item" style="margin:0; padding:6px 8px; cursor:pointer; justify-content:flex-start; gap:6px;"><input type="checkbox" value="Vật lí"> Vật lí</label>
+            <label class="saved-item" style="margin:0; padding:6px 8px; cursor:pointer; justify-content:flex-start; gap:6px;"><input type="checkbox" value="Hóa học"> Hóa học</label>
+            <label class="saved-item" style="margin:0; padding:6px 8px; cursor:pointer; justify-content:flex-start; gap:6px;"><input type="checkbox" value="Sinh học"> Sinh học</label>
+            <label class="saved-item" style="margin:0; padding:6px 8px; cursor:pointer; justify-content:flex-start; gap:6px;"><input type="checkbox" value="Lịch sử"> Lịch sử</label>
+            <label class="saved-item" style="margin:0; padding:6px 8px; cursor:pointer; justify-content:flex-start; gap:6px;"><input type="checkbox" value="Địa lí" checked> Địa lí</label>
+            <label class="saved-item" style="margin:0; padding:6px 8px; cursor:pointer; justify-content:flex-start; gap:6px;"><input type="checkbox" value="GDKT&PL" checked> GDKT & Pháp luật</label>
+            <label class="saved-item" style="margin:0; padding:6px 8px; cursor:pointer; justify-content:flex-start; gap:6px;"><input type="checkbox" value="Tin học"> Tin học</label>
+          </div>
         </div>
 
         <div class="form-group">
@@ -3088,9 +3099,15 @@
         { title: "Đề Chính Thức ĐGNL ĐHQG TP.HCM Năm 2025", year: "2025", info: "Đủ 120 câu trắc nghiệm khách quan (150 phút)", examCode: "vact", totalQ: 120, minutes: 150, maxScore: 1200 }
       ],
       hsca: [
-        { title: "Đề Minh Họa H-SCA ĐHSP TP.HCM 2027 (Môn Địa lí)", year: "2027", info: "Đủ 50 câu chuyên biệt • 90 phút • Thang điểm 10", examCode: "hsca", totalQ: 50, minutes: 90, maxScore: 10 },
-        { title: "Đề Chính Thức H-SCA ĐHSP TP.HCM 2026 (Ngữ văn & KHXH)", year: "2026", info: "Đủ 50 câu • Đọc hiểu & Vận dụng chuyên sâu", examCode: "hsca", totalQ: 50, minutes: 90, maxScore: 10 },
-        { title: "Bộ Đề ĐGNL Chuyên Biệt H-SCA Năm 2025", year: "2025", info: "Đủ 50 câu chuẩn cấu trúc thi trên máy tính", examCode: "hsca", totalQ: 50, minutes: 90, maxScore: 10 }
+        { title: "Đề Minh Họa H-SCA 2027 — Chuyên biệt Địa lí", year: "2027", info: "Đủ 50 câu chuyên biệt • 90 phút • Thang điểm 10", examCode: "hsca", totalQ: 50, minutes: 90, maxScore: 10 },
+        { title: "Đề Minh Họa H-SCA 2027 — Chuyên biệt Toán học", year: "2027", info: "Đủ 50 câu chuyên biệt • 90 phút • Thang điểm 10", examCode: "hsca_toan", totalQ: 50, minutes: 90, maxScore: 10 },
+        { title: "Đề Minh Họa H-SCA 2027 — Chuyên biệt Ngữ văn", year: "2027", info: "Đủ 50 câu Đọc hiểu & Viết • 90 phút • Thang điểm 10", examCode: "hsca_van", totalQ: 50, minutes: 90, maxScore: 10 },
+        { title: "Đề Minh Họa H-SCA 2027 — Chuyên biệt Tiếng Anh", year: "2027", info: "Đủ 50 câu Nghe - Đọc - Viết • 90 phút • Thang điểm 10", examCode: "hsca_anh", totalQ: 50, minutes: 90, maxScore: 10 },
+        { title: "Đề Minh Họa H-SCA 2027 — Chuyên biệt Lịch sử", year: "2027", info: "Đủ 50 câu chuyên biệt • 90 phút • Thang điểm 10", examCode: "hsca_su", totalQ: 50, minutes: 90, maxScore: 10 },
+        { title: "Đề Minh Họa H-SCA 2027 — Chuyên biệt GDKT & Pháp luật", year: "2027", info: "Đủ 50 câu chuyên biệt • 90 phút • Thang điểm 10", examCode: "hsca_ktpl", totalQ: 50, minutes: 90, maxScore: 10 },
+        { title: "Đề Minh Họa H-SCA 2027 — Chuyên biệt Vật lí", year: "2027", info: "Đủ 50 câu chuyên biệt • 90 phút • Thang điểm 10", examCode: "hsca_ly", totalQ: 50, minutes: 90, maxScore: 10 },
+        { title: "Đề Minh Họa H-SCA 2027 — Chuyên biệt Hóa học", year: "2027", info: "Đủ 50 câu chuyên biệt • 90 phút • Thang điểm 10", examCode: "hsca_hoa", totalQ: 50, minutes: 90, maxScore: 10 },
+        { title: "Đề Minh Họa H-SCA 2027 — Chuyên biệt Sinh học", year: "2027", info: "Đủ 50 câu chuyên biệt • 90 phút • Thang điểm 10", examCode: "hsca_sinh", totalQ: 50, minutes: 90, maxScore: 10 }
       ],
       hsa: [
         { title: "Đề Tham Khảo HSA ĐHQG Hà Nội 2027", year: "2027", info: "Đủ 150 câu • 195 phút • Thang điểm 150", examCode: "hsa", totalQ: 150, minutes: 195, maxScore: 150 },
@@ -3128,6 +3145,39 @@
         { sec: "Phần 1: Tư duy Toán học (Câu 1–40)", q: "Một đoàn tàu dài 120m chạy qua cây cầu dài 480m với vận tốc 54 km/h. Thời gian từ lúc đầu tàu lên cầu đến lúc toa cuối rời cầu là:", opts: ["32 giây", "40 giây", "45 giây", "36 giây"], ans: 1, exp: "54 km/h = 15 m/s. Tổng quãng đường = 120 + 480 = 600m → t = 600 / 15 = 40 giây." },
         { sec: "Phần 2: Tư duy Đọc hiểu (Câu 41–60)", q: "Mục đích chính của văn bản khoa học phổ cập là gì?", opts: ["Truyền đạt tri thức khoa học một cách chính xác, dễ hiểu tới đông đảo bạn đọc", "Bộc lộ cảm xúc cá nhân trữ tình của tác giả", "Ban hành quy phạm pháp luật bắt buộc", "Ghi chép nhật kí sinh hoạt hằng ngày"], ans: 0, exp: "Văn bản khoa học phổ cập giúp phổ biến kiến thức chuẩn xác nhưng diễn đạt gần gũi, dễ tiếp cận." },
         { sec: "Phần 3: Tư duy Khoa học / Giải quyết vấn đề (Câu 61–100)", q: "Trong mạch điện xoay chiều gia đình ở Việt Nam, điện áp hiệu dụng tiêu chuẩn giữa dây pha và dây trung tính là:", opts: ["110 V", "220 V", "380 V", "24 V"], ans: 1, exp: "Mạng điện hạ áp sinh hoạt tại Việt Nam có điện áp hiệu dụng chuẩn là 220 V, tần số 50 Hz." }
+      ],
+      hsca_toan: [
+        { sec: "Phần 1: Đại số & Giải tích (Câu 1–25)", q: "Cho hàm số y = x³ - 3x² + 2. Giá trị cực tiểu của hàm số bằng:", opts: ["-2", "0", "2", "-4"], ans: 0, exp: "y' = 3x² - 6x = 0 ⇔ x = 0 (CĐ, y=2) hoặc x = 2 (CT, y=-2)." },
+        { sec: "Phần 2: Hình học & Vectơ không gian (Câu 26–40)", q: "Trong không gian Oxyz, mặt cầu (S): (x-1)² + (y+2)² + z² = 9 có bán kính bằng:", opts: ["3", "9", "√3", "1"], ans: 0, exp: "R² = 9 ⇒ R = 3." },
+        { sec: "Phần 3: Xác suất & Thống kê ứng dụng (Câu 41–50)", q: "Gieo một đồng xu cân đối đồng chất 3 lần liên tiếp. Xác suất để cả 3 lần đều xuất hiện mặt ngửa là:", opts: ["1/8", "1/4", "3/8", "1/2"], ans: 0, exp: "Không gian mẫu có 2³ = 8 phần tử, biến cố NNN có 1 kết quả ⇒ P = 1/8." }
+      ],
+      hsca_van: [
+        { sec: "Phần 1: Đọc hiểu văn bản văn học & nghị luận (Câu 1–30)", q: "Đặc trưng nổi bật nhất của thể loại phóng sự hiện đại là:", opts: ["Tính xác thực của sự kiện kết hợp cái tôi trữ tình, sắc sảo của người viết", "Chỉ sử dụng yếu tố kì ảo hoang đường", "Tuân thủ niêm luật thất ngôn bát cú", "Không có nhân vật và sự kiện có thật"], ans: 0, exp: "Phóng sự ghi chép sự thật đời sống nóng hổi kết hợp góc nhìn sắc bén của tác giả." },
+        { sec: "Phần 2: Tiếng Việt & Tạo lập văn bản (Câu 31–50)", q: "Phép liên kết nào sử dụng từ ngữ ở câu sau lặp lại từ ngữ đã xuất hiện ở câu trước nhằm duy trì chủ đề?", opts: ["Phép lặp từ vựng", "Phép thế", "Phép nối", "Phép nghịch đối"], ans: 0, exp: "Lặp lại từ ngữ đã dùng ở câu trước để tạo mạch liên kết là phép lặp từ vựng." }
+      ],
+      hsca_anh: [
+        { sec: "Part 1: Language Use & Vocabulary (Q1–20)", q: "Hardly ______ the station when the train departed.", opts: ["had we reached", "we had reached", "we reached", "did we reach"], ans: 0, exp: "Cấu trúc đảo ngữ với Hardly + had + S + V3/ed + when + S + V2/ed." },
+        { sec: "Part 2: Reading Comprehension & Cloze (Q21–50)", q: "The word 'sustainable' in environmental contexts is closest in meaning to:", opts: ["eco-friendly and long-lasting", "temporary", "harmful", "expensive"], ans: 0, exp: "'Sustainable' nghĩa là bền vững, thân thiện môi trường và duy trì lâu dài." }
+      ],
+      hsca_su: [
+        { sec: "Phần 1: Lịch sử Thế giới hiện đại (Câu 1–20)", q: "Tổ chức ASEAN ra đời năm 1967 trong bối cảnh các nước Đông Nam Á đang cần:", opts: ["Hợp tác cùng phát triển kinh tế, văn hóa và hạn chế ảnh hưởng của các cường quốc bên ngoài", "Thành lập liên minh quân sự tấn công châu Âu", "Xóa bỏ hoàn toàn biên giới quốc gia", "Phụ thuộc hoàn toàn vào viện trợ nước ngoài"], ans: 0, exp: "ASEAN thành lập nhằm thúc đẩy hợp tác khu vực, giữ vững hòa bình, ổn định và tự chủ." },
+        { sec: "Phần 2: Lịch sử Việt Nam 1945–nay (Câu 21–50)", q: "Bài học kinh nghiệm xuyên suốt hàng đầu giúp nhân dân Việt Nam giành thắng lợi trong các cuộc kháng chiến giải phóng dân tộc là:", opts: ["Sự lãnh đạo đúng đắn, sáng tạo của Đảng và phát huy sức mạnh đại đoàn kết toàn dân", "Chỉ dựa vào sức mạnh vũ khí hiện đại", "Tách rời đấu tranh chính trị với đấu tranh quân sự", "Không cần tranh thủ sự ủng hộ quốc tế"], ans: 0, exp: "Sự lãnh đạo của Đảng và khối đại đoàn kết toàn dân là nhân tố quyết định mọi thắng lợi." }
+      ],
+      hsca_ktpl: [
+        { sec: "Phần 1: Giáo dục Kinh tế (Câu 1–25)", q: "Khi cung hàng hóa trên thị trường lớn hơn cầu, giá cả thị trường thường có xu hướng:", opts: ["Giảm xuống", "Tăng vọt", "Không bao giờ biến động", "Bằng không"], ans: 0, exp: "Theo quy luật cung – cầu, khi Cung > Cầu thì giá cả thị trường có xu hướng giảm." },
+        { sec: "Phần 2: Giáo dục Pháp luật (Câu 26–50)", q: "Theo Hiến pháp Việt Nam, quyền và nghĩa vụ của công dân có mối quan hệ như thế nào?", opts: ["Quyền của công dân không tách rời nghĩa vụ của công dân", "Công dân chỉ có quyền mà không có nghĩa vụ", "Nghĩa vụ luôn triệt tiêu quyền lợi", "Chỉ áp dụng cho người đủ 21 tuổi"], ans: 0, exp: "Hiến pháp quy định quyền của công dân không tách rời nghĩa vụ của công dân." }
+      ],
+      hsca_ly: [
+        { sec: "Phần 1: Vật lí nhiệt & Khí lí tưởng (Câu 1–25)", q: "Trong quá trình đẳng nhiệt của một lượng khí lí tưởng xác định, đại lượng nào sau đây không đổi?", opts: ["Tích của áp suất và thể tích (p.V)", "Thể tích khối khí", "Áp suất khối khí", "Khối lượng riêng của khí"], ans: 0, exp: "Theo định luật Boyle: p.V = hằng số khi nhiệt độ không đổi." },
+        { sec: "Phần 2: Từ trường & Vật lí hạt nhân (Câu 26–50)", q: "Lực từ tác dụng lên đoạn dây dẫn thẳng mang dòng điện đặt trong từ trường đều bằng 0 khi:", opts: ["Dây dẫn đặt song song với đường sức từ", "Dây dẫn đặt vuông góc với đường sức từ", "Cường độ dòng điện lớn", "Cảm ứng từ rất mạnh"], ans: 0, exp: "F = B.I.l.sin(α) = 0 khi α = 0° hoặc 180° (dây song song đường sức từ)." }
+      ],
+      hsca_hoa: [
+        { sec: "Phần 1: Hóa hữu cơ & Polymer (Câu 1–25)", q: "Thủy phân hoàn toàn ester CH₃COOC₂H₅ trong dung dịch NaOH đun nóng thu được muối có công thức là:", opts: ["CH₃COONa", "C₂H₅COONa", "HCOONa", "C₂H₅ONa"], ans: 0, exp: "CH₃COOC₂H₅ + NaOH → CH₃COONa + C₂H₅OH." },
+        { sec: "Phần 2: Hóa vô cơ & Phức chất (Câu 26–50)", q: "Trong công nghiệp, kim loại nhôm (Al) được sản xuất bằng phương pháp nào?", opts: ["Điện phân nóng chảy Al₂O₃ với criolit", "Dùng CO khử Al₂O₃ ở nhiệt độ cao", "Điện phân dung dịch AlCl₃", "Thủy luyện bằng Fe"], ans: 0, exp: "Nhôm được điều chế bằng phương pháp điện phân nóng chảy Al₂O₃." }
+      ],
+      hsca_sinh: [
+        { sec: "Phần 1: Di truyền học & Tiến hóa (Câu 1–30)", q: "Trong cơ chế điều hòa hoạt động của operon Lac ở vi khuẩn E. coli, chất cảm ứng lactose làm bất hoạt:", opts: ["Protein ức chế", "Enzyme RNA polymerase", "Vùng khởi động P", "Gen cấu trúc lacZ"], ans: 0, exp: "Allolactose liên kết làm biến đổi cấu hình khiến protein ức chế không bám được vào vùng vận hành O." },
+        { sec: "Phần 2: Sinh thái học & Môi trường (Câu 31–50)", q: "Trong một chuỗi thức ăn trên cạn, sinh vật nào luôn đứng ở bậc dinh dưỡng cấp 1?", opts: ["Sinh vật sản xuất (thực vật)", "Động vật ăn thịt bậc 1", "Động vật ăn thực vật", "Sinh vật phân giải"], ans: 0, exp: "Sinh vật sản xuất tự tổng hợp chất hữu cơ luôn là mắt xích đầu tiên (bậc dinh dưỡng cấp 1)." }
       ]
     };
 
@@ -3199,7 +3249,17 @@
       const examType = document.getElementById('aiDgnlType').value;
       const section = document.getElementById('aiDgnlSection').value;
       let code = 'vact', totalQ = 120, mins = 150, maxScore = 1200;
-      if (examType.includes('H-SCA')) { code = 'hsca'; totalQ = 50; mins = 90; maxScore = 10; }
+      if (examType.includes('H-SCA')) {
+        code = 'hsca'; totalQ = 50; mins = 90; maxScore = 10;
+        if (section.includes('Toán')) code = 'hsca_toan';
+        else if (section.includes('Ngữ văn')) code = 'hsca_van';
+        else if (section.includes('Tiếng Anh')) code = 'hsca_anh';
+        else if (section.includes('Lịch sử')) code = 'hsca_su';
+        else if (section.includes('GDKT')) code = 'hsca_ktpl';
+        else if (section.includes('Vật lí')) code = 'hsca_ly';
+        else if (section.includes('Hóa học')) code = 'hsca_hoa';
+        else if (section.includes('Sinh học')) code = 'hsca_sinh';
+      }
       else if (examType.includes('HSA')) { code = 'hsa'; totalQ = 150; mins = 195; maxScore = 150; }
       else if (examType.includes('TSA')) { code = 'tsa'; totalQ = 100; mins = 150; maxScore = 100; }
 
@@ -3577,8 +3637,21 @@
     let quizDeck = [];
     let quizIdx = 0;
 
+    function getFilteredQuizIndices() {
+      const user = (typeof getCurrentUser === 'function') ? getCurrentUser() : null;
+      const chosen = (user && Array.isArray(user.subjects) && user.subjects.length > 0) ? user.subjects : null;
+      if (!chosen) return miniQuizzes.map((_, i) => i);
+      const matched = [];
+      miniQuizzes.forEach((item, idx) => {
+        if (chosen.some(sub => item.q.toLowerCase().includes(sub.toLowerCase()))) {
+          matched.push(idx);
+        }
+      });
+      return matched.length > 0 ? matched : miniQuizzes.map((_, i) => i);
+    }
+
     function refillQuizDeck() {
-      quizDeck = miniQuizzes.map((_, i) => i).sort(() => Math.random() - 0.5);
+      quizDeck = getFilteredQuizIndices().sort(() => Math.random() - 0.5);
       quizIdx = 0;
     }
     refillQuizDeck();
@@ -4146,14 +4219,41 @@ Trả về DUY NHẤT JSON hợp lệ (không bọc markdown) theo mẫu:
       const activeGas = EDUCARE_AI_CONFIG.gasEndpoint.trim();
 
       if (activeGas) {
-        const res = await fetch(activeGas, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: actionName, prompt: promptText, parts: extraParts })
-        });
-        const data = await res.json();
-        if (data.status === 'error') throw new Error(data.message);
-        return data.answer || data.text || JSON.stringify(data.mindmap || data);
+        const candidateActions = Array.from(new Set(['generate', 'chat', 'ask', 'gemini', actionName]));
+        let lastGasErr = null;
+        for (const act of candidateActions) {
+          try {
+            const res = await fetch(activeGas, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              redirect: 'follow',
+              body: JSON.stringify({
+                action: act,
+                subAction: actionName,
+                prompt: promptText,
+                message: promptText,
+                parts: extraParts
+              })
+            });
+            const data = await res.json();
+            if (data.status === 'error') {
+              const msg = String(data.message || '');
+              if (msg.includes('không được hỗ trợ') || msg.toLowerCase().includes('unsupported')) {
+                lastGasErr = new Error(msg);
+                continue;
+              }
+              throw new Error(msg);
+            }
+            return data.answer || data.text || data.reply || JSON.stringify(data.mindmap || data);
+          } catch (err) {
+            lastGasErr = err;
+            const m = String(err.message || '');
+            if (!m.includes('không được hỗ trợ') && !m.toLowerCase().includes('unsupported')) {
+              throw err;
+            }
+          }
+        }
+        throw lastGasErr || new Error("Không thể kết nối AI qua Google Apps Script.");
       }
 
       if (!activeKey) {
@@ -4507,12 +4607,26 @@ Trình bày Markdown rõ ràng, dùng LaTeX ($...$ hoặc $$...$$) cho công th�
     }
 
     let authMode = 'register';
+    function presetSubjectsByGrade(gradeVal) {
+      const box = document.getElementById('regSubjectsChecklist');
+      if (!box) return;
+      const isKHTN = gradeVal.includes('KHTN');
+      const defaults = isKHTN
+        ? ['Toán', 'Ngữ văn', 'Vật lí', 'Hóa học', 'Sinh học', 'Tiếng Anh']
+        : ['Toán', 'Ngữ văn', 'Địa lí', 'GDKT&PL', 'Lịch sử'];
+      box.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.checked = defaults.includes(cb.value);
+      });
+    }
+
     function switchAuthMode(mode) {
       authMode = mode;
       document.getElementById('tabBtnRegister').classList.toggle('active', mode === 'register');
       document.getElementById('tabBtnLogin').classList.toggle('active', mode === 'login');
       document.getElementById('nameInputGroup').style.display = mode === 'register' ? 'block' : 'none';
       document.getElementById('gradeRegGroup').style.display = mode === 'register' ? 'block' : 'none';
+      const subjGrp = document.getElementById('subjectsRegGroup');
+      if (subjGrp) subjGrp.style.display = mode === 'register' ? 'block' : 'none';
       document.getElementById('authSubmitText').innerText = mode === 'register' ? 'Tạo Tài Khoản & Mở Khóa Tính Năng' : 'Đăng Nhập Tài Khoản';
     }
 
@@ -4529,6 +4643,11 @@ Trình bày Markdown rõ ràng, dùng LaTeX ($...$ hoặc $$...$$) cho công th�
       if (authMode === 'register') {
         const fullName = document.getElementById('regFullName').value.trim() || email.split('@')[0];
         const grade = document.getElementById('regGrade').value;
+        const selectedSubjects = Array.from(document.querySelectorAll('#regSubjectsChecklist input[type="checkbox"]:checked')).map(cb => cb.value);
+        if (selectedSubjects.length === 0) {
+          showToast("⚠️ Vui lòng chọn ít nhất 1 môn học ôn thi!");
+          return;
+        }
         const exists = accounts.find(a => a.email === email);
         if (exists) {
           showToast("⚠️ Tài khoản này đã tồn tại! Hãy chuyển sang tab Đăng nhập.");
@@ -4539,6 +4658,7 @@ Trình bày Markdown rõ ràng, dùng LaTeX ($...$ hoặc $$...$$) cho công th�
           email,
           password,
           grade,
+          subjects: selectedSubjects,
           avatar: '🦊',
           createdAt: new Date().toLocaleDateString('vi-VN')
         };
@@ -4840,7 +4960,9 @@ Trình bày Markdown rõ ràng, dùng LaTeX ($...$ hoặc $$...$$) cho công th�
         document.getElementById('loggedOutSection').style.display = 'none';
         document.getElementById('loggedInSection').style.display = 'block';
         document.getElementById('profileDisplayName').innerText = user.fullName;
-        document.getElementById('profileDisplayMeta').innerText = `${user.email} • ${user.grade}`;
+        const subjText = (Array.isArray(user.subjects) && user.subjects.length) ? ` • Môn: ${user.subjects.join(', ')}` : '';
+        document.getElementById('profileDisplayMeta').innerText = `${user.email} • ${user.grade}${subjText}`;
+        if (typeof refillQuizDeck === 'function') { refillQuizDeck(); renderMiniQuiz(); }
         if (adminBanner) {
           adminBanner.style.display = isCurrentUserAdmin() ? 'block' : 'none';
         }
@@ -4855,6 +4977,7 @@ Trình bày Markdown rõ ràng, dùng LaTeX ($...$ hoặc $$...$$) cho công th�
         document.getElementById('loggedOutSection').style.display = 'block';
         document.getElementById('loggedInSection').style.display = 'none';
         if (adminBanner) adminBanner.style.display = 'none';
+        if (typeof refillQuizDeck === 'function') { refillQuizDeck(); renderMiniQuiz(); }
       }
     }
     applyUserUI();
